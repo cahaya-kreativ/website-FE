@@ -40,6 +40,7 @@ import { cancelOrderAction } from "../../../redux/action/admin/order/CancelOrder
 import { showSuccessToast } from "../../../helper/ToastHelper";
 
 import { PAYMENT_ENABLED } from "../../../utils/features";
+import { productPhoto } from "../../../utils/photos";
 const formatDuration = (duration) => {
   if (duration >= 720) {
     const months = Math.floor(duration / 720);
@@ -104,7 +105,7 @@ const ProductDetail = ({ detail }) => {
         className="h-48 w-full flex-shrink-0 overflow-hidden rounded-xl border border-slate-200/50 md:w-48"
       >
         <img
-          src={detail.product.image}
+          src={productPhoto(detail.product)}
           alt={detail.product.name}
           className="h-full w-full object-cover transition-transform duration-300 hover:scale-110"
         />

@@ -33,6 +33,7 @@ import {
   MapPin,
   Banknote,
 } from "lucide-react";
+import { productPhoto } from "../../../utils/photos";
 
 export const PaymentOrder = () => {
   const { orderId } = useParams();
@@ -432,7 +433,7 @@ export const PaymentOrder = () => {
                     >
                       <div className="flex items-center">
                         <img
-                          src={detail.product?.image}
+                          src={productPhoto(detail.product)}
                           alt="Product"
                           className="h-12 w-12 rounded-md bg-slate-100"
                         />

@@ -110,7 +110,7 @@ export default function FAQ() {
   };
 
   return (
-    <div className="flex flex-col items-start justify-between bg-slate-100 px-4 py-24 text-slate-900 md:flex-row md:px-8 lg:px-24 relative overflow-hidden">
+    <div className="flex flex-col items-start justify-between bg-slate-100 px-4 py-16 text-slate-900 md:flex-row md:px-8 lg:px-24 relative overflow-hidden">
       {/* Subtle background glow */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent-500/5 rounded-full blur-3xl pointer-events-none"></div>
       
@@ -137,24 +137,24 @@ export default function FAQ() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="w-full md:w-7/12 space-y-4"
+        className="w-full md:w-7/12 space-y-2"
       >
         {faqs.map((faq) => (
           <motion.div key={faq.id} variants={itemVariants}>
             <Accordion
               open={open === faq.id}
               icon={<Icon id={faq.id} open={open} />}
-              className="mb-4 rounded-2xl border border-slate-200 bg-white/40 px-6 backdrop-blur-sm transition-all duration-300 hover:border-accent-500/30 hover:bg-white/60 hover:shadow-lg hover:shadow-accent-500/5"
+              className="rounded-xl border border-slate-200 bg-white/40 px-5 backdrop-blur-sm transition-all duration-300 hover:border-accent-500/30 hover:bg-white/60 hover:shadow-lg hover:shadow-accent-500/5"
             >
               <AccordionHeader
                 onClick={() => handleOpen(faq.id)}
-                className={`border-b-0 py-5 font-sans text-base md:text-lg lg:text-xl font-semibold transition-colors leading-snug ${
+                className={`border-b-0 py-3 font-sans text-sm md:text-base font-semibold transition-colors leading-snug ${
                   open === faq.id ? "text-accent-500" : "text-slate-900 hover:text-accent-400"
                 }`}
               >
                 {faq.question}
               </AccordionHeader>
-              <AccordionBody className="pt-0 pb-5 text-sm md:text-base font-normal text-slate-500 leading-relaxed">
+              <AccordionBody className="pt-0 pb-3 text-sm font-normal text-slate-500 leading-relaxed">
                 {faq.answer}
               </AccordionBody>
             </Accordion>

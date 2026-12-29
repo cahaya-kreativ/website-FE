@@ -26,6 +26,7 @@ import { getCategoriesAction } from "../../../redux/action/admin/categories/getC
 
 // Cookies
 import { CookieStorage, CookiesKeys } from "../../../utils/cookie";
+import { productPhoto } from "../../../utils/photos";
 
 export const Product = () => {
   const navigate = useNavigate();
@@ -208,7 +209,7 @@ export const Product = () => {
                   }}
                 >
                   <img
-                    src={product.image}
+                    src={productPhoto(product)}
                     alt={product.name}
                     className="h-48 w-full transform object-cover transition-transform duration-300 group-hover:scale-110 md:h-56"
                   />

@@ -268,8 +268,8 @@ export const Homepage = () => {
               viewport={{ once: true }}
               className="text-center max-w-3xl mx-auto mb-16"
             >
-              <h2 className="font-serif text-3xl font-bold md:text-4xl lg:text-5xl mb-6">
-                Kenapa Harus Cahaya Kreativ ?
+              <h2 className="text-balance font-serif text-3xl font-bold md:text-4xl lg:text-5xl mb-6">
+                Kenapa Harus Cahaya Kreativ?
               </h2>
               <p className="text-base text-slate-500 md:text-lg">
                 Kami hadir bukan hanya untuk dokumentasi, tapi menciptakan kenangan yang tak terlupakan dengan pelayanan kelas satu.
@@ -319,7 +319,7 @@ export const Homepage = () => {
               viewport={{ once: true }}
               className="text-center max-w-3xl mx-auto mb-16"
             >
-              <h2 className="font-serif text-3xl font-bold md:text-4xl lg:text-5xl mb-6">
+              <h2 className="text-balance font-serif text-3xl font-bold md:text-4xl lg:text-5xl mb-6">
                 Layanan Jasa Kami
               </h2>
               <p className="text-base text-slate-500 md:text-lg">

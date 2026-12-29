@@ -37,6 +37,7 @@ import { getReviewsProductAction } from "../../../redux/action/user/reviews/getR
 
 // Cookies
 import { CookieStorage, CookiesKeys } from "../../../utils/cookie";
+import { productPhoto } from "../../../utils/photos";
 
 export const DetailProduct = () => {
   const { id } = useParams();
@@ -300,7 +301,7 @@ export const DetailProduct = () => {
                   )}
                   <motion.img
                     key={currentImageIndex}
-                    src={product?.images?.[currentImageIndex] || product?.image}
+                    src={product?.images?.[currentImageIndex] || productPhoto(product)}
                     alt={product?.name}
                     className={`h-[400px] w-full object-cover transition-transform duration-500 ${imageLoading ? "hidden" : "block"}`}
                     initial={{ opacity: 0 }}
@@ -586,7 +587,7 @@ export const DetailProduct = () => {
                   >
                     <div className="relative overflow-hidden">
                       <img
-                        src={relatedProduct.image}
+                        src={productPhoto(relatedProduct)}
                         alt={relatedProduct.name}
                         className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-110"
                       />

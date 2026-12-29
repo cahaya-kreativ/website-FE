@@ -17,6 +17,7 @@ import {
   Package,
   LocationEdit,
 } from "lucide-react";
+import { productPhoto } from "../../../utils/photos";
 
 export const HistoryCard = ({ order }) => {
   const navigate = useNavigate();
@@ -83,7 +84,7 @@ export const HistoryCard = ({ order }) => {
           <>
             <div className="relative h-32 w-32 flex-shrink-0 overflow-hidden rounded-lg">
               <img
-                src={order.orderDetails[0].product.image}
+                src={productPhoto(order.orderDetails[0].product)}
                 alt={order.orderDetails[0].product.name}
                 className="h-full w-full object-cover transition-transform duration-300 hover:scale-110"
               />

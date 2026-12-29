@@ -124,10 +124,10 @@ export const KelolaGallery = () => {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-zinc-900">
+    <div className="flex h-screen overflow-hidden bg-white">
       {/* Mobile sidebar toggle button */}
       <button
-        className="fixed top-4 right-4 z-50 rounded-full bg-zinc-800 p-2 text-zinc-200 shadow-md md:hidden"
+        className="fixed top-4 right-4 z-50 rounded-full bg-slate-50 p-2 text-slate-700 shadow-md md:hidden"
         onClick={toggleSidebar}
         aria-label="Toggle navigation"
       >
@@ -138,11 +138,11 @@ export const KelolaGallery = () => {
       <SidebarAdmin isOpen={sidebarOpen} onClose={toggleSidebar} />
 
       {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto bg-zinc-900 p-4 md:p-6 lg:p-8">
+      <main className="flex-1 overflow-y-auto bg-white p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-full">
           {/* Header */}
           <div className="mb-8 flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-white">Kelola Gallery</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Kelola Gallery</h1>
           </div>
 
           {/* Filter Section - Justify Between */}
@@ -152,10 +152,10 @@ export const KelolaGallery = () => {
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
-                  className={`cursor-pointer rounded-lg px-4 py-2 text-white ${
+                  className={`cursor-pointer rounded-lg px-4 py-2 text-slate-900 ${
                     selectedCategory === category
                       ? "bg-blue-500"
-                      : "bg-zinc-800 hover:bg-zinc-700"
+                      : "bg-slate-50 hover:bg-slate-100"
                   }`}
                 >
                   {category.charAt(0).toUpperCase() + category.slice(1)}
@@ -181,7 +181,7 @@ export const KelolaGallery = () => {
               .map((item) => (
                 <div
                   key={item.id}
-                  className="relative cursor-pointer overflow-hidden rounded-lg shadow-md transition-transform duration-200 hover:scale-105 bg-zinc-700"
+                  className="relative cursor-pointer overflow-hidden rounded-lg shadow-md transition-transform duration-200 hover:scale-105 bg-slate-100"
                   onClick={() => handleImageClick(item)}
                 >
                   <img
@@ -198,7 +198,7 @@ export const KelolaGallery = () => {
             <button
               disabled={currentPage === 1}
               onClick={() => setCurrentPage(currentPage - 1)}
-              className="cursor-pointer rounded-l-lg bg-zinc-800 px-4 py-2 text-white hover:bg-zinc-700 disabled:opacity-50"
+              className="cursor-pointer rounded-l-lg bg-slate-50 px-4 py-2 text-slate-900 hover:bg-slate-100 disabled:opacity-50"
             >
               Prev
             </button>
@@ -208,8 +208,8 @@ export const KelolaGallery = () => {
                 onClick={() => setCurrentPage(pageNumber)}
                 className={`mx-1 cursor-pointer rounded-lg px-4 py-2 ${
                   currentPage === pageNumber
-                    ? "bg-zinc-700 text-white"
-                    : "bg-zinc-800 text-white hover:bg-zinc-700"
+                    ? "bg-slate-100 text-slate-900"
+                    : "bg-slate-50 text-slate-900 hover:bg-slate-100"
                 }`}
               >
                 {pageNumber}
@@ -220,7 +220,7 @@ export const KelolaGallery = () => {
                 currentPage === Math.ceil(galleryData.length / itemsPerPage)
               }
               onClick={() => setCurrentPage(currentPage + 1)}
-              className="cursor-pointer rounded-r-lg bg-zinc-800 px-4 py-2 text-white hover:bg-zinc-700 disabled:opacity-50"
+              className="cursor-pointer rounded-r-lg bg-slate-50 px-4 py-2 text-slate-900 hover:bg-slate-100 disabled:opacity-50"
             >
               Next
             </button>
@@ -231,8 +231,8 @@ export const KelolaGallery = () => {
       {/* Modal Aksi: Lihat, Hapus */}
       {isModalOpen && selectedImage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-          <div className="w-[90%] max-w-md rounded-lg bg-zinc-800 p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between text-white">
+          <div className="w-[90%] max-w-md rounded-lg bg-slate-50 p-6 shadow-xl">
+            <div className="mb-4 flex items-center justify-between text-slate-900">
               <h2 className="text-2xl font-semibold">Aksi Gambar</h2>
               <AiOutlineClose
                 size={24}
@@ -250,7 +250,7 @@ export const KelolaGallery = () => {
               />
             </div>
 
-            <p className="mb-6 text-sm text-gray-300">
+            <p className="mb-6 text-sm text-slate-600">
               Kategori:{" "}
               <span className="font-medium capitalize">
                 {selectedImage.category}
@@ -263,7 +263,7 @@ export const KelolaGallery = () => {
                   setIsViewModalOpen(true);
                   setIsModalOpen(false);
                 }}
-                className="cursor-pointer rounded-lg bg-sky-500 px-4 py-2 text-sm font-medium text-white hover:bg-sky-600"
+                className="cursor-pointer rounded-lg bg-sky-500 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-sky-600"
               >
                 Lihat
               </button>
@@ -290,7 +290,7 @@ export const KelolaGallery = () => {
               alt={selectedImage.category}
               className="max-h-[80vh] w-full object-contain"
             />
-            <p className="mt-2 text-center text-white">
+            <p className="mt-2 text-center text-slate-900">
               Kategori:{" "}
               <span className="font-semibold capitalize">
                 {selectedImage.category}
@@ -308,17 +308,17 @@ export const KelolaGallery = () => {
       {/* Modal Konfirmasi Hapus */}
       {isDeleteModalOpen && selectedImage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-          <div className="w-[90%] max-w-md rounded-lg bg-zinc-800 p-6 shadow-xl">
-            <h2 className="mb-4 text-2xl font-semibold text-white">
+          <div className="w-[90%] max-w-md rounded-lg bg-slate-50 p-6 shadow-xl">
+            <h2 className="mb-4 text-2xl font-semibold text-slate-900">
               Konfirmasi Hapus
             </h2>
-            <p className="mb-6 text-sm text-gray-300">
+            <p className="mb-6 text-sm text-slate-600">
               Apakah Anda yakin ingin menghapus gambar ini?
             </p>
             <div className="flex justify-end gap-3">
               <button
                 onClick={() => setIsDeleteModalOpen(false)}
-                className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
               >
                 Batal
               </button>
@@ -336,19 +336,19 @@ export const KelolaGallery = () => {
       {/* Modal Tambah Gambar */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-          <div className="w-[90%] max-w-md rounded-lg bg-zinc-800 p-6 shadow-xl">
-            <h2 className="mb-4 text-2xl font-semibold text-white">
+          <div className="w-[90%] max-w-md rounded-lg bg-slate-50 p-6 shadow-xl">
+            <h2 className="mb-4 text-2xl font-semibold text-slate-900">
               Tambah Gambar
             </h2>
             <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
               {/* Input Kategori: Dropdown atau Manual */}
               <div>
-                <label className="block text-sm text-gray-300">Kategori</label>
+                <label className="block text-sm text-slate-600">Kategori</label>
 
                 {/* Jika mode dropdown */}
                 {!isCustomCategory ? (
                   <select
-                    className="w-full cursor-pointer rounded border border-zinc-700 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                    className="w-full cursor-pointer rounded border border-slate-200 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                     onChange={(e) => {
                       if (e.target.value === "custom") {
                         setIsCustomCategory(true);
@@ -379,12 +379,12 @@ export const KelolaGallery = () => {
                       placeholder="Masukkan kategori baru"
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="w-full rounded border border-zinc-700 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                      className="w-full rounded border border-slate-200 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => setIsCustomCategory(false)}
-                      className="cursor-pointer text-xs text-gray-400 hover:text-white"
+                      className="cursor-pointer text-xs text-slate-500 hover:text-slate-900"
                     >
                       Kembali ke daftar kategori
                     </button>
@@ -394,14 +394,14 @@ export const KelolaGallery = () => {
 
               {/* Upload Gambar */}
               <div>
-                <label className="block text-sm text-gray-300">
+                <label className="block text-sm text-slate-600">
                   Upload Gambar
                 </label>
                 <input
                   type="file"
                   accept="image/*"
                   onChange={(e) => setImage(e.target.files[0])}
-                  className="w-full cursor-pointer rounded border border-zinc-700 bg-zinc-700 px-4 py-2 text-white file:text-blue-500"
+                  className="w-full cursor-pointer rounded border border-slate-200 bg-slate-100 px-4 py-2 text-slate-900 file:text-blue-500"
                 />
               </div>
 
@@ -409,7 +409,7 @@ export const KelolaGallery = () => {
               <div className="flex justify-end gap-3">
                 <button
                   onClick={() => setIsAddModalOpen(false)}
-                  className="cursor-pointer rounded-lg bg-zinc-700 px-4 py-2 text-white hover:bg-zinc-600"
+                  className="cursor-pointer rounded-lg bg-slate-100 px-4 py-2 text-slate-900 hover:bg-slate-200"
                 >
                   Batal
                 </button>

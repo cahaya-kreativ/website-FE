@@ -160,15 +160,15 @@ export const KelolaJadwal = () => {
               <span
                 key={idx}
                 className={`block rounded px-2 py-1 text-xs ${
-                  event.productName ? "bg-blue-500" : "bg-zinc-700"
-                } text-white`}
+                  event.productName ? "bg-blue-500" : "bg-slate-100"
+                } text-slate-900`}
                 onClick={() => openDetailModal(event.date)}
               >
                 {event.productName
                   ? `${event.productName} - ${event.label}`
                   : `${event.time} - ${event.location}`}
                 <br />
-                <span className="text-[10px] text-white/80">
+                <span className="text-[10px] text-slate-900/80">
                   {event.user ? event.user : ""}
                 </span>
               </span>
@@ -341,24 +341,24 @@ export const KelolaJadwal = () => {
     <>
       <style>{`
         input[type="date"]::-webkit-calendar-picker-indicator {
-          filter: invert(1); /* Putih */
+          filter: invert(0);
           cursor: pointer;
         }
         input[type="date"]:hover {
-          background-color: #3f3f46; /* Tailwind zinc-700 */
+          background-color: #e2e8f0; /* Tailwind slate-200 */
         }
         input[type="time"]::-webkit-calendar-picker-indicator {
-          filter: invert(1); /* Putih */
+          filter: invert(0);
           cursor: pointer;
         }
         input[type="time"]:hover {
-          background-color: #3f3f46; /* Tailwind zinc-700 */
+          background-color: #e2e8f0; /* Tailwind slate-200 */
         }
       `}</style>
-      <div className="flex h-screen overflow-hidden bg-zinc-900 text-white">
+      <div className="flex h-screen overflow-hidden bg-white text-slate-900">
         {/* Mobile sidebar toggle button */}
         <button
-          className="fixed top-4 right-4 z-50 rounded-full bg-zinc-800 p-2 text-zinc-200 shadow-md md:hidden"
+          className="fixed top-4 right-4 z-50 rounded-full bg-slate-50 p-2 text-slate-700 shadow-md md:hidden"
           onClick={toggleSidebar}
           aria-label="Toggle navigation"
         >
@@ -369,7 +369,7 @@ export const KelolaJadwal = () => {
         <SidebarAdmin isOpen={sidebarOpen} onClose={toggleSidebar} />
 
         {/* Main Content Area */}
-        <main className="flex-1 overflow-y-auto bg-zinc-900 p-4 md:p-6 lg:p-8">
+        <main className="flex-1 overflow-y-auto bg-white p-4 md:p-6 lg:p-8">
           <div className="mx-auto max-w-full">
             {/* Header */}
             <div className="mb-8 flex items-center justify-between">
@@ -386,7 +386,7 @@ export const KelolaJadwal = () => {
               </button>
               <div className="flex items-center space-x-4">
                 <button
-                  className="cursor-pointer text-white hover:text-blue-500"
+                  className="cursor-pointer text-slate-900 hover:text-blue-500"
                   onClick={handlePrevMonth}
                 >
                   <GrFormPreviousLink size={24} />
@@ -395,14 +395,14 @@ export const KelolaJadwal = () => {
                   {getMonthName(selectedDate)} {selectedDate.getFullYear()}
                 </span>
                 <button
-                  className="cursor-pointer text-white hover:text-blue-500"
+                  className="cursor-pointer text-slate-900 hover:text-blue-500"
                   onClick={handleNextMonth}
                 >
                   <GrFormNextLink size={24} />
                 </button>
               </div>
               <button
-                className="cursor-pointer rounded-lg bg-zinc-700 px-4 py-2 text-white hover:bg-zinc-600"
+                className="cursor-pointer rounded-lg bg-slate-100 px-4 py-2 text-slate-900 hover:bg-slate-200"
                 onClick={() => setSelectedDate(new Date())}
               >
                 Hari Ini
@@ -416,7 +416,7 @@ export const KelolaJadwal = () => {
                 onChange={(date) => setSelectedDate(date)}
                 showMonthYearPicker
                 dateFormat="MMMM yyyy"
-                className="w-full rounded border border-zinc-700 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                className="w-full rounded border border-slate-200 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
               />
             </div>
 
@@ -433,7 +433,7 @@ export const KelolaJadwal = () => {
               ].map((day, index) => (
                 <div
                   key={index}
-                  className="border border-zinc-700 p-2 text-center text-xs font-bold text-zinc-400"
+                  className="border border-slate-200 p-2 text-center text-xs font-bold text-slate-500"
                 >
                   {day}
                 </div>
@@ -447,10 +447,10 @@ export const KelolaJadwal = () => {
                 return (
                   <div
                     key={index}
-                    className={`border border-zinc-700 p-5 ${
+                    className={`border border-slate-200 p-5 ${
                       item.isCurrentMonth
-                        ? "cursor-pointer text-white hover:bg-zinc-700"
-                        : "cursor-pointer text-zinc-500"
+                        ? "cursor-pointer text-slate-900 hover:bg-slate-100"
+                        : "cursor-pointer text-slate-500"
                     } ${
                       isToday && item.isCurrentMonth
                         ? "border-blue-500 bg-blue-900/50 ring-1 ring-blue-500"
@@ -472,8 +472,8 @@ export const KelolaJadwal = () => {
         {/* Modal Detail Jadwal */}
         {isModalOpen && modalType === "detail" && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded bg-zinc-800 p-6 shadow-lg">
-              <h2 className="mb-4 text-2xl font-bold text-white">
+            <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded bg-slate-50 p-6 shadow-lg">
+              <h2 className="mb-4 text-2xl font-bold text-slate-900">
                 Detail Jadwal {getDayNameFull(modalDate)}, {modalDate.getDate()}{" "}
                 {getMonthName(modalDate)} {modalDate.getFullYear()}
               </h2>
@@ -513,7 +513,7 @@ export const KelolaJadwal = () => {
                   return (
                     <div
                       key={idx}
-                      className="mb-4 rounded bg-zinc-700 p-4 text-sm transition-all duration-200"
+                      className="mb-4 rounded bg-slate-100 p-4 text-sm transition-all duration-200"
                     >
                       <p className="mb-1 text-base">
                         <strong>Waktu:</strong> {item.time} - {item.endTime}
@@ -542,7 +542,7 @@ export const KelolaJadwal = () => {
               {/* Tombol Tutup Modal Detail */}
               <div className="mt-4 flex justify-end">
                 <button
-                  className="w-full cursor-pointer rounded bg-zinc-700 px-4 py-2 text-white hover:bg-zinc-600"
+                  className="w-full cursor-pointer rounded bg-slate-100 px-4 py-2 text-slate-900 hover:bg-slate-200"
                   onClick={closeModal}
                 >
                   Tutup
@@ -555,8 +555,8 @@ export const KelolaJadwal = () => {
         {/* Modal Create Jadwal */}
         {isModalOpen && modalType === "create" && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="w-full max-w-md rounded bg-zinc-800 p-6 shadow-lg">
-              <h2 className="mb-4 text-2xl font-bold text-white">
+            <div className="w-full max-w-md rounded bg-slate-50 p-6 shadow-lg">
+              <h2 className="mb-4 text-2xl font-bold text-slate-900">
                 Buat Jadwal Baru
               </h2>
 
@@ -570,7 +570,7 @@ export const KelolaJadwal = () => {
                     name="date"
                     value={formData.date}
                     onChange={handleChange}
-                    className="w-full rounded bg-zinc-700 px-3 py-2 text-white"
+                    className="w-full rounded bg-slate-100 px-3 py-2 text-slate-900"
                   />
                 </div>
                 <div>
@@ -583,7 +583,7 @@ export const KelolaJadwal = () => {
                     placeholder="Masukkan waktu"
                     value={formData.time}
                     onChange={handleChange}
-                    className="w-full rounded bg-zinc-700 px-3 py-2 text-white"
+                    className="w-full rounded bg-slate-100 px-3 py-2 text-slate-900"
                   />
                 </div>
                 <div>
@@ -596,7 +596,7 @@ export const KelolaJadwal = () => {
                     placeholder="Durasi"
                     value={formData.duration}
                     onChange={handleChange}
-                    className="w-full rounded bg-zinc-700 px-3 py-2 text-white"
+                    className="w-full rounded bg-slate-100 px-3 py-2 text-slate-900"
                   />
                 </div>
                 <div>
@@ -609,7 +609,7 @@ export const KelolaJadwal = () => {
                     placeholder="Masukkan lokasi"
                     value={formData.location}
                     onChange={handleChange}
-                    className="w-full rounded bg-zinc-700 px-3 py-2 text-white"
+                    className="w-full rounded bg-slate-100 px-3 py-2 text-slate-900"
                   />
                 </div>
                 <div>
@@ -622,7 +622,7 @@ export const KelolaJadwal = () => {
                     placeholder="Catatan tambahan"
                     value={formData.note}
                     onChange={handleChange}
-                    className="w-full rounded bg-zinc-700 px-3 py-2 text-white"
+                    className="w-full rounded bg-slate-100 px-3 py-2 text-slate-900"
                   ></textarea>
                 </div>
                 <div className="mt-4 flex justify-end space-x-2">
@@ -635,7 +635,7 @@ export const KelolaJadwal = () => {
                   </button>
                   <button
                     type="button"
-                    className="cursor-pointer rounded bg-zinc-500 px-4 py-2 text-white hover:bg-zinc-600"
+                    className="cursor-pointer rounded bg-slate-300 px-4 py-2 text-slate-900 hover:bg-slate-200"
                     onClick={closeModal}
                   >
                     Batal
@@ -649,11 +649,11 @@ export const KelolaJadwal = () => {
         {/* Modal Konfirmasi Hapus */}
         {isDeleteConfirmOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="w-full max-w-md rounded bg-zinc-800 p-6 shadow-lg">
-              <h2 className="mb-4 text-2xl font-bold text-white">
+            <div className="w-full max-w-md rounded bg-slate-50 p-6 shadow-lg">
+              <h2 className="mb-4 text-2xl font-bold text-slate-900">
                 Konfirmasi Hapus Jadwal
               </h2>
-              <p className="mb-4 text-white">
+              <p className="mb-4 text-slate-900">
                 Apakah Anda yakin ingin menghapus jadwal ini?
               </p>
               <div className="flex justify-end space-x-2">
@@ -664,7 +664,7 @@ export const KelolaJadwal = () => {
                   Ya, Hapus
                 </button>
                 <button
-                  className="cursor-pointer rounded bg-zinc-700 px-4 py-2 text-white hover:bg-zinc-600"
+                  className="cursor-pointer rounded bg-slate-100 px-4 py-2 text-slate-900 hover:bg-slate-200"
                   onClick={() => setIsDeleteConfirmOpen(false)}
                 >
                   Batal

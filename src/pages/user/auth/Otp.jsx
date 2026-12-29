@@ -100,7 +100,7 @@ export const Otp = () => {
         >
           <div className="mx-auto flex w-[22rem] flex-col lg:w-[30rem]">
             <div className="absolute top-[100px] cursor-pointer md:top-[320px] lg:top-[120px]"></div>
-            <span className="items-center py-4 text-3xl font-bold text-zinc-900">
+            <span className="items-center py-4 text-3xl font-bold text-slate-900">
               Masukkan OTP
             </span>
 
@@ -134,7 +134,7 @@ export const Otp = () => {
               {seconds > 0 ? (
                 <span className="py-6 text-center text-lg">
                   Kirim ulang OTP dalam{" "}
-                  <span className="font-bold text-zinc-900">{seconds}</span>{" "}
+                  <span className="font-bold text-slate-900">{seconds}</span>{" "}
                   detik
                 </span>
               ) : (
@@ -151,7 +151,7 @@ export const Otp = () => {
             <div className="flex flex-col py-4">
               <button
                 type="button"
-                className="cursor-pointer rounded-xl bg-zinc-900 py-3 text-lg font-semibold text-white hover:bg-zinc-800"
+                className="cursor-pointer rounded-xl bg-accent-500 py-3 text-lg font-semibold text-white hover:bg-accent-600"
                 onClick={handleSave}
               >
                 Simpan
@@ -161,10 +161,10 @@ export const Otp = () => {
         </motion.div>
       </div>
 
-      <div className="hidden h-screen w-2/5 items-center justify-center bg-zinc-900 md:flex lg:flex">
+      <div className="hidden h-screen w-2/5 items-center justify-center bg-white md:flex lg:flex">
         <div className="flex items-center justify-center gap-6">
           {/* <img src={BrandLogo} alt="Brand Logo" className="w-[15%]" /> */}
-          <span className="text-center font-serif text-6xl text-white">
+          <span className="text-center font-serif text-6xl text-slate-900">
             Cahaya Kreativ
           </span>
         </div>

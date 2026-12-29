@@ -164,7 +164,7 @@ export const AddEmployee = () => {
     handleAddEmployee();
   };
   return (
-    <div className="text-white">
+    <div className="text-slate-900">
       <h2 className="mb-4 py-1 text-center text-lg font-semibold">
         Tambah Karyawan
       </h2>
@@ -222,13 +222,13 @@ export const AddEmployee = () => {
             {showPassword ? (
               <FiEye
                 size={27}
-                className="absolute inset-y-3 right-4 w-8 cursor-pointer text-white"
+                className="absolute inset-y-3 right-4 w-8 cursor-pointer text-slate-900"
                 onClick={handleShowPassword}
               />
             ) : (
               <FiEyeOff
                 size={27}
-                className="absolute inset-y-3 right-4 w-8 cursor-pointer text-white"
+                className="absolute inset-y-3 right-4 w-8 cursor-pointer text-slate-900"
                 onClick={handleShowPassword}
               />
             )}
@@ -244,7 +244,7 @@ export const AddEmployee = () => {
               className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                 Role === "employee"
                   ? "bg-blue-500 text-white"
-                  : "bg-gray-200 text-gray-800 cursor-pointer"
+                  : "bg-slate-200 text-slate-900 cursor-pointer"
               }`}
               onClick={() => setRole("employee")}
             >
@@ -255,7 +255,7 @@ export const AddEmployee = () => {
               className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                 Role === "admin"
                   ? "bg-blue-500 text-white"
-                  : "bg-gray-200 text-gray-800 cursor-pointer"
+                  : "bg-slate-200 text-slate-900 cursor-pointer"
               }`}
               onClick={() => setRole("admin")}
             >

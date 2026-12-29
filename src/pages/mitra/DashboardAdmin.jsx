@@ -173,21 +173,21 @@ export const DashboardAdmin = () => {
           y: {
             beginAtZero: true,
             ticks: {
-              color: "#fff",
+              color: "#334155",
             },
           },
           x: {
             ticks: {
-              color: "#fff",
+              color: "#334155",
             },
           },
         },
         plugins: {
-          legend: { labels: { color: "#fff" } },
+          legend: { labels: { color: "#334155" } },
           title: {
             display: true,
             text: "Produk Terlaris",
-            color: "#fff",
+            color: "#334155",
           },
         },
       },
@@ -415,10 +415,10 @@ export const DashboardAdmin = () => {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-zinc-900">
+    <div className="flex h-screen overflow-hidden bg-white">
       {/* Mobile sidebar toggle button */}
       <button
-        className="fixed top-4 right-4 z-50 rounded-full bg-zinc-800 p-2 text-zinc-200 shadow-md md:hidden"
+        className="fixed top-4 right-4 z-50 rounded-full bg-slate-50 p-2 text-slate-700 shadow-md md:hidden"
         onClick={toggleSidebar}
         aria-label="Toggle navigation"
       >
@@ -429,22 +429,22 @@ export const DashboardAdmin = () => {
       <SidebarAdmin isOpen={sidebarOpen} onClose={toggleSidebar} />
 
       {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto bg-zinc-900 p-4 md:p-6 lg:p-8">
+      <main className="flex-1 overflow-y-auto bg-white p-4 md:p-6 lg:p-8">
         {/* Header Section */}
         <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-white">Dashboard Admin</h1>
-            <p className="mt-1 text-sm text-gray-400">
+            <h1 className="text-2xl font-bold text-slate-900">Dashboard Admin</h1>
+            <p className="mt-1 text-sm text-slate-500">
               Ringkasan data terbaru dari sistem.
             </p>
           </div>
           <div className="mt-4 md:mt-0">
             <button
-              className="relative cursor-pointer rounded-full bg-zinc-700 p-3 text-gray-300 hover:bg-zinc-600 focus:outline-none"
+              className="relative cursor-pointer rounded-full bg-slate-100 p-3 text-slate-600 hover:bg-slate-200 focus:outline-none"
               onClick={() => setShowNotificationModal(true)}
             >
-              <FiBell className="h-6 w-6 text-white" />
-              <div className="absolute top-0 right-0 flex h-5 w-5 items-center justify-center rounded-full text-xl font-bold text-white">
+              <FiBell className="h-6 w-6 text-slate-900" />
+              <div className="absolute top-0 right-0 flex h-5 w-5 items-center justify-center rounded-full text-xl font-bold text-slate-900">
                 +
               </div>
             </button>
@@ -454,13 +454,13 @@ export const DashboardAdmin = () => {
         {/* Cards Summary */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {/* Card Pesanan */}
-          <div className="rounded-lg bg-zinc-800 p-6 shadow-md transition-transform duration-300 hover:scale-105">
+          <div className="rounded-lg bg-slate-50 p-6 shadow-md transition-transform duration-300 hover:scale-105">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-400">
+                <p className="text-sm font-medium text-slate-500">
                   Jumlah Pesanan
                 </p>
-                <h2 className="mt-1 text-2xl font-semibold text-white">
+                <h2 className="mt-1 text-2xl font-semibold text-slate-900">
                   {count.countOrders}
                 </h2>
               </div>
@@ -469,28 +469,28 @@ export const DashboardAdmin = () => {
           </div>
 
           {/* Card Kategori */}
-          <div className="rounded-lg bg-zinc-800 p-6 shadow-md transition-transform duration-300 hover:scale-105">
+          <div className="rounded-lg bg-slate-50 p-6 shadow-md transition-transform duration-300 hover:scale-105">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-400">
+                <p className="text-sm font-medium text-slate-500">
                   Total Kategori
                 </p>
-                <h2 className="mt-1 text-2xl font-semibold text-white">
+                <h2 className="mt-1 text-2xl font-semibold text-slate-900">
                   {count.countCategories}
                 </h2>
               </div>
-              <FaRegListAlt className="h-8 w-8 text-amber-500" />
+              <FaRegListAlt className="h-8 w-8 text-accent-500" />
             </div>
           </div>
 
           {/* Card Produk */}
-          <div className="rounded-lg bg-zinc-800 p-6 shadow-md transition-transform duration-300 hover:scale-105">
+          <div className="rounded-lg bg-slate-50 p-6 shadow-md transition-transform duration-300 hover:scale-105">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-400">
+                <p className="text-sm font-medium text-slate-500">
                   Total Produk
                 </p>
-                <h2 className="mt-1 text-2xl font-semibold text-white">
+                <h2 className="mt-1 text-2xl font-semibold text-slate-900">
                   {count.countProducts}
                 </h2>
               </div>
@@ -499,13 +499,13 @@ export const DashboardAdmin = () => {
           </div>
 
           {/* Card Pelanggan */}
-          <div className="rounded-lg bg-zinc-800 p-6 shadow-md transition-transform duration-300 hover:scale-105">
+          <div className="rounded-lg bg-slate-50 p-6 shadow-md transition-transform duration-300 hover:scale-105">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-400">
+                <p className="text-sm font-medium text-slate-500">
                   Total Pelanggan
                 </p>
-                <h2 className="mt-1 text-2xl font-semibold text-white">
+                <h2 className="mt-1 text-2xl font-semibold text-slate-900">
                   {count.countCustomers}
                 </h2>
               </div>
@@ -514,8 +514,8 @@ export const DashboardAdmin = () => {
           </div>
         </div>
 
-        <div className="mt-10 rounded-lg bg-zinc-800 p-6 shadow-md">
-          <h2 className="mb-4 text-xl font-semibold text-white">
+        <div className="mt-10 rounded-lg bg-slate-50 p-6 shadow-md">
+          <h2 className="mb-4 text-xl font-semibold text-slate-900">
             Statistik Pesanan
           </h2>
 
@@ -530,9 +530,9 @@ export const DashboardAdmin = () => {
         </div>
 
         {/* Table: Categories */}
-        <div className="mt-10 rounded-lg bg-zinc-800 p-6 shadow-md">
+        <div className="mt-10 rounded-lg bg-slate-50 p-6 shadow-md">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-white">
+            <h2 className="text-xl font-semibold text-slate-900">
               Daftar Kategori
             </h2>
             <button
@@ -545,47 +545,47 @@ export const DashboardAdmin = () => {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="min-w-full table-auto divide-y divide-zinc-700">
-              <thead className="bg-zinc-700">
+            <table className="min-w-full table-auto divide-y divide-slate-200">
+              <thead className="bg-slate-100">
                 <tr>
-                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-slate-500 uppercase">
                     No
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-slate-500 uppercase">
                     Nama Kategori
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-slate-500 uppercase">
                     Deskripsi
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-slate-500 uppercase">
                     Gambar
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-slate-500 uppercase">
                     Produk
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-slate-500 uppercase">
                     Pesanan
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-slate-500 uppercase">
                     Aksi
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-700">
+              <tbody className="divide-y divide-slate-200">
                 {Array.isArray(categoriesTotal) &&
                 categoriesTotal.length > 0 ? (
                   categoriesTotal.map((category, index) => (
                     <tr key={index}>
-                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-slate-600">
                         {index + 1}
                       </td>
-                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-slate-600">
                         {category.name || "-"}
                       </td>
-                      <td className="max-w-xs overflow-hidden px-4 py-4 text-sm break-words text-gray-300">
+                      <td className="max-w-xs overflow-hidden px-4 py-4 text-sm break-words text-slate-600">
                         {category.description || "-"}
                       </td>
-                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-slate-600">
                         {category.image ? (
                           <img
                             src={category.image}
@@ -594,18 +594,18 @@ export const DashboardAdmin = () => {
                             onClick={() => setSelectedImage(category.image)}
                           />
                         ) : (
-                          <span className="text-gray-500">
+                          <span className="text-slate-500">
                             Tidak ada gambar
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-slate-600">
                         {category.totalProducts || 0}
                       </td>
-                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-slate-600">
                         {category.totalOrders || 0}
                       </td>
-                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-slate-600">
                         <button
                           className="mr-2 text-blue-500 hover:text-blue-300"
                           onClick={() => openEditCategoryModal(category)}
@@ -628,7 +628,7 @@ export const DashboardAdmin = () => {
                   <tr>
                     <td
                       colSpan="7"
-                      className="py-4 text-center text-sm text-gray-400"
+                      className="py-4 text-center text-sm text-slate-500"
                     >
                       Tidak ada kategori ditemukan.
                     </td>
@@ -640,9 +640,9 @@ export const DashboardAdmin = () => {
         </div>
 
         {/* Table: Discount */}
-        <div className="mt-10 rounded-lg bg-zinc-800 p-6 shadow-md">
+        <div className="mt-10 rounded-lg bg-slate-50 p-6 shadow-md">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-xl font-semibold text-white">
+            <h2 className="text-xl font-semibold text-slate-900">
               Pengaturan Diskon
             </h2>
             <button
@@ -655,40 +655,40 @@ export const DashboardAdmin = () => {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="min-w-full table-auto divide-y divide-zinc-700">
-              <thead className="bg-zinc-700">
+            <table className="min-w-full table-auto divide-y divide-slate-200">
+              <thead className="bg-slate-100">
                 <tr>
-                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-slate-500 uppercase">
                     No
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-slate-500 uppercase">
                     Kode Diskon
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-slate-500 uppercase">
                     Persentase (%)
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-slate-500 uppercase">
                     Status
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs font-medium tracking-wider text-slate-500 uppercase">
                     Aksi
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-700">
+              <tbody className="divide-y divide-slate-200">
                 {Array.isArray(discount) && discount.length > 0 ? (
                   discount.map((disc, index) => (
                     <tr key={disc.id}>
-                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-slate-600">
                         {index + 1}
                       </td>
-                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-slate-600">
                         {disc.code || "-"}
                       </td>
-                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-slate-600">
                         {disc.percentage || 0}%
                       </td>
-                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-slate-600">
                         <span
                           className={`inline-block rounded-full px-3 py-1 text-xs ${
                             disc.status
@@ -699,7 +699,7 @@ export const DashboardAdmin = () => {
                           {disc.status ? "Aktif" : "Nonaktif"}
                         </span>
                       </td>
-                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-4 text-center text-sm whitespace-nowrap text-slate-600">
                         <button
                           className="mr-2 text-blue-500 hover:text-blue-300"
                           onClick={() => openEditDiscountModal(disc)}
@@ -722,7 +722,7 @@ export const DashboardAdmin = () => {
                   <tr>
                     <td
                       colSpan="5"
-                      className="py-4 text-center text-sm text-gray-400"
+                      className="py-4 text-center text-sm text-slate-500"
                     >
                       Tidak ada diskon ditemukan.
                     </td>
@@ -737,13 +737,13 @@ export const DashboardAdmin = () => {
       {/* Modal Tambah Kategori */}
       {showCategoryModal && (
         <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-96 rounded-lg bg-zinc-800 p-6 shadow-lg">
-            <h2 className="mb-4 text-xl font-bold text-white">
+          <div className="w-96 rounded-lg bg-slate-50 p-6 shadow-lg">
+            <h2 className="mb-4 text-xl font-bold text-slate-900">
               Tambah Kategori
             </h2>
             <form onSubmit={(e) => e.preventDefault()}>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Nama Kategori
                 </label>
                 <input
@@ -752,11 +752,11 @@ export const DashboardAdmin = () => {
                   id="name"
                   type="text"
                   placeholder="Masukkan nama kategori"
-                  className="mt-1 w-full rounded border border-zinc-600 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded border border-slate-300 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Deskripsi
                 </label>
                 <textarea
@@ -765,11 +765,11 @@ export const DashboardAdmin = () => {
                   onChange={handleInput}
                   id="description"
                   placeholder="Masukkan deskripsi"
-                  className="mt-1 w-full rounded border border-zinc-600 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded border border-slate-300 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                 ></textarea>
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Gambar
                 </label>
                 <input
@@ -777,13 +777,13 @@ export const DashboardAdmin = () => {
                   id="image"
                   type="file"
                   accept="image/*"
-                  className="mt-1 w-full cursor-pointer text-white file:rounded file:border-0 file:bg-blue-500 file:px-4 file:py-2 file:text-white hover:file:bg-blue-600"
+                  className="mt-1 w-full cursor-pointer text-slate-900 file:rounded file:border-0 file:bg-blue-500 file:px-4 file:py-2 file:text-slate-900 hover:file:bg-blue-600"
                 />
               </div>
               <div className="flex justify-end space-x-3">
                 <button
                   type="button"
-                  className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                  className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
                   onClick={() => setShowCategoryModal(false)}
                 >
                   Batal
@@ -806,11 +806,11 @@ export const DashboardAdmin = () => {
       {/* Modal Tambah Diskon */}
       {showDiscountModal && (
         <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-96 rounded-lg bg-zinc-800 p-6 shadow-lg">
-            <h2 className="mb-4 text-xl font-bold text-white">Tambah Diskon</h2>
+          <div className="w-96 rounded-lg bg-slate-50 p-6 shadow-lg">
+            <h2 className="mb-4 text-xl font-bold text-slate-900">Tambah Diskon</h2>
             <form onSubmit={(e) => e.preventDefault()}>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Kode Diskon
                 </label>
                 <input
@@ -819,11 +819,11 @@ export const DashboardAdmin = () => {
                   id="code"
                   type="text"
                   placeholder="Contoh: DISKON10"
-                  className="mt-1 w-full rounded border border-zinc-600 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded border border-slate-300 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Persentase (%)
                 </label>
                 <input
@@ -832,13 +832,13 @@ export const DashboardAdmin = () => {
                   id="percentage"
                   type="number"
                   placeholder="Contoh: 10"
-                  className="mt-1 w-full rounded border border-zinc-600 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded border border-slate-300 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div className="flex justify-end space-x-3">
                 <button
                   type="button"
-                  className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                  className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
                   onClick={() => setShowDiscountModal(false)}
                 >
                   Batal
@@ -861,11 +861,11 @@ export const DashboardAdmin = () => {
       {/* Modal Edit Kategori */}
       {showEditCategoryModal && selectedItem && (
         <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-96 rounded-lg bg-zinc-800 p-6 shadow-lg">
-            <h2 className="mb-4 text-xl font-bold text-white">Edit Kategori</h2>
+          <div className="w-96 rounded-lg bg-slate-50 p-6 shadow-lg">
+            <h2 className="mb-4 text-xl font-bold text-slate-900">Edit Kategori</h2>
             <form onSubmit={(e) => e.preventDefault()}>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Nama Kategori
                 </label>
                 <input
@@ -874,11 +874,11 @@ export const DashboardAdmin = () => {
                   onChange={handleInput}
                   type="text"
                   placeholder="Masukkan nama kategori"
-                  className="mt-1 w-full rounded border border-zinc-600 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded border border-slate-300 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Deskripsi
                 </label>
                 <textarea
@@ -887,11 +887,11 @@ export const DashboardAdmin = () => {
                   onChange={handleInput}
                   rows="3"
                   placeholder="Masukkan deskripsi"
-                  className="mt-1 w-full rounded border border-zinc-600 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded border border-slate-300 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                 ></textarea>
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Gambar
                 </label>
                 <input
@@ -899,13 +899,13 @@ export const DashboardAdmin = () => {
                   type="file"
                   accept="image/*"
                   onChange={handleImageUpload}
-                  className="mt-1 w-full cursor-pointer text-white file:rounded file:border-0 file:bg-blue-500 file:px-4 file:py-2 file:text-white hover:file:bg-blue-600"
+                  className="mt-1 w-full cursor-pointer text-slate-900 file:rounded file:border-0 file:bg-blue-500 file:px-4 file:py-2 file:text-slate-900 hover:file:bg-blue-600"
                 />
               </div>
               <div className="flex justify-end space-x-3">
                 <button
                   type="button"
-                  className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                  className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
                   onClick={() => setShowEditCategoryModal(false)}
                 >
                   Batal
@@ -926,11 +926,11 @@ export const DashboardAdmin = () => {
       {/* Modal Edit Diskon */}
       {showEditDiscountModal && selectedItem && (
         <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-96 rounded-lg bg-zinc-800 p-6 shadow-lg">
-            <h2 className="mb-4 text-xl font-bold text-white">Edit Diskon</h2>
+          <div className="w-96 rounded-lg bg-slate-50 p-6 shadow-lg">
+            <h2 className="mb-4 text-xl font-bold text-slate-900">Edit Diskon</h2>
             <form onSubmit={(e) => e.preventDefault()}>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Kode Diskon
                 </label>
                 <input
@@ -939,11 +939,11 @@ export const DashboardAdmin = () => {
                   value={PutCode}
                   onChange={handleInput}
                   placeholder="Masukkan kode diskon"
-                  className="mt-1 w-full rounded border border-zinc-600 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded border border-slate-300 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Persentase (%)
                 </label>
                 <input
@@ -952,15 +952,15 @@ export const DashboardAdmin = () => {
                   value={PutPercentage}
                   onChange={handleInput}
                   placeholder="Masukkan persentase"
-                  className="mt-1 w-full rounded border border-zinc-600 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded border border-slate-300 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Status
                 </label>
                 <select
-                  className="mt-1 w-full cursor-pointer rounded border border-zinc-600 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full cursor-pointer rounded border border-slate-300 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                   value={PutStatus}
                   onChange={(e) => setPutStatus(e.target.value)}
                 >
@@ -971,7 +971,7 @@ export const DashboardAdmin = () => {
               <div className="flex justify-end space-x-3">
                 <button
                   type="button"
-                  className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                  className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
                   onClick={() => setShowEditDiscountModal(false)}
                 >
                   Batal
@@ -992,20 +992,20 @@ export const DashboardAdmin = () => {
       {/* Modal Hapus */}
       {showDeleteModal && selectedItem && (
         <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-96 rounded-lg bg-zinc-800 p-6 shadow-lg">
-            <h2 className="mb-4 text-xl font-bold text-white">
+          <div className="w-96 rounded-lg bg-slate-50 p-6 shadow-lg">
+            <h2 className="mb-4 text-xl font-bold text-slate-900">
               Konfirmasi Hapus
             </h2>
-            <p className="mb-4 text-sm text-gray-400">
+            <p className="mb-4 text-sm text-slate-500">
               Apakah Anda yakin ingin menghapus{" "}
-              <strong className="text-white">
+              <strong className="text-slate-900">
                 {selectedItem.name || selectedItem.code}
               </strong>
               ?
             </p>
             <div className="flex justify-end space-x-3">
               <button
-                className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
                 onClick={() => setShowDeleteModal(false)}
               >
                 Batal
@@ -1028,13 +1028,13 @@ export const DashboardAdmin = () => {
       {/* Modal Notifikasi Massal */}
       {showNotificationModal && (
         <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-96 rounded-lg bg-zinc-800 p-6 shadow-lg">
-            <h2 className="mb-4 text-xl font-bold text-white">
+          <div className="w-96 rounded-lg bg-slate-50 p-6 shadow-lg">
+            <h2 className="mb-4 text-xl font-bold text-slate-900">
               Kirim Notifikasi
             </h2>
             <form onSubmit={(e) => e.preventDefault()}>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Judul
                 </label>
                 <input
@@ -1043,11 +1043,11 @@ export const DashboardAdmin = () => {
                   value={Title}
                   onChange={handleInput}
                   id="title"
-                  className="mt-1 w-full rounded border border-zinc-600 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded border border-slate-300 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Pesan
                 </label>
                 <textarea
@@ -1056,12 +1056,12 @@ export const DashboardAdmin = () => {
                   onChange={handleInput}
                   id="message"
                   placeholder="Masukkan pesan notifikasi"
-                  className="mt-1 w-full rounded border border-zinc-600 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded border border-slate-300 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                 ></textarea>
               </div>
               <div className="flex justify-end space-x-3">
                 <button
-                  className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                  className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
                   onClick={() => setShowNotificationModal(false)}
                 >
                   Batal

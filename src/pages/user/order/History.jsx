@@ -55,8 +55,8 @@ export const History = () => {
   const getItemProps = (index) => ({
     className: `flex cursor-pointer items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 ${
       active === index
-        ? "bg-amber-500 text-white shadow-lg shadow-amber-500/20"
-        : "text-white hover:text-zinc-900 hover:bg-white"
+        ? "bg-accent-500 text-white shadow-lg shadow-accent-500/20"
+        : "text-slate-900 hover:text-white hover:bg-slate-900"
     }`,
     onClick: () => {
       setActive(index);
@@ -110,7 +110,7 @@ export const History = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-gradient-to-b from-zinc-800 via-zinc-700 to-zinc-800 px-4 py-6 pt-24 md:px-8 md:py-32 md:pb-0 lg:pb-8">
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-100 to-slate-50 px-4 py-6 pt-24 md:px-8 md:py-32 md:pb-0 lg:pb-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -121,16 +121,16 @@ export const History = () => {
             <GoArrowLeft
               size={30}
               onClick={() => navigate("/")}
-              className="cursor-pointer text-white transition-colors duration-300 hover:text-amber-500"
+              className="cursor-pointer text-slate-900 transition-colors duration-300 hover:text-accent-500"
             />
-            <span className="text-xl font-bold text-white">
+            <span className="text-xl font-bold text-slate-900">
               Kembali Ke Beranda
             </span>
           </div>
 
-          <div className="rounded-xl border border-zinc-700 bg-zinc-800 backdrop-blur-sm">
-            <div className="rounded-t-xl border-b border-zinc-700 bg-zinc-900 px-6 py-4">
-              <h2 className="text-xl font-bold text-white">Profile</h2>
+          <div className="rounded-xl border border-slate-200 bg-slate-50 backdrop-blur-sm">
+            <div className="rounded-t-xl border-b border-slate-200 bg-white px-6 py-4">
+              <h2 className="text-xl font-bold text-slate-900">Profile</h2>
             </div>
 
             <div className="flex py-8">
@@ -140,7 +140,7 @@ export const History = () => {
                 <motion.h2
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="text-2xl font-bold text-white"
+                  className="text-2xl font-bold text-slate-900"
                 >
                   Riwayat Pemesanan
                 </motion.h2>
@@ -156,7 +156,7 @@ export const History = () => {
                         fetchGetOrders(1, e.target.value);
                         scrollToTop();
                       }}
-                      className="cursor-pointer rounded border border-zinc-600 bg-zinc-800 px-4 py-2 text-white"
+                      className="cursor-pointer rounded border border-slate-300 bg-slate-50 px-4 py-2 text-slate-900"
                     >
                       <option value="">All</option>
                       <option value="pending">Pending</option>
@@ -176,7 +176,7 @@ export const History = () => {
                       />
                     ))
                   ) : (
-                    <p className="mt-10 text-center text-white">
+                    <p className="mt-10 text-center text-slate-900">
                       Tidak ada riwayat pemesanan.
                     </p>
                   )}
@@ -186,7 +186,7 @@ export const History = () => {
                 <div className="mt-6 flex items-center justify-center gap-4">
                   <Button
                     variant="text"
-                    className="flex cursor-pointer items-center gap-2 text-white transition-transform duration-300 hover:scale-110"
+                    className="flex cursor-pointer items-center gap-2 text-slate-900 transition-transform duration-300 hover:scale-110"
                     onClick={prevPage}
                     disabled={active === 1}
                   >
@@ -198,7 +198,7 @@ export const History = () => {
                   </div>
                   <Button
                     variant="text"
-                    className="flex cursor-pointer items-center gap-2 text-white transition-transform duration-300 hover:scale-110"
+                    className="flex cursor-pointer items-center gap-2 text-slate-900 transition-transform duration-300 hover:scale-110"
                     onClick={nextPage}
                     disabled={active === pagination.total_pages}
                   >

@@ -70,7 +70,7 @@ export const NavbarNotif = () => {
 
   return (
     <div
-      className={`fixed top-0 z-25 flex w-screen items-center justify-between gap-2 bg-zinc-900 px-4 py-6 transition-transform duration-300 md:px-10 lg:px-28 ${
+      className={`fixed top-0 z-25 flex w-screen items-center justify-between gap-2 bg-white px-4 py-6 transition-transform duration-300 md:px-10 lg:px-28 ${
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
@@ -81,22 +81,22 @@ export const NavbarNotif = () => {
             navigate("/");
           }}
         >
-          <img src={BrandLogo} alt="Brand Logo" className="w-[1.8rem]" />
-          <div className="gap-4 font-serif text-2xl font-semibold text-white md:text-3xl">
+          <img src={BrandLogo} alt="Brand Logo" className="w-[1.8rem] brightness-0" />
+          <div className="gap-4 font-serif text-2xl font-semibold text-slate-900 md:text-3xl">
             Cahaya Kreativ
           </div>
         </div>
       </div>
 
-      <div className="flex items-center gap-4 text-white md:gap-8 lg:gap-8">
-        <div className="hidden cursor-pointer gap-2 rounded-xl bg-white px-2 py-2 font-bold text-black md:flex lg:flex lg:px-6 lg:py-1">
+      <div className="flex items-center gap-4 text-slate-900 md:gap-8 lg:gap-8">
+        <div className="hidden cursor-pointer gap-2 rounded-xl bg-white px-2 py-2 font-bold text-slate-900 md:flex lg:flex lg:px-6 lg:py-1">
           <IoNotifications size={30} />
           <div className="md:text-xl">Notification</div>
         </div>
         <Menu>
           <MenuHandler>
             <Button
-              className="cursor-pointer p-1 hover:text-amber-400"
+              className="cursor-pointer p-1 hover:text-accent-400"
               ripple={false}
               size="sm"
             >
@@ -104,10 +104,10 @@ export const NavbarNotif = () => {
                 <img
                   src={userProfile.avatar_url}
                   alt="User Avatar"
-                  className="h-8 w-8 rounded-full border-2 border-amber-500"
+                  className="h-8 w-8 rounded-full border-2 border-accent-500"
                 />
               ) : (
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg text-black">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg text-slate-900">
                   {getInitials(profile?.fullname || "")}
                 </div>
               )}
@@ -118,14 +118,14 @@ export const NavbarNotif = () => {
               onClick={() => {
                 navigate("/profile-user");
               }}
-              className="p-2 hover:border-zinc-900 hover:bg-amber-400"
+              className="p-2 hover:border-slate-200 hover:bg-accent-400"
             >
               <div className="flex items-center gap-3">
                 <FaUser size={17} />
                 <span>Profile</span>
               </div>
             </MenuItem>
-            <MenuItem className="p-2 hover:bg-amber-400" onClick={handleLogout}>
+            <MenuItem className="p-2 hover:bg-accent-400" onClick={handleLogout}>
               <div className="flex items-center gap-3">
                 <LuLogOut size={17} />
                 <span>Logout</span>

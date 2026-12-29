@@ -135,7 +135,7 @@ export const ChangedPassword = () => {
     handleSave();
   };
   return (
-    <div className="text-white">
+    <div className="text-slate-900">
       <h2 className="mb-4 py-1 text-center text-lg font-semibold">
         Ganti Kata Sandi
       </h2>
@@ -162,7 +162,7 @@ export const ChangedPassword = () => {
             },
           ].map((field, index) => (
             <div key={field.id} className="space-y-2">
-              <label className="text-lg text-white">{field.label}</label>
+              <label className="text-lg text-slate-900">{field.label}</label>
               <div className="relative pt-2">
                 <input
                   type={showPasswords[field.show] ? "text" : "password"}
@@ -176,17 +176,17 @@ export const ChangedPassword = () => {
                   }
                   placeholder={field.placeholder}
                   onChange={handleInputPassword}
-                  className="w-full rounded-xl border-2 border-slate-300 px-4 py-3 pr-12 text-white placeholder-gray-400 focus:border-white focus:outline-none"
+                  className="w-full rounded-xl border-2 border-slate-300 px-4 py-3 pr-12 text-slate-900 placeholder-slate-400 focus:border-white focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => togglePasswordVisibility(field.show)}
-                  className="absolute top-1/2 right-4 -translate-y-1/2 transition-colors duration-300 hover:text-white"
+                  className="absolute top-1/2 right-4 -translate-y-1/2 transition-colors duration-300 hover:text-slate-900"
                 >
                   {showPasswords[field.show] ? (
-                    <FiEye size={20} className="cursor-pointer text-white" />
+                    <FiEye size={20} className="cursor-pointer text-slate-900" />
                   ) : (
-                    <FiEyeOff size={20} className="cursor-pointer text-white" />
+                    <FiEyeOff size={20} className="cursor-pointer text-slate-900" />
                   )}
                 </button>
               </div>

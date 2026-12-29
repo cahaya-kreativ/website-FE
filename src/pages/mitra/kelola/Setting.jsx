@@ -57,10 +57,10 @@ export const Setting = () => {
   }, [location, auth, defaultTab]);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-zinc-900">
+    <div className="flex h-screen overflow-hidden bg-white">
       {/* Sidebar Mobile Toggle */}
       <button
-        className="fixed top-4 right-4 z-50 rounded-full bg-zinc-800 p-2 text-zinc-200 shadow-md md:hidden"
+        className="fixed top-4 right-4 z-50 rounded-full bg-slate-50 p-2 text-slate-700 shadow-md md:hidden"
         onClick={toggleSidebar}
         aria-label="Toggle navigation"
       >
@@ -71,17 +71,17 @@ export const Setting = () => {
       <SidebarAdmin isOpen={sidebarOpen} onClose={toggleSidebar} />
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto bg-zinc-900 p-4 md:p-6 lg:p-8">
+      <main className="flex-1 overflow-y-auto bg-white p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-full">
           {/* Header */}
           <div className="mb-4 flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-white">Pengaturan</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Pengaturan</h1>
           </div>
 
           <div className="flex gap-4">
             {/* Menu Sidebar */}
-            <div className="w-[30%] rounded-lg bg-zinc-800 p-4">
-              <h2 className="mb-4 flex items-center gap-4 border-b border-zinc-900 px-4 py-2 text-lg font-semibold text-white">
+            <div className="w-[30%] rounded-lg bg-slate-50 p-4">
+              <h2 className="mb-4 flex items-center gap-4 border-b border-slate-200 px-4 py-2 text-lg font-semibold text-slate-900">
                 <IoMdSettings size={20} />
                 Pengaturan
               </h2>
@@ -93,7 +93,7 @@ export const Setting = () => {
                       className={`flex w-full items-center gap-4 rounded px-4 py-2 text-left text-sm transition-all ${
                         activeTab === "list-employee"
                           ? "bg-blue-600 text-white"
-                          : "cursor-pointer text-zinc-300 hover:bg-zinc-700"
+                          : "cursor-pointer text-slate-600 hover:bg-slate-100"
                       }`}
                     >
                       <FaListAlt size={20} />
@@ -109,7 +109,7 @@ export const Setting = () => {
                       className={`flex w-full items-center gap-4 rounded px-4 py-2 text-left text-sm transition-all ${
                         activeTab === "add-employee"
                           ? "bg-blue-600 text-white"
-                          : "cursor-pointer text-zinc-300 hover:bg-zinc-700"
+                          : "cursor-pointer text-slate-600 hover:bg-slate-100"
                       }`}
                     >
                       <IoPersonAdd size={20} />
@@ -124,7 +124,7 @@ export const Setting = () => {
                     className={`flex w-full items-center gap-4 rounded px-4 py-2 text-left text-sm transition-all ${
                       activeTab === "change-password"
                         ? "bg-blue-600 text-white"
-                        : "cursor-pointer text-zinc-300 hover:bg-zinc-700"
+                        : "cursor-pointer text-slate-600 hover:bg-slate-100"
                     }`}
                   >
                     <TbLockPassword size={20} />
@@ -139,7 +139,7 @@ export const Setting = () => {
                       className={`flex w-full items-center gap-4 rounded px-4 py-2 text-left text-sm transition-all ${
                         activeTab === "pengajuan-cuti"
                           ? "bg-blue-600 text-white"
-                          : "cursor-pointer text-zinc-300 hover:bg-zinc-700"
+                          : "cursor-pointer text-slate-600 hover:bg-slate-100"
                       }`}
                     >
                       <FaPlaneDeparture size={18} />
@@ -151,7 +151,7 @@ export const Setting = () => {
             </div>
 
             {/* Dynamic Content */}
-            <div className="w-[70%] rounded-lg bg-zinc-800 p-6">
+            <div className="w-[70%] rounded-lg bg-slate-50 p-6">
               {(auth?.role === "superAdmin" || auth?.role === "admin") &&
                 activeTab === "list-employee" && <ListEmployee />}
 

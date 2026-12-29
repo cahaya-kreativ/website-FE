@@ -49,7 +49,7 @@ export const NavbarMobile = () => {
           >
             <div
               className={
-                location.pathname === "/" ? `text-amber-500` : `text-zinc-900`
+                location.pathname === "/" ? `text-accent-500` : `text-slate-900`
               }
             >
               <IoHomeOutline size={25} />
@@ -57,8 +57,8 @@ export const NavbarMobile = () => {
             <span
               className={`text-sm ${
                 location.pathname === "/"
-                  ? `font-semibold text-amber-500`
-                  : `text-zinc-900`
+                  ? `font-semibold text-accent-500`
+                  : `text-slate-900`
               }`}
             >
               Home
@@ -73,8 +73,8 @@ export const NavbarMobile = () => {
             <div
               className={
                 location.pathname === "/notification"
-                  ? `text-amber-500`
-                  : `text-zinc-900`
+                  ? `text-accent-500`
+                  : `text-slate-900`
               }
             >
               <IoNotificationsOutline size={25} />
@@ -82,8 +82,8 @@ export const NavbarMobile = () => {
             <span
               className={`text-sm ${
                 location.pathname === "/notification"
-                  ? `font-semibold text-amber-500`
-                  : `text-zinc-900`
+                  ? `font-semibold text-accent-500`
+                  : `text-slate-900`
               }`}
             >
               Notifikasi
@@ -98,8 +98,8 @@ export const NavbarMobile = () => {
             <div
               className={
                 location.pathname === "/kelas-saya"
-                  ? `text-amber-500`
-                  : `text-zinc-900`
+                  ? `text-accent-500`
+                  : `text-slate-900`
               }
             >
               <FaRegCirclePlay size={25} />
@@ -107,8 +107,8 @@ export const NavbarMobile = () => {
             <span
               className={`text-sm ${
                 location.pathname === "/kelas-saya"
-                  ? `font-semibold text-amber-500`
-                  : `text-zinc-900`
+                  ? `font-semibold text-accent-500`
+                  : `text-slate-900`
               }`}
             >
               Kelas
@@ -125,8 +125,8 @@ export const NavbarMobile = () => {
                 location.pathname === "/all-kelas" ||
                 location.pathname === "/pilih-gratis" ||
                 location.pathname === "/pilih-premium"
-                  ? `text-amber-500`
-                  : `text-zinc-900`
+                  ? `text-accent-500`
+                  : `text-slate-900`
               }
             >
               <CiCircleList size={25} />
@@ -136,8 +136,8 @@ export const NavbarMobile = () => {
                 location.pathname === "/all-kelas" ||
                 location.pathname === "/pilih-gratis" ||
                 location.pathname === "/pilih-premium"
-                  ? `font-semibold text-amber-500`
-                  : `text-zinc-900`
+                  ? `font-semibold text-accent-500`
+                  : `text-slate-900`
               }`}
             >
               Kursus
@@ -152,8 +152,8 @@ export const NavbarMobile = () => {
                 location.pathname === "/profile-user" ||
                 location.pathname === "/password-user" ||
                 location.pathname === "/history"
-                  ? `text-amber-500`
-                  : `text-zinc-900`
+                  ? `text-accent-500`
+                  : `text-slate-900`
               }
             >
               <FaRegUser size={25} />
@@ -163,8 +163,8 @@ export const NavbarMobile = () => {
                 location.pathname === "/profile-user" ||
                 location.pathname === "/password-user" ||
                 location.pathname === "/history"
-                  ? `font-semibold text-amber-500`
-                  : `text-zinc-900`
+                  ? `font-semibold text-accent-500`
+                  : `text-slate-900`
               }`}
             >
               Akun
@@ -175,11 +175,11 @@ export const NavbarMobile = () => {
 
       {/* Dialog Navbar Mobile */}
       <Dialog open={open} handler={handleOpen} className="mx-5 my-48 w-fit">
-        <DialogBody className="mx-auto w-[22rem] rounded-lg border border-zinc-900 bg-white shadow-lg">
+        <DialogBody className="mx-auto w-[22rem] rounded-lg border border-slate-200 bg-white shadow-lg">
           {token !== undefined ? (
             <>
               <div
-                className="flex cursor-pointer items-center gap-3 border-b-2 border-slate-300 py-4 hover:text-amber-500"
+                className="flex cursor-pointer items-center gap-3 border-b-2 border-slate-300 py-4 hover:text-accent-500"
                 onClick={() => {
                   navigate("/profile-user");
                 }}
@@ -191,7 +191,7 @@ export const NavbarMobile = () => {
               </div>
 
               <div
-                className="flex cursor-pointer items-center gap-3 border-b-2 border-slate-300 py-4 hover:text-amber-500"
+                className="flex cursor-pointer items-center gap-3 border-b-2 border-slate-300 py-4 hover:text-accent-500"
                 onClick={() => {
                   navigate("/password-user");
                 }}
@@ -203,7 +203,7 @@ export const NavbarMobile = () => {
               </div>
 
               <div
-                className="flex cursor-pointer items-center gap-3 border-b-2 border-slate-300 py-4 hover:text-amber-500"
+                className="flex cursor-pointer items-center gap-3 border-b-2 border-slate-300 py-4 hover:text-accent-500"
                 onClick={() => {
                   navigate("/history");
                 }}
@@ -215,7 +215,7 @@ export const NavbarMobile = () => {
               </div>
 
               <div
-                className="flex cursor-pointer items-center gap-3 py-4 hover:text-amber-500"
+                className="flex cursor-pointer items-center gap-3 py-4 hover:text-accent-500"
                 onClick={handleLogout}
               >
                 <div>
@@ -226,7 +226,7 @@ export const NavbarMobile = () => {
             </>
           ) : (
             <div
-              className="flex cursor-pointer items-center gap-3 py-4 hover:text-amber-500"
+              className="flex cursor-pointer items-center gap-3 py-4 hover:text-accent-500"
               onClick={() => {
                 navigate("/login");
               }}

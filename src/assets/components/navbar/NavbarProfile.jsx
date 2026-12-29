@@ -60,7 +60,7 @@ export const NavbarProfile = () => {
 
   return (
     <div
-      className={`fixed top-0 z-25 flex w-screen items-center justify-between bg-zinc-900 px-6 py-6 transition-transform duration-300 md:px-14 lg:px-28 ${
+      className={`fixed top-0 z-25 flex w-screen items-center justify-between bg-white px-6 py-6 transition-transform duration-300 md:px-14 lg:px-28 ${
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
@@ -68,18 +68,18 @@ export const NavbarProfile = () => {
         className="flex cursor-pointer items-center gap-2"
         onClick={() => navigate("/")}
       >
-        <img src={BrandLogo} alt="Brand Logo" className="w-[1.8rem]" />
-        <div className="font-serif text-2xl font-semibold text-white md:text-3xl">
+        <img src={BrandLogo} alt="Brand Logo" className="w-[1.8rem] brightness-0" />
+        <div className="font-serif text-2xl font-semibold text-slate-900 md:text-3xl">
           Cahaya Kreativ
         </div>
       </div>
 
-      <div className="flex gap-4 text-base text-white md:flex lg:hidden">
+      <div className="flex gap-4 text-base text-slate-900 md:flex lg:hidden">
         <div
           className="relative cursor-pointer"
           onClick={() => navigate("/notification")}
         >
-          <IoNotifications size={30} className="hover:text-amber-400" />
+          <IoNotifications size={30} className="hover:text-accent-400" />
           {unreadNotificationsCount > 0 && (
             <span className="absolute -top-1 -right-1 rounded-full bg-red-500 px-1 text-xs font-bold text-white">
               {unreadNotificationsCount}
@@ -91,19 +91,19 @@ export const NavbarProfile = () => {
         </div>
       </div>
 
-      <div className="hidden items-center gap-4 text-white md:hidden md:gap-8 lg:flex lg:gap-8">
+      <div className="hidden items-center gap-4 text-slate-900 md:hidden md:gap-8 lg:flex lg:gap-8">
         <div
           className="relative cursor-pointer"
           onClick={() => navigate("/notification")}
         >
-          <IoNotifications size={30} className="hover:text-amber-400" />
+          <IoNotifications size={30} className="hover:text-accent-400" />
           {unreadNotificationsCount > 0 && (
             <span className="absolute -top-1 -right-1 rounded-full bg-red-500 px-1 text-xs font-bold text-white">
               {unreadNotificationsCount}
             </span>
           )}
         </div>
-        <div className="flex cursor-pointer rounded-xl bg-white px-2 py-1 font-bold text-zinc-900 md:gap-4 md:px-6 lg:gap-2 lg:px-6">
+        <div className="flex cursor-pointer rounded-xl bg-white px-2 py-1 font-bold text-slate-900 md:gap-4 md:px-6 lg:gap-2 lg:px-6">
           <FaUser size={30} />
           <div className="text-lg">Profile</div>
         </div>
@@ -130,26 +130,26 @@ export const NavbarProfile = () => {
 
             <div className="flex flex-col gap-6 py-4">
               <span
-                className="cursor-pointer text-xl font-bold hover:text-amber-400"
+                className="cursor-pointer text-xl font-bold hover:text-accent-400"
                 onClick={() => navigate("/profile-user")}
               >
                 Profile
               </span>
               <span
-                className="cursor-pointer text-xl font-bold hover:text-amber-400"
+                className="cursor-pointer text-xl font-bold hover:text-accent-400"
                 onClick={() => navigate("/password-user")}
               >
                 Ubah Password
               </span>
               <span
-                className="cursor-pointer text-xl font-bold hover:text-amber-400"
+                className="cursor-pointer text-xl font-bold hover:text-accent-400"
                 onClick={() => navigate("/history")}
               >
                 Riwayat Pemesanan
               </span>
               <div className="flex items-center gap-3" onClick={handleLogout}>
                 <LuLogOut size={25} />
-                <span className="cursor-pointer text-xl font-bold hover:text-amber-400">
+                <span className="cursor-pointer text-xl font-bold hover:text-accent-400">
                   Logout
                 </span>
               </div>

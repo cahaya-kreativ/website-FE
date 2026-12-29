@@ -143,7 +143,7 @@ export const PaymentOrder = () => {
   return (
     <>
       <motion.div
-        className="min-h-screen bg-zinc-900 md:mt-16"
+        className="min-h-screen bg-white md:mt-16"
         initial={{ opacity: 0 }} // Opacity awal
         animate={{ opacity: 1 }} // Opacity akhir
         transition={{ duration: 0.5 }} // Durasi transisi
@@ -152,7 +152,7 @@ export const PaymentOrder = () => {
         {<NavbarLogin style={{ zIndex: 1 }} />}
 
         {/* Main Content */}
-        <div className="mx-auto max-w-7xl bg-zinc-900 px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl bg-white px-4 py-8 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
             {/* Left Section */}
             <motion.div
@@ -162,7 +162,7 @@ export const PaymentOrder = () => {
               transition={{ duration: 0.3 }} // Durasi transisi
             >
               {/* Breadcrumb */}
-              <div className="mt-12 mb-4 border-b border-gray-600 pb-2 text-gray-300 md:mt-10 md:flex md:justify-between">
+              <div className="mt-12 mb-4 border-b border-slate-300 pb-2 text-slate-600 md:mt-10 md:flex md:justify-between">
                 <button
                   className="group flex cursor-pointer items-center transition-colors hover:text-blue-600"
                   onClick={() => navigate(-1)}
@@ -176,7 +176,7 @@ export const PaymentOrder = () => {
                     className={
                       openSections[1]
                         ? "hidden cursor-pointer font-medium text-blue-500 md:block"
-                        : "hidden cursor-pointer font-medium text-white md:block"
+                        : "hidden cursor-pointer font-medium text-slate-900 md:block"
                     }
                     onClick={() => toggleSection(1)}
                   >
@@ -186,7 +186,7 @@ export const PaymentOrder = () => {
                     className={
                       openSections[1]
                         ? "block cursor-pointer font-medium text-blue-500 md:hidden"
-                        : "block cursor-pointer font-medium text-white md:hidden"
+                        : "block cursor-pointer font-medium text-slate-900 md:hidden"
                     }
                     onClick={() => toggleSection(1)}
                   >
@@ -197,7 +197,7 @@ export const PaymentOrder = () => {
                     className={
                       openSections[2]
                         ? "cursor-pointer font-medium text-blue-500"
-                        : "cursor-pointer font-medium text-white"
+                        : "cursor-pointer font-medium text-slate-900"
                     }
                     onClick={() => toggleSection(2)}
                   >
@@ -208,7 +208,7 @@ export const PaymentOrder = () => {
                     className={
                       openSections[3]
                         ? "cursor-pointer font-medium text-blue-500"
-                        : "cursor-pointer font-medium text-white"
+                        : "cursor-pointer font-medium text-slate-900"
                     }
                     onClick={() => toggleSection(3)}
                   >
@@ -218,29 +218,29 @@ export const PaymentOrder = () => {
               </div>
 
               {/* Customer Information Section */}
-              <div className="rounded-lg bg-zinc-800 p-6 shadow-md">
+              <div className="rounded-lg bg-slate-50 p-6 shadow-md">
                 <button
                   onClick={() => toggleSection(1)}
-                  className="flex w-full cursor-pointer justify-between border-b border-white pb-2 text-left text-white"
+                  className="flex w-full cursor-pointer justify-between border-b border-white pb-2 text-left text-slate-900"
                 >
-                  <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-                    <CircleUser className="text-amber-500" size={20} />
+                  <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                    <CircleUser className="text-accent-500" size={20} />
                     User Information
                   </h3>
                   <span>{openSections[1] ? "-" : "+"}</span>
                 </button>
                 {openSections[1] && (
                   <div className="space-y-2 px-2 pt-2">
-                    <p className="text-zinc-300">
-                      <span className="font-medium text-white">Name:</span>{" "}
+                    <p className="text-slate-600">
+                      <span className="font-medium text-slate-900">Name:</span>{" "}
                       {userData?.fullname}
                     </p>
-                    <p className="text-zinc-300">
-                      <span className="font-medium text-white">Email:</span>{" "}
+                    <p className="text-slate-600">
+                      <span className="font-medium text-slate-900">Email:</span>{" "}
                       {userData?.email}
                     </p>
-                    <p className="text-zinc-300">
-                      <span className="font-medium text-white">
+                    <p className="text-slate-600">
+                      <span className="font-medium text-slate-900">
                         Phone Number:
                       </span>{" "}
                       {userData?.phoneNumber}
@@ -250,27 +250,27 @@ export const PaymentOrder = () => {
               </div>
 
               {/* Pick Date Section */}
-              <div className="mt-4 rounded-lg border-b border-gray-600 bg-zinc-800 p-6 shadow-md">
+              <div className="mt-4 rounded-lg border-b border-slate-300 bg-slate-50 p-6 shadow-md">
                 <button
                   onClick={() => toggleSection(2)}
-                  className="flex w-full cursor-pointer justify-between border-b border-white pb-2 text-left text-white"
+                  className="flex w-full cursor-pointer justify-between border-b border-white pb-2 text-left text-slate-900"
                 >
-                  <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-                    <Calendar className="text-amber-500" size={20} />
+                  <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                    <Calendar className="text-accent-500" size={20} />
                     Schedule Information
                   </h3>
                   <span>{openSections[2] ? "-" : "+"}</span>
                 </button>
                 {openSections[2] && (
                   <div className="grid gap-6 py-4 md:grid-cols-2">
-                    <motion.div className="rounded-xl border border-zinc-600/50 bg-zinc-700/30 p-4">
+                    <motion.div className="rounded-xl border border-slate-300/50 bg-slate-100/30 p-4">
                       <div className="mb-3 flex items-center gap-3">
-                        <div className="rounded-lg bg-amber-500/10 p-2 text-amber-500">
+                        <div className="rounded-lg bg-accent-500/10 p-2 text-accent-500">
                           <Calendar size={20} />
                         </div>
-                        <span className="font-medium text-white">Date</span>
+                        <span className="font-medium text-slate-900">Date</span>
                       </div>
-                      <p className="text-zinc-300">
+                      <p className="text-slate-600">
                         {orderDetail?.schedule.date ===
                         orderDetail?.schedule.endDate ? (
                           format(
@@ -293,14 +293,14 @@ export const PaymentOrder = () => {
                       </p>
                     </motion.div>
 
-                    <motion.div className="rounded-xl border border-zinc-600/50 bg-zinc-700/30 p-4">
+                    <motion.div className="rounded-xl border border-slate-300/50 bg-slate-100/30 p-4">
                       <div className="mb-3 flex items-center gap-3">
-                        <div className="rounded-lg bg-amber-500/10 p-2 text-amber-500">
+                        <div className="rounded-lg bg-accent-500/10 p-2 text-accent-500">
                           <Clock size={20} />
                         </div>
-                        <span className="font-medium text-white">Time</span>
+                        <span className="font-medium text-slate-900">Time</span>
                       </div>
-                      <p className="text-zinc-300">
+                      <p className="text-slate-600">
                         {orderDetail?.schedule.time ===
                         orderDetail?.schedule.endTime ? (
                           orderDetail?.schedule.endTime + " WIB"
@@ -313,28 +313,28 @@ export const PaymentOrder = () => {
                       </p>
                     </motion.div>
 
-                    <motion.div className="rounded-xl border border-zinc-600/50 bg-zinc-700/30 p-4 md:col-span-2">
+                    <motion.div className="rounded-xl border border-slate-300/50 bg-slate-100/30 p-4 md:col-span-2">
                       <div className="mb-3 flex items-center gap-3">
-                        <div className="rounded-lg bg-amber-500/10 p-2 text-amber-500">
+                        <div className="rounded-lg bg-accent-500/10 p-2 text-accent-500">
                           <MapPin size={20} />
                         </div>
-                        <span className="font-medium text-white">Location</span>
+                        <span className="font-medium text-slate-900">Location</span>
                       </div>
-                      <p className="text-zinc-300">
+                      <p className="text-slate-600">
                         {orderDetail?.schedule.location}
                       </p>
                     </motion.div>
 
-                    <motion.div className="rounded-xl border border-zinc-600/50 bg-zinc-700/30 p-4 md:col-span-2">
+                    <motion.div className="rounded-xl border border-slate-300/50 bg-slate-100/30 p-4 md:col-span-2">
                       <div className="mb-3 flex items-center gap-3">
-                        <div className="rounded-lg bg-amber-500/10 p-2 text-amber-500">
+                        <div className="rounded-lg bg-accent-500/10 p-2 text-accent-500">
                           <FileText size={20} />
                         </div>
-                        <span className="font-medium text-white">
+                        <span className="font-medium text-slate-900">
                           Additional Note
                         </span>
                       </div>
-                      <p className="text-zinc-300">
+                      <p className="text-slate-600">
                         {orderDetail?.note || "No additional notes"}
                       </p>
                     </motion.div>
@@ -343,13 +343,13 @@ export const PaymentOrder = () => {
               </div>
 
               {/* Payment Method Section */}
-              <div className="mt-4 rounded-lg border-b border-gray-600 bg-zinc-800 p-6 shadow-md">
+              <div className="mt-4 rounded-lg border-b border-slate-300 bg-slate-50 p-6 shadow-md">
                 <button
                   onClick={() => toggleSection(3)}
-                  className="flex w-full cursor-pointer justify-between border-b border-white pb-2 text-left text-white"
+                  className="flex w-full cursor-pointer justify-between border-b border-white pb-2 text-left text-slate-900"
                 >
-                  <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-                    <Banknote className="text-amber-500" size={20} />
+                  <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                    <Banknote className="text-accent-500" size={20} />
                     Payment Method
                   </h3>
                   <span>{openSections[3] ? "-" : "+"}</span>
@@ -360,7 +360,7 @@ export const PaymentOrder = () => {
                     {/* Jika sudah ada link Midtrans */}
                     {hasMidtransLink ? (
                       <div className="space-y-4">
-                        <p className="text-white">
+                        <p className="text-slate-900">
                           Anda sedang membayar:
                           <strong>
                             {" "}
@@ -369,7 +369,7 @@ export const PaymentOrder = () => {
                               : `DP Tahap ${nextUnpaidPayment.payment_stage}`}
                           </strong>
                         </p>
-                        <div className="w-full overflow-hidden rounded-lg border border-amber-500 shadow-lg md:w-[70%]">
+                        <div className="w-full overflow-hidden rounded-lg border border-accent-500 shadow-lg md:w-[70%]">
                           <iframe
                             src={nextUnpaidPayment.payment_url}
                             title="Midtrans Payment"
@@ -384,13 +384,13 @@ export const PaymentOrder = () => {
                     ) : (
                       // Belum ada link Midtrans sama sekali → tampilkan form
                       <>
-                        <label className="block text-white">
+                        <label className="block text-slate-900">
                           Pilih Metode Pembayaran
                         </label>
                         <select
                           value={selectedMethod}
                           onChange={(e) => setSelectedMethod(e.target.value)}
-                          className="mt-2 w-full cursor-pointer rounded-lg border border-gray-300 px-4 py-3 text-amber-500 transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                          className="mt-2 w-full cursor-pointer rounded-lg border border-slate-300 px-4 py-3 text-accent-500 transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                         >
                           <option value="">-- Pilih Metode --</option>
                           <option value="fullPayment">Full Payment</option>
@@ -420,8 +420,8 @@ export const PaymentOrder = () => {
               animate={{ y: 0 }} // Bergerak ke posisi Y 0
               transition={{ duration: 0.3 }} // Durasi transisi
             >
-              <div className="rounded-lg border-b border-gray-600 bg-zinc-800 p-6 shadow-md">
-                <h2 className="mb-6 text-xl font-semibold text-white">
+              <div className="rounded-lg border-b border-slate-300 bg-slate-50 p-6 shadow-md">
+                <h2 className="mb-6 text-xl font-semibold text-slate-900">
                   Order Summary
                 </h2>
                 <div className="space-y-4">
@@ -434,53 +434,53 @@ export const PaymentOrder = () => {
                         <img
                           src={detail.product?.image}
                           alt="Product"
-                          className="h-12 w-12 rounded-md bg-gray-100"
+                          className="h-12 w-12 rounded-md bg-slate-100"
                         />
                         <div className="ml-4">
-                          <p className="font-medium text-white">
+                          <p className="font-medium text-slate-900">
                             {detail.product.name}
                           </p>
-                          <p className="text-sm text-gray-300">
+                          <p className="text-sm text-slate-600">
                             Quantity: {detail.quantity}
                           </p>
                         </div>
                       </div>
-                      <span className="font-medium text-white">
+                      <span className="font-medium text-slate-900">
                         {formatPrice(detail.subtotal)}
                       </span>
                     </div>
                   ))}
                 </div>
-                <div className="my-6 border-t border-gray-200"></div>
+                <div className="my-6 border-t border-slate-200"></div>
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-gray-300">Duration</span>
-                    <span className="font-medium text-white">
+                    <span className="text-slate-600">Duration</span>
+                    <span className="font-medium text-slate-900">
                       {formatDuration(
                         orderDetail.orderDetails?.[0].product?.duration,
                       )}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-300">Price</span>
-                    <span className="font-medium text-white">
+                    <span className="text-slate-600">Price</span>
+                    <span className="font-medium text-slate-900">
                       {formatPrice(orderDetail.orderDetails?.[0].price)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-300">Discount</span>
+                    <span className="text-slate-600">Discount</span>
                     <span className="font-medium text-blue-500">
                       - {formatPrice(orderDetail.orderDetails?.[0].discount)}
                     </span>
                   </div>
                 </div>
-                <div className="my-6 border-t border-gray-200"></div>
+                <div className="my-6 border-t border-slate-200"></div>
                 <div className="mb-6">
                   <div className="flex justify-between">
-                    <span className="text-lg font-semibold text-white">
+                    <span className="text-lg font-semibold text-slate-900">
                       Total
                     </span>
-                    <span className="text-lg font-bold text-white">
+                    <span className="text-lg font-bold text-slate-900">
                       {formatPrice(orderDetail?.total_amount)}
                     </span>
                   </div>

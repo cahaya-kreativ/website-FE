@@ -177,7 +177,7 @@ export const Register = () => {
           transition={{ duration: 0.6 }}
         >
           <div className="mx-auto flex w-[22rem] flex-col lg:w-[30rem]">
-            <span className="items-center py-6 text-4xl font-bold text-zinc-900">
+            <span className="items-center py-6 text-4xl font-bold text-slate-900">
               Daftar
             </span>
 
@@ -188,7 +188,7 @@ export const Register = () => {
                 <input
                   placeholder="Nama Lengkap"
                   onChange={handleInput}
-                  className="rounded-xl border-2 border-slate-300 px-4 py-3 focus:border-zinc-900 focus:outline-none"
+                  className="rounded-xl border-2 border-slate-300 px-4 py-3 focus:border-slate-200 focus:outline-none"
                   type="text"
                   value={FullName}
                   id="nama"
@@ -201,7 +201,7 @@ export const Register = () => {
                 <input
                   placeholder="JohnDoe@gmail.com"
                   onChange={handleInput}
-                  className="rounded-xl border-2 border-slate-300 px-4 py-3 focus:border-zinc-900 focus:outline-none"
+                  className="rounded-xl border-2 border-slate-300 px-4 py-3 focus:border-slate-200 focus:outline-none"
                   type="email"
                   value={Email}
                   id="email"
@@ -214,7 +214,7 @@ export const Register = () => {
                 <input
                   placeholder="08"
                   onChange={handleInput}
-                  className="rounded-xl border-2 border-slate-300 px-4 py-3 focus:border-zinc-900 focus:outline-none"
+                  className="rounded-xl border-2 border-slate-300 px-4 py-3 focus:border-slate-200 focus:outline-none"
                   type="tel"
                   value={PhoneNumber}
                   id="telepon"
@@ -228,7 +228,7 @@ export const Register = () => {
                   <input
                     placeholder="Masukkan Password"
                     onChange={handleInput}
-                    className="rounded-xl border-2 border-slate-300 px-4 py-3 focus:border-zinc-900 focus:outline-none"
+                    className="rounded-xl border-2 border-slate-300 px-4 py-3 focus:border-slate-200 focus:outline-none"
                     type={showPassword ? "text" : "password"}
                     value={Password}
                     id="password"
@@ -253,7 +253,7 @@ export const Register = () => {
               <div className="flex flex-col py-2">
                 <button
                   type="button"
-                  className="cursor-pointer rounded-xl bg-zinc-900 py-3 text-lg font-semibold text-white hover:bg-zinc-800"
+                  className="cursor-pointer rounded-xl bg-accent-500 py-3 text-lg font-semibold text-white hover:bg-accent-600"
                   onClick={() => {
                     validateForm();
                   }}
@@ -263,10 +263,10 @@ export const Register = () => {
               </div>
 
               <div className="text-center">
-                <span className="items-center justify-center py-6 text-center text-black">
+                <span className="items-center justify-center py-6 text-center text-slate-900">
                   Sudah punya akun?
                   <span
-                    className="cursor-pointer px-2 font-bold text-zinc-900 underline underline-offset-1 hover:text-amber-500"
+                    className="cursor-pointer px-2 font-bold text-slate-900 underline underline-offset-1 hover:text-accent-500"
                     onClick={() => {
                       navigate("/Login");
                     }}
@@ -280,10 +280,10 @@ export const Register = () => {
         </motion.div>
       </div>
 
-      <div className="hidden h-screen w-2/5 items-center justify-center bg-zinc-900 md:flex lg:flex">
+      <div className="hidden h-screen w-2/5 items-center justify-center bg-white md:flex lg:flex">
         <div className="flex items-center justify-center gap-6">
           {/* <img src={BrandLogo} alt="Brand Logo" className="w-[15%]" /> */}
-          <span className="text-center font-serif text-6xl text-white">
+          <span className="text-center font-serif text-6xl text-slate-900">
             Cahaya Kreativ
           </span>
         </div>

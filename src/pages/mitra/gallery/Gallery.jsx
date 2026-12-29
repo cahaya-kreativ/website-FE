@@ -109,7 +109,7 @@ export const Gallery = () => {
   return (
     <>
       {!token ? <NavbarHome /> : <NavbarLogin style={{ zIndex: 1 }} />}
-      <div className="min-h-screen bg-gradient-to-b from-zinc-800 via-zinc-700 to-zinc-800 px-4 py-16">
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-100 to-slate-50 px-4 py-16">
         <div className="container mx-auto pt-10 md:pt-16">
           {/* Judul Halaman */}
           <motion.div
@@ -118,10 +118,10 @@ export const Gallery = () => {
             transition={{ duration: 0.5 }}
             className="mx-auto mb-12 max-w-3xl text-center"
           >
-            <h1 className="mb-4 text-4xl font-bold text-white">
+            <h1 className="mb-4 text-4xl font-bold text-slate-900">
               Gallery Cahaya Kreativ
             </h1>
-            <p className="text-xl text-gray-300">
+            <p className="text-xl text-slate-600">
               Dokumentasi hasil karya kami dalam berbagai momen spesial
             </p>
           </motion.div>
@@ -147,8 +147,8 @@ export const Gallery = () => {
                 }}
                 className={`cursor-pointer rounded-full px-6 py-2.5 text-sm font-medium transition-all duration-300 ease-in-out ${
                   activeFilter === filter.value
-                    ? "bg-amber-500 text-white shadow-md"
-                    : "bg-zinc-800 text-gray-300 shadow-sm hover:bg-zinc-700"
+                    ? "bg-accent-500 text-white shadow-md"
+                    : "bg-slate-50 text-slate-600 shadow-sm hover:bg-slate-100"
                 }`}
               >
                 {filter.label}
@@ -173,7 +173,7 @@ export const Gallery = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.05 }}
-                    className="group flex min-w-[250px] flex-col items-center overflow-hidden rounded-lg bg-zinc-900 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                    className="group flex min-w-[250px] flex-col items-center overflow-hidden rounded-lg bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                   >
                     <div className="relative h-64 w-full overflow-hidden">
                       <img
@@ -191,7 +191,7 @@ export const Gallery = () => {
                   animate={{ opacity: 1 }}
                   className="col-span-full py-20 text-center"
                 >
-                  <p className="text-xl text-gray-300">
+                  <p className="text-xl text-slate-600">
                     Tidak ada data dalam kategori ini
                   </p>
                 </motion.div>

@@ -57,7 +57,7 @@ export const TentangKami = () => {
       quote:
         "Setiap momen adalah kesempatan untuk menciptakan kenangan yang abadi.",
       expertise: ["Brand Strategy", "Creative Direction", "Content Planning"],
-      icon: <FaCamera className="text-amber-500" size={24} />,
+      icon: <FaCamera className="text-accent-500" size={24} />,
     }, */
     {
       id: 2,
@@ -68,7 +68,7 @@ export const TentangKami = () => {
       quote:
         "Video adalah cara terbaik untuk menceritakan sebuah kisah yang berkesan.",
       expertise: ["Wedding Cinematography", "Corporate Videos", "Music Videos"],
-      icon: <FaVideo className="text-amber-500" size={24} />,
+      icon: <FaVideo className="text-accent-500" size={24} />,
     },
     {
       id: 3,
@@ -78,7 +78,7 @@ export const TentangKami = () => {
         "https://ik.imagekit.io/cahayakreativ/Foto%20Mitra/IMG_3318.jpg?updatedAt=1748442594992",
       quote: "Kreativitas adalah kunci untuk menghasilkan karya yang berbeda.",
       expertise: ["Wedding Photography", "Portrait", "Event Documentation"],
-      icon: <FaLightbulb className="text-amber-500" size={24} />,
+      icon: <FaLightbulb className="text-accent-500" size={24} />,
     },
     {
       id: 4,
@@ -88,14 +88,14 @@ export const TentangKami = () => {
         "https://ik.imagekit.io/cahayakreativ/Foto%20Mitra/IMG_3326.jpg?updatedAt=1748442594610",
       quote: "Konten yang baik adalah perpaduan antara seni dan strategi.",
       expertise: ["Content Creation", "Social Media", "Copywriting"],
-      icon: <FaPencilAlt className="text-amber-500" size={24} />,
+      icon: <FaPencilAlt className="text-accent-500" size={24} />,
     },
   ];
 
   return (
     <>
       {!token ? <NavbarHome /> : <NavbarLogin style={{ zIndex: 1 }} />}
-      <div className="min-h-screen bg-zinc-900">
+      <div className="min-h-screen bg-white">
         {/* Hero Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -103,20 +103,20 @@ export const TentangKami = () => {
           transition={{ duration: 0.6 }}
         >
           <div className="relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-b from-zinc-900/80 to-zinc-900" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white/80 to-white" />
             <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
               <div className="text-center">
-                <h1 className="font-serif text-4xl font-bold text-white sm:text-5xl md:text-6xl">
+                <h1 className="font-serif text-4xl font-bold text-slate-900 sm:text-5xl md:text-6xl">
                   Tentang Kami
                 </h1>
-                <p className="mx-auto mt-6 max-w-3xl text-xl text-gray-300">
+                <p className="mx-auto mt-6 max-w-3xl text-xl text-slate-600">
                   Kami adalah tim kreatif yang berdedikasi untuk menghadirkan
                   solusi visual terbaik bagi setiap klien kami.
                 </p>
                 <button
                   type="button"
                   onClick={() => navigate("/chat")}
-                  className="mx-auto mt-8 flex transform cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-white bg-transparent px-6 py-3 text-base font-semibold text-white transition duration-300 hover:scale-110 md:text-lg"
+                  className="mx-auto mt-8 flex transform cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-white bg-transparent px-6 py-3 text-base font-semibold text-slate-900 transition duration-300 hover:scale-110 md:text-lg"
                 >
                   Hubungi Kami
                   <BsChatDotsFill size={20} />
@@ -126,7 +126,7 @@ export const TentangKami = () => {
           </div>
 
           {/* Company Description */}
-          <div className="bg-zinc-800 py-16 md:py-24">
+          <div className="bg-slate-50 py-16 md:py-24">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="grid items-center gap-12 md:grid-cols-2">
                 <div className="relative h-[300px] overflow-hidden rounded-xl md:h-[400px]">
@@ -135,20 +135,20 @@ export const TentangKami = () => {
                     alt="Our Team"
                     className="absolute inset-0 h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-900/50 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-white/50 to-transparent" />
                 </div>
                 <div className="space-y-6">
-                  <h2 className="font-serif text-3xl font-bold text-white md:text-4xl">
+                  <h2 className="font-serif text-3xl font-bold text-slate-900 md:text-4xl">
                     Cahaya Kreativ Studio
                   </h2>
-                  <p className="text-gray-300">
+                  <p className="text-slate-600">
                     Didirikan pada tahun 2021, Cahaya Kreativ Studio telah
                     berkembang menjadi salah satu studio kreatif terkemuka di
                     Indonesia. Kami menggabungkan keahlian teknis dengan visi
                     artistik untuk menciptakan konten visual yang memukau dan
                     bermakna.
                   </p>
-                  <p className="text-gray-300">
+                  <p className="text-slate-600">
                     Dengan tim profesional yang berpengalaman dan peralatan
                     berteknologi tinggi, kami berkomitmen untuk memberikan hasil
                     terbaik dalam setiap proyek. Fokus kami adalah menciptakan
@@ -166,20 +166,20 @@ export const TentangKami = () => {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-12 md:grid-cols-2">
               <div className="space-y-6">
-                <h2 className="font-serif text-3xl font-bold text-white md:text-4xl">
+                <h2 className="font-serif text-3xl font-bold text-slate-900 md:text-4xl">
                   Visi Kami
                 </h2>
-                <p className="text-gray-300">
+                <p className="text-slate-600">
                   Menjadi mitra terpercaya dalam menghadirkan solusi kreatif
                   yang inovatif dan berkualitas tinggi, serta memberikan dampak
                   positif bagi klien dan masyarakat.
                 </p>
               </div>
               <div className="space-y-6">
-                <h2 className="font-serif text-3xl font-bold text-white md:text-4xl">
+                <h2 className="font-serif text-3xl font-bold text-slate-900 md:text-4xl">
                   Misi Kami
                 </h2>
-                <ul className="list-inside list-disc space-y-3 text-gray-300">
+                <ul className="list-inside list-disc space-y-3 text-slate-600">
                   <li>
                     Menghadirkan layanan dokumentasi profesional berkualitas
                     tinggi
@@ -198,13 +198,13 @@ export const TentangKami = () => {
         </div>
 
         {/* Team Members */}
-        <div className="bg-zinc-800 py-16 md:py-24">
+        <div className="bg-slate-50 py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center md:mb-16">
-              <h2 className="font-serif text-3xl font-bold text-white md:text-4xl">
+              <h2 className="font-serif text-3xl font-bold text-slate-900 md:text-4xl">
                 Creative Founders
               </h2>
-              <p className="mt-4 text-gray-300">
+              <p className="mt-4 text-slate-600">
                 Berkenalan dengan para profesional kreatif di balik setiap
                 proyek kami
               </p>
@@ -215,7 +215,7 @@ export const TentangKami = () => {
               {teamMembers.map((member) => (
                 <div
                   key={member.id}
-                  className="group relative h-[600px] transform overflow-hidden rounded-xl bg-zinc-900 transition duration-300 hover:scale-105"
+                  className="group relative h-[600px] transform overflow-hidden rounded-xl bg-white transition duration-300 hover:scale-105"
                 >
                   <div className="relative h-[250px]">
                     <img
@@ -223,38 +223,38 @@ export const TentangKami = () => {
                       alt={member.name}
                       className="h-full w-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-white to-transparent" />
                   </div>
                   <div className="relative space-y-2 p-4">
                     <div className="flex items-center gap-3">
                       {member.icon}
-                      <h3 className="text-xl font-bold text-white">
+                      <h3 className="text-xl font-bold text-slate-900">
                         {member.name}
                       </h3>
                     </div>
-                    <p className="text-amber-500">{member.role}</p>
+                    <p className="text-accent-500">{member.role}</p>
                     <div className="relative flex min-h-[100px] items-center justify-center px-4 py-2 text-center">
                       <BiSolidQuoteAltLeft
-                        className="absolute top-0 left-0 text-amber-500/30"
+                        className="absolute top-0 left-0 text-accent-500/30"
                         size={20}
                       />
-                      <p className="z-10 text-sm text-gray-300">
+                      <p className="z-10 text-sm text-slate-600">
                         {member.quote}
                       </p>
                       <BiSolidQuoteAltRight
-                        className="absolute right-0 bottom-0 text-amber-500/30"
+                        className="absolute right-0 bottom-0 text-accent-500/30"
                         size={20}
                       />
                     </div>
                     <div className="pt-4">
-                      <p className="mb-2 text-sm font-semibold text-white">
+                      <p className="mb-2 text-sm font-semibold text-slate-900">
                         Keahlian:
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {member.expertise.map((skill, index) => (
                           <span
                             key={index}
-                            className="rounded-full bg-amber-500/10 px-3 py-1 text-xs text-amber-500"
+                            className="rounded-full bg-accent-500/10 px-3 py-1 text-xs text-accent-500"
                           >
                             {skill}
                           </span>
@@ -273,34 +273,34 @@ export const TentangKami = () => {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
               <div className="text-center">
-                <div className="text-4xl font-bold text-amber-500 md:text-5xl">
+                <div className="text-4xl font-bold text-accent-500 md:text-5xl">
                   4+
                 </div>
-                <div className="mt-2 text-sm text-gray-300 md:text-base">
+                <div className="mt-2 text-sm text-slate-600 md:text-base">
                   Tahun Pengalaman
                 </div>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold text-amber-500 md:text-5xl">
+                <div className="text-4xl font-bold text-accent-500 md:text-5xl">
                   50+
                 </div>
-                <div className="mt-2 text-sm text-gray-300 md:text-base">
+                <div className="mt-2 text-sm text-slate-600 md:text-base">
                   Proyek Selesai
                 </div>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold text-amber-500 md:text-5xl">
+                <div className="text-4xl font-bold text-accent-500 md:text-5xl">
                   50+
                 </div>
-                <div className="mt-2 text-sm text-gray-300 md:text-base">
+                <div className="mt-2 text-sm text-slate-600 md:text-base">
                   Klien Puas
                 </div>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold text-amber-500 md:text-5xl">
+                <div className="text-4xl font-bold text-accent-500 md:text-5xl">
                   4.9
                 </div>
-                <div className="mt-2 text-sm text-gray-300 md:text-base">
+                <div className="mt-2 text-sm text-slate-600 md:text-base">
                   Rating Klien
                 </div>
               </div>

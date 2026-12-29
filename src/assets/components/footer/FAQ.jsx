@@ -15,7 +15,7 @@ function Icon({ id, open }) {
       viewBox="0 0 24 24"
       strokeWidth={2}
       stroke="currentColor"
-      className={`${id === open ? "rotate-180 text-amber-500" : "text-gray-400"} h-5 w-5 transition-transform duration-300`}
+      className={`${id === open ? "rotate-180 text-accent-500" : "text-slate-500"} h-5 w-5 transition-transform duration-300`}
     >
       <path
         strokeLinecap="round"
@@ -74,11 +74,11 @@ export default function FAQ() {
         <div className="flex flex-col gap-3">
           <p>Alur kerja kami dibuat sangat jelas dan terstruktur melalui beberapa tahapan:</p>
           <ul className="list-disc pl-5 space-y-2">
-            <li><strong className="text-gray-300">Konsultasi & Briefing:</strong> Diskusi awal untuk memahami kebutuhan, visi, dan goals bisnis Anda.</li>
-            <li><strong className="text-gray-300">Perencanaan & Kontrak:</strong> Penyusunan konsep kreatif, kesepakatan timeline, biaya, serta pembayaran DP.</li>
-            <li><strong className="text-gray-300">Proses Produksi:</strong> Tim kami mulai mengeksekusi proyek (baik syuting, desain media sosial, atau coding sistem IT).</li>
-            <li><strong className="text-gray-300">Review & Revisi:</strong> Kami memberikan hasil awal kepada Anda untuk ditinjau dan direvisi jika ada bagian yang kurang sesuai.</li>
-            <li><strong className="text-gray-300">Pelunasan & Handover:</strong> Setelah hasil disetujui dan administrasi dilunasi, seluruh file final atau akses sistem akan diserahkan sepenuhnya kepada Anda.</li>
+            <li><strong className="text-slate-600">Konsultasi & Briefing:</strong> Diskusi awal untuk memahami kebutuhan, visi, dan goals bisnis Anda.</li>
+            <li><strong className="text-slate-600">Perencanaan & Kontrak:</strong> Penyusunan konsep kreatif, kesepakatan timeline, biaya, serta pembayaran DP.</li>
+            <li><strong className="text-slate-600">Proses Produksi:</strong> Tim kami mulai mengeksekusi proyek (baik syuting, desain media sosial, atau coding sistem IT).</li>
+            <li><strong className="text-slate-600">Review & Revisi:</strong> Kami memberikan hasil awal kepada Anda untuk ditinjau dan direvisi jika ada bagian yang kurang sesuai.</li>
+            <li><strong className="text-slate-600">Pelunasan & Handover:</strong> Setelah hasil disetujui dan administrasi dilunasi, seluruh file final atau akses sistem akan diserahkan sepenuhnya kepada Anda.</li>
           </ul>
         </div>
       )
@@ -110,9 +110,9 @@ export default function FAQ() {
   };
 
   return (
-    <div className="flex flex-col items-start justify-between bg-zinc-950 px-4 py-24 text-white md:flex-row md:px-8 lg:px-24 relative overflow-hidden">
+    <div className="flex flex-col items-start justify-between bg-slate-100 px-4 py-24 text-slate-900 md:flex-row md:px-8 lg:px-24 relative overflow-hidden">
       {/* Subtle background glow */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent-500/5 rounded-full blur-3xl pointer-events-none"></div>
       
       <motion.div 
         initial={{ opacity: 0, x: -30 }}
@@ -121,13 +121,13 @@ export default function FAQ() {
         transition={{ duration: 0.8 }}
         className="mb-12 w-full p-4 md:mb-0 md:w-5/12 lg:pr-12 sticky top-28"
       >
-        <span className="inline-block px-4 py-1.5 mb-6 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 text-sm font-semibold tracking-wider uppercase">
+        <span className="inline-block px-4 py-1.5 mb-6 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-500 text-sm font-semibold tracking-wider uppercase">
           Tanya Jawab
         </span>
         <h2 className="mb-6 font-serif text-3xl font-bold md:text-4xl lg:text-5xl leading-tight">
-          Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-500">Questions</span>
+          Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-500 to-accent-600">Questions</span>
         </h2>
-        <p className="text-base text-gray-400 md:text-lg leading-relaxed">
+        <p className="text-base text-slate-500 md:text-lg leading-relaxed">
           Temukan jawaban cepat untuk pertanyaan yang paling sering diajukan seputar layanan kreatif, pemesanan, hingga proses pengerjaan proyek teknologi kami.
         </p>
       </motion.div>
@@ -144,17 +144,17 @@ export default function FAQ() {
             <Accordion
               open={open === faq.id}
               icon={<Icon id={faq.id} open={open} />}
-              className="mb-4 rounded-2xl border border-zinc-800 bg-zinc-900/40 px-6 backdrop-blur-sm transition-all duration-300 hover:border-amber-500/30 hover:bg-zinc-900/60 hover:shadow-lg hover:shadow-amber-500/5"
+              className="mb-4 rounded-2xl border border-slate-200 bg-white/40 px-6 backdrop-blur-sm transition-all duration-300 hover:border-accent-500/30 hover:bg-white/60 hover:shadow-lg hover:shadow-accent-500/5"
             >
               <AccordionHeader
                 onClick={() => handleOpen(faq.id)}
                 className={`border-b-0 py-5 font-sans text-base md:text-lg lg:text-xl font-semibold transition-colors leading-snug ${
-                  open === faq.id ? "text-amber-500" : "text-white hover:text-amber-400"
+                  open === faq.id ? "text-accent-500" : "text-slate-900 hover:text-accent-400"
                 }`}
               >
                 {faq.question}
               </AccordionHeader>
-              <AccordionBody className="pt-0 pb-5 text-sm md:text-base font-normal text-gray-400 leading-relaxed">
+              <AccordionBody className="pt-0 pb-5 text-sm md:text-base font-normal text-slate-500 leading-relaxed">
                 {faq.answer}
               </AccordionBody>
             </Accordion>

@@ -169,8 +169,8 @@ export const DetailProduct = () => {
   const getItemProps = (index) => ({
     className: `flex cursor-pointer items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 ${
       active === index
-        ? "bg-amber-500 text-white shadow-lg shadow-amber-500/20"
-        : "text-white hover:text-zinc-900 hover:bg-white"
+        ? "bg-accent-500 text-white shadow-lg shadow-accent-500/20"
+        : "text-slate-900 hover:text-white hover:bg-slate-900"
     }`,
     onClick: () => {
       setActive(index);
@@ -248,7 +248,7 @@ export const DetailProduct = () => {
     <>
       {!token ? <NavbarHome /> : <NavbarLogin style={{ zIndex: 1 }} />}
 
-      <div className="min-h-screen bg-gradient-to-b from-zinc-800 via-zinc-700 to-zinc-800 pt-20">
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-100 to-slate-50 pt-20">
         <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
           {/* Breadcrumb */}
           <motion.nav
@@ -261,23 +261,23 @@ export const DetailProduct = () => {
               <li className="inline-flex items-center">
                 <a
                   href="/"
-                  className="text-gray-400 transition-colors hover:text-amber-500"
+                  className="text-slate-500 transition-colors hover:text-accent-500"
                 >
                   Home
                 </a>
               </li>
-              <span className="text-gray-400">/</span>
+              <span className="text-slate-500">/</span>
               <li>
                 <a
                   href="/products"
-                  className="text-gray-400 transition-colors hover:text-amber-500"
+                  className="text-slate-500 transition-colors hover:text-accent-500"
                 >
                   Products
                 </a>
               </li>
-              <span className="text-gray-400">/</span>
+              <span className="text-slate-500">/</span>
               <li>
-                <span className="text-amber-500">{product?.name}</span>
+                <span className="text-accent-500">{product?.name}</span>
               </li>
             </ol>
           </motion.nav>
@@ -291,7 +291,7 @@ export const DetailProduct = () => {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              <div className="group relative overflow-hidden rounded-xl bg-zinc-800">
+              <div className="group relative overflow-hidden rounded-xl bg-slate-50">
                 <AnimatePresence mode="wait">
                   {imageLoading && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/50">
@@ -332,25 +332,25 @@ export const DetailProduct = () => {
 
               {/* Quick Info Below Image */}
               <div className="mt-4 grid grid-cols-2 gap-4">
-                <div className="rounded-lg bg-zinc-800 p-4 backdrop-blur-sm">
+                <div className="rounded-lg bg-slate-50 p-4 backdrop-blur-sm">
                   <div className="flex items-center justify-center gap-2">
-                    <TbCalendarTime className="text-amber-500" size={20} />
-                    <span className="font-medium text-white">
+                    <TbCalendarTime className="text-accent-500" size={20} />
+                    <span className="font-medium text-slate-900">
                       {formatDuration(product?.duration)}
                     </span>
                   </div>
-                  <p className="mt-1 text-center text-sm text-gray-400">
+                  <p className="mt-1 text-center text-sm text-slate-500">
                     Duration
                   </p>
                 </div>
-                <div className="rounded-lg bg-zinc-800 p-4 backdrop-blur-sm">
+                <div className="rounded-lg bg-slate-50 p-4 backdrop-blur-sm">
                   <div className="flex items-center justify-center gap-2">
-                    <FaRupiahSign className="text-amber-500" size={20} />
-                    <span className="font-medium text-white">
+                    <FaRupiahSign className="text-accent-500" size={20} />
+                    <span className="font-medium text-slate-900">
                       {product?.price}
                     </span>
                   </div>
-                  <p className="mt-1 text-center text-sm text-gray-400">
+                  <p className="mt-1 text-center text-sm text-slate-500">
                     Price
                   </p>
                 </div>
@@ -366,11 +366,11 @@ export const DetailProduct = () => {
                 >
                   <button
                     onClick={() => setShowPortfolioModal(true)}
-                    className="group w-full cursor-pointer rounded-lg bg-zinc-800 p-4 backdrop-blur-sm transition-colors hover:bg-zinc-600"
+                    className="group w-full cursor-pointer rounded-lg bg-slate-50 p-4 backdrop-blur-sm transition-colors hover:bg-slate-200"
                   >
                     <div className="flex items-center justify-center gap-3">
-                      <FaImages className="text-amber-500" size={24} />
-                      <span className="font-medium text-white transition-colors group-hover:text-amber-500">
+                      <FaImages className="text-accent-500" size={24} />
+                      <span className="font-medium text-slate-900 transition-colors group-hover:text-accent-500">
                         View Portfolio
                       </span>
                     </div>
@@ -387,7 +387,7 @@ export const DetailProduct = () => {
                       onClick={() => setCurrentImageIndex(index)}
                       className={`h-16 w-16 overflow-hidden rounded-lg border-2 transition-all ${
                         currentImageIndex === index
-                          ? "border-amber-500"
+                          ? "border-accent-500"
                           : "border-transparent"
                       }`}
                     >
@@ -411,11 +411,11 @@ export const DetailProduct = () => {
             >
               <div className="mb-6">
                 <div className="mb-4">
-                  <h1 className="mb-4 text-3xl font-bold text-white md:text-4xl">
+                  <h1 className="mb-4 text-3xl font-bold text-slate-900 md:text-4xl">
                     {product?.name}
                   </h1>
                   <div className="flex gap-2">
-                    <span className="rounded-xl bg-amber-500/10 px-3 py-1 text-sm text-amber-500">
+                    <span className="rounded-xl bg-accent-500/10 px-3 py-1 text-sm text-accent-500">
                       {product?.label}
                     </span>
                     <span className="rounded-xl bg-emerald-500/10 px-3 py-1 text-sm text-emerald-500">
@@ -423,14 +423,14 @@ export const DetailProduct = () => {
                     </span>
                   </div>
                 </div>
-                <p className="leading-relaxed text-gray-300">
+                <p className="leading-relaxed text-slate-600">
                   {product?.description}
                 </p>
               </div>
 
               {/* Package Details */}
-              <div className="mb-6 rounded-xl bg-zinc-800 p-6 backdrop-blur-sm">
-                <h3 className="mb-4 text-xl font-semibold text-white">
+              <div className="mb-6 rounded-xl bg-slate-50 p-6 backdrop-blur-sm">
+                <h3 className="mb-4 text-xl font-semibold text-slate-900">
                   Package Details
                 </h3>
                 <ul className="space-y-3">
@@ -440,9 +440,9 @@ export const DetailProduct = () => {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.1 }}
                       key={index}
-                      className="flex items-center gap-2 text-gray-300"
+                      className="flex items-center gap-2 text-slate-600"
                     >
-                      <FaCheck className="text-amber-500" />
+                      <FaCheck className="text-accent-500" />
                       <span>{item}</span>
                     </motion.li>
                   ))}
@@ -451,8 +451,8 @@ export const DetailProduct = () => {
 
               {/* Notes - Only show if notes exist */}
               {product?.note && product.note.length > 0 && (
-                <div className="mb-6 rounded-xl bg-zinc-800 p-6 backdrop-blur-sm">
-                  <h3 className="mb-4 text-xl font-semibold text-white">
+                <div className="mb-6 rounded-xl bg-slate-50 p-6 backdrop-blur-sm">
+                  <h3 className="mb-4 text-xl font-semibold text-slate-900">
                     Important Notes
                   </h3>
                   <ul className="space-y-3">
@@ -462,9 +462,9 @@ export const DetailProduct = () => {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.1 }}
                         key={index}
-                        className="flex items-center gap-2 text-gray-300"
+                        className="flex items-center gap-2 text-slate-600"
                       >
-                        <FaCheck className="text-amber-500" />
+                        <FaCheck className="text-accent-500" />
                         <span>{item}</span>
                       </motion.li>
                     ))}
@@ -474,8 +474,8 @@ export const DetailProduct = () => {
 
               {/* Add On - Only show if Add On exist */}
               {product?.addOn && product.addOn.length > 0 && (
-                <div className="mb-6 rounded-xl bg-zinc-800 p-6 backdrop-blur-sm">
-                  <h3 className="mb-4 text-xl font-semibold text-white">
+                <div className="mb-6 rounded-xl bg-slate-50 p-6 backdrop-blur-sm">
+                  <h3 className="mb-4 text-xl font-semibold text-slate-900">
                     Add On (Optional)
                   </h3>
                   <ul className="space-y-3">
@@ -485,9 +485,9 @@ export const DetailProduct = () => {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.1 }}
                         key={index}
-                        className="flex items-center gap-2 text-gray-300"
+                        className="flex items-center gap-2 text-slate-600"
                       >
-                        <FaMinus className="text-amber-500" />
+                        <FaMinus className="text-accent-500" />
                         <span>{item}</span>
                       </motion.li>
                     ))}
@@ -501,7 +501,7 @@ export const DetailProduct = () => {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => navigate(`/order/${product.id}`)}
-                  className="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3 font-medium text-white transition-all duration-300 hover:bg-amber-600"
+                  className="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent-500 px-6 py-3 font-medium text-white transition-all duration-300 hover:bg-accent-600"
                 >
                   <TbShoppingCartPlus size={20} />
                   Order Now
@@ -510,7 +510,7 @@ export const DetailProduct = () => {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => navigate("/chat")}
-                  className="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-zinc-800 px-6 py-3 font-medium text-white transition-all duration-300 hover:bg-zinc-600"
+                  className="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-slate-50 px-6 py-3 font-medium text-slate-900 transition-all duration-300 hover:bg-slate-200"
                 >
                   <BiMessageDetail size={20} />
                   Hubungi Kami
@@ -528,7 +528,7 @@ export const DetailProduct = () => {
               className="mt-16"
             >
               <div className="mb-8 flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-slate-900">
                   Other Products
                 </h2>
 
@@ -541,15 +541,15 @@ export const DetailProduct = () => {
                     disabled={relatedPage === 1}
                     className={`rounded-full p-2 ${
                       relatedPage === 1
-                        ? "cursor-not-allowed bg-zinc-700 text-gray-500"
-                        : "cursor-pointer bg-amber-500 text-white hover:bg-amber-600"
+                        ? "cursor-not-allowed bg-slate-100 text-slate-500"
+                        : "cursor-pointer bg-accent-500 text-white hover:bg-accent-600"
                     }`}
                     aria-label="Previous"
                   >
                     <FaAngleLeft size={18} />
                   </button>
 
-                  <span className="text-white">
+                  <span className="text-slate-900">
                     Page <strong>{relatedPage}</strong> of{" "}
                     <strong>{totalRelatedPages}</strong>
                   </span>
@@ -563,8 +563,8 @@ export const DetailProduct = () => {
                     disabled={relatedPage === totalRelatedPages}
                     className={`rounded-full p-2 ${
                       relatedPage === totalRelatedPages
-                        ? "cursor-not-allowed bg-zinc-700 text-gray-500"
-                        : "cursor-pointer bg-amber-500 text-white hover:bg-amber-600"
+                        ? "cursor-not-allowed bg-slate-100 text-slate-500"
+                        : "cursor-pointer bg-accent-500 text-white hover:bg-accent-600"
                     }`}
                     aria-label="Next"
                   >
@@ -581,7 +581,7 @@ export const DetailProduct = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="group cursor-pointer overflow-hidden rounded-xl bg-zinc-800"
+                    className="group cursor-pointer overflow-hidden rounded-xl bg-slate-50"
                     onClick={() => navigate(`/product/${relatedProduct.id}`)}
                   >
                     <div className="relative overflow-hidden">
@@ -593,17 +593,17 @@ export const DetailProduct = () => {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                     </div>
                     <div className="p-4">
-                      <h3 className="mb-2 font-semibold text-white">
+                      <h3 className="mb-2 font-semibold text-slate-900">
                         {relatedProduct.name}
                       </h3>
                       <div className="flex items-center justify-between">
-                        <span className="flex items-center justify-center gap-2 font-medium text-gray-300">
-                          <FaRupiahSign className="text-amber-500" size={14} />
+                        <span className="flex items-center justify-center gap-2 font-medium text-slate-600">
+                          <FaRupiahSign className="text-accent-500" size={14} />
                           {relatedProduct.price}
                         </span>
                         <div className="flex items-center gap-1">
-                          <FaStar className="text-amber-500" size={14} />
-                          <span className="text-sm text-gray-300">
+                          <FaStar className="text-accent-500" size={14} />
+                          <span className="text-sm text-slate-600">
                             {relatedProduct.averageRating || "0"}
                           </span>
                         </div>
@@ -623,15 +623,15 @@ export const DetailProduct = () => {
             className="mt-16"
           >
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-2xl font-bold text-white">
+              <h2 className="text-2xl font-bold text-slate-900">
                 Customer Reviews
               </h2>
               <div className="flex items-center gap-2">
-                <FaStar className="text-amber-500" size={20} />
-                <span className="text-lg font-semibold text-white">
+                <FaStar className="text-accent-500" size={20} />
+                <span className="text-lg font-semibold text-slate-900">
                   {product?.averageRating || "0"}
                 </span>
-                <span className="text-gray-400">
+                <span className="text-slate-500">
                   ({product?.totalReviews} reviews)
                 </span>
               </div>
@@ -640,15 +640,15 @@ export const DetailProduct = () => {
             {/* Filter untuk ulasan */}
             <div className="mb-4 flex justify-end gap-4">
               <div className="flex items-center gap-2">
-                <span className="text-gray-400">Filter by Rating:</span>
+                <span className="text-slate-500">Filter by Rating:</span>
                 <div className="flex space-x-1">
                   {/* Tombol All Ratings */}
                   <button
                     onClick={() => handleRatingFilterChange("")}
                     className={`flex cursor-pointer items-center justify-center rounded px-3 py-1 text-sm transition-colors ${
                       filter === ""
-                        ? "bg-amber-500 text-white"
-                        : "border bg-zinc-700 text-gray-300 hover:bg-amber-500"
+                        ? "bg-accent-500 text-white"
+                        : "border bg-slate-100 text-slate-600 hover:bg-accent-500"
                     }`}
                   >
                     All
@@ -661,8 +661,8 @@ export const DetailProduct = () => {
                       onClick={() => handleRatingFilterChange(rating)}
                       className={`flex cursor-pointer items-center justify-center rounded px-3 py-1 text-sm transition-colors ${
                         filter === rating
-                          ? "bg-amber-500 text-white"
-                          : "border bg-zinc-700 text-gray-300 hover:bg-amber-500"
+                          ? "bg-accent-500 text-white"
+                          : "border bg-slate-100 text-slate-600 hover:bg-accent-500"
                       }`}
                     >
                       {rating} <FaStar className="ml-1" size={12} />
@@ -681,49 +681,49 @@ export const DetailProduct = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="rounded-xl bg-zinc-800 p-6 backdrop-blur-sm"
+                    className="rounded-xl bg-slate-50 p-6 backdrop-blur-sm"
                   >
                     <div className="mb-4 flex items-center justify-between">
                       {review.order.user?.profile?.avatar_url ? (
                         <img
                           src={review.order.user?.profile?.avatar_url}
                           alt="User Avatar"
-                          className="h-8 w-8 rounded-full border-2 border-amber-500"
+                          className="h-8 w-8 rounded-full border-2 border-accent-500"
                         />
                       ) : (
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg text-black">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg text-slate-900">
                           {getInitials(review.order.user?.fullname || "")}
                         </div>
                       )}
                       <div className="ml-4 flex-1">
-                        <h4 className="font-semibold text-white">
+                        <h4 className="font-semibold text-slate-900">
                           {review.order.user?.fullname}
                         </h4>
                         <div className="mt-1 flex items-center gap-2">
-                          <div className="flex text-amber-500">
+                          <div className="flex text-accent-500">
                             {[...Array(5)].map((_, i) => (
                               <FaStar
                                 key={i}
                                 size={14}
                                 className={
                                   i < review.rating
-                                    ? "text-amber-500"
-                                    : "text-zinc-600"
+                                    ? "text-accent-500"
+                                    : "text-slate-600"
                                 }
                               />
                             ))}
                           </div>
                         </div>
                       </div>
-                      <div className="text-sm text-gray-400">
+                      <div className="text-sm text-slate-500">
                         {new Date(review.createdAt).toLocaleDateString()}
                       </div>
                     </div>
-                    <p className="text-gray-300">{review.comment}</p>
+                    <p className="text-slate-600">{review.comment}</p>
                   </motion.div>
                 ))
               ) : (
-                <p className="text-gray-400">No reviews available.</p>
+                <p className="text-slate-500">No reviews available.</p>
               )}
             </div>
 
@@ -731,7 +731,7 @@ export const DetailProduct = () => {
             <div className="mt-6 flex items-center justify-center gap-4">
               <Button
                 variant="text"
-                className="flex cursor-pointer items-center gap-2 text-white transition-transform duration-300 hover:scale-110"
+                className="flex cursor-pointer items-center gap-2 text-slate-900 transition-transform duration-300 hover:scale-110"
                 onClick={prevPage}
                 disabled={active === 1}
               >
@@ -742,7 +742,7 @@ export const DetailProduct = () => {
               </div>
               <Button
                 variant="text"
-                className="flex cursor-pointer items-center gap-2 text-white transition-transform duration-300 hover:scale-110"
+                className="flex cursor-pointer items-center gap-2 text-slate-900 transition-transform duration-300 hover:scale-110"
                 onClick={nextPage}
                 disabled={active === pagination.total_pages}
               >
@@ -768,18 +768,18 @@ export const DetailProduct = () => {
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
-                className="mx-4 max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-xl bg-zinc-800 p-6"
+                className="mx-4 max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-xl bg-slate-50 p-6"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="mb-6 flex items-center justify-between">
-                  <h3 className="text-2xl font-semibold text-white">
+                  <h3 className="text-2xl font-semibold text-slate-900">
                     Portfolio {product?.name}
                   </h3>
                   <button
                     onClick={() => {
                       setShowPortfolioModal(false);
                     }}
-                    className="cursor-pointer text-gray-400 transition-colors hover:text-white"
+                    className="cursor-pointer text-slate-500 transition-colors hover:text-slate-900"
                   >
                     ✕
                   </button>
@@ -794,7 +794,7 @@ export const DetailProduct = () => {
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ delay: index * 0.1 }}
                       className={`group relative overflow-hidden rounded-lg ${
-                        media.type === "VIDEO" ? "bg-gray-500" : ""
+                        media.type === "VIDEO" ? "bg-slate-300" : ""
                       }`}
                     >
                       {media.type === "IMAGE" ? (
@@ -842,13 +842,13 @@ export const DetailProduct = () => {
                 {(!product?.portfolios?.[0]?.media ||
                   product?.portfolios?.[0]?.media?.length === 0) && (
                   <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <div className="mb-4 rounded-full bg-zinc-700/50 p-4">
-                      <FaImages className="h-12 w-12 text-amber-500" />
+                    <div className="mb-4 rounded-full bg-slate-100/50 p-4">
+                      <FaImages className="h-12 w-12 text-accent-500" />
                     </div>
-                    <h4 className="text-xl font-semibold text-white">
+                    <h4 className="text-xl font-semibold text-slate-900">
                       Belum Ada Portfolio
                     </h4>
-                    <p className="mt-2 text-gray-400">
+                    <p className="mt-2 text-slate-500">
                       Produk ini belum memiliki portfolio yang tersedia
                     </p>
                   </div>

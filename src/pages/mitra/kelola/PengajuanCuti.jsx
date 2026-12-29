@@ -5,7 +5,7 @@ export const PengajuanCuti = () => {
   
 
   return (
-    <div className="text-white">
+    <div className="text-slate-900">
     </div>
   );
 };

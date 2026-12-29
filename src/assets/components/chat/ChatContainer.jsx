@@ -131,18 +131,18 @@ export const ChatContainer = () => {
   return (
     <div className="flex h-screen w-full flex-col">
       {/* Header */}
-      <header className="border-b border-zinc-800 bg-zinc-900 px-6 py-4">
+      <header className="border-b border-slate-200 bg-white px-6 py-4">
         <div className="flex items-center space-x-4">
           <div className="relative">
             <img
               src={BrandLogo}
               alt="Admin"
-              className="h-10 w-10 rounded-full bg-white object-cover"
+              className="h-10 w-10 rounded-full object-cover brightness-0"
             />
-            <div className="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-green-500 ring-2 ring-zinc-900" />
+            <div className="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-green-500 ring-2 ring-slate-200" />
           </div>
           <div>
-            <h1 className="font-serif text-xl font-medium text-white">
+            <h1 className="font-serif text-xl font-medium text-slate-900">
               Customer Services
             </h1>
             <span className="rounded-full bg-green-500/10 px-2 py-1 text-xs font-medium text-green-500">
@@ -160,20 +160,20 @@ export const ChatContainer = () => {
       >
         <div className="w-full space-y-4">
           {chattingState.loading ? (
-            <p className="text-center text-zinc-400">Memuat pesan...</p>
+            <p className="text-center text-slate-500">Memuat pesan...</p>
           ) : chats.length === 0 ? (
-            <p className="text-center text-zinc-400">Belum ada pesan.</p>
+            <p className="text-center text-slate-500">Belum ada pesan.</p>
           ) : (
             Object.keys(groupedChats).map((label, index) => (
               <React.Fragment key={index}>
                 <div className="my-4 text-center">
-                  <span className="inline-block rounded-full bg-zinc-800 px-4 py-1 text-xs text-zinc-400">
+                  <span className="inline-block rounded-full bg-slate-50 px-4 py-1 text-xs text-slate-500">
                     {label}
                   </span>
                 </div>
                 {groupedChats[label].map((msg) => {
                   const isSelf = msg.sender_id === userId;
-                  const bgColor = isSelf ? "bg-blue-500" : "bg-zinc-800";
+                  const bgColor = isSelf ? "bg-blue-500" : "bg-slate-50";
                   const formattedTime = formatTime(msg.createdAt);
 
                   return (
@@ -185,12 +185,12 @@ export const ChatContainer = () => {
                       className={`mb-4 ${isSelf ? "text-right" : "text-left"}`}
                     >
                       <p
-                        className={`inline-block max-w-xs rounded-lg ${bgColor} px-4 py-2 text-white`}
+                        className={`inline-block max-w-xs rounded-lg ${bgColor} px-4 py-2 text-slate-900`}
                       >
                         {msg.message}
                       </p>
                       <span
-                        className={`mt-1 block ${isSelf ? "text-right" : "text-left"} text-xs ${isSelf ? "text-amber-100" : "text-zinc-400"}`}
+                        className={`mt-1 block ${isSelf ? "text-right" : "text-left"} text-xs ${isSelf ? "text-accent-100" : "text-slate-500"}`}
                       >
                         {formattedTime} WIB
                       </span>
@@ -204,7 +204,7 @@ export const ChatContainer = () => {
       </div>
 
       {/* Input Area - Full Width */}
-      <div className="border-t border-zinc-800 bg-zinc-900 px-6 py-4">
+      <div className="border-t border-slate-200 bg-white px-6 py-4">
         <div className="flex w-full items-center gap-4">
           <input
             ref={textareaRef}
@@ -217,7 +217,7 @@ export const ChatContainer = () => {
               }
             }}
             placeholder="Type a message..."
-            className="w-full resize-none rounded-lg bg-zinc-800 px-3 py-2 text-white placeholder-zinc-400 outline-none"
+            className="w-full resize-none rounded-lg bg-slate-50 px-3 py-2 text-slate-900 placeholder-slate-400 outline-none"
           />
 
           <button

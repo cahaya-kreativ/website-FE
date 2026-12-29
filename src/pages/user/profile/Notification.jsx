@@ -73,8 +73,8 @@ export const Notification = () => {
   const getItemProps = (index) => ({
     className: `flex cursor-pointer items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 ${
       active === index
-        ? "bg-amber-500 text-white shadow-lg shadow-amber-500/20"
-        : "text-white hover:text-zinc-900 hover:bg-white"
+        ? "bg-accent-500 text-white shadow-lg shadow-accent-500/20"
+        : "text-slate-900 hover:text-white hover:bg-slate-900"
     }`,
     onClick: () => {
       setActive(index);
@@ -128,7 +128,7 @@ export const Notification = () => {
   return (
     <>
       {<NavbarNotif style={{ zIndex: 1 }} />}
-      <div className="min-h-screen bg-gradient-to-b from-zinc-800 via-zinc-700 to-zinc-800">
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-100 to-slate-50">
         <div className="mx-auto max-w-7xl px-4 py-6 pt-28 md:px-8 md:py-32 md:pb-0 lg:pb-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -138,7 +138,7 @@ export const Notification = () => {
             {isMobile ? (
               <div className="mb-6 text-right">
                 <button
-                  className="text-amber-500 transition-all duration-300 hover:scale-105 hover:text-amber-400"
+                  className="text-accent-500 transition-all duration-300 hover:scale-105 hover:text-accent-400"
                   onClick={handleMarkAsRead}
                 >
                   Mark As Read
@@ -150,14 +150,14 @@ export const Notification = () => {
                   <GoArrowLeft
                     size={30}
                     onClick={() => navigate("/")}
-                    className="cursor-pointer text-white transition-colors duration-300 hover:text-amber-500"
+                    className="cursor-pointer text-slate-900 transition-colors duration-300 hover:text-accent-500"
                   />
-                  <span className="text-xl font-bold text-white">
+                  <span className="text-xl font-bold text-slate-900">
                     Kembali Ke Beranda
                   </span>
                 </div>
                 <button
-                  className="cursor-pointer font-medium text-amber-500 transition-all duration-300 hover:scale-105 hover:text-amber-400"
+                  className="cursor-pointer font-medium text-accent-500 transition-all duration-300 hover:scale-105 hover:text-accent-400"
                   onClick={handleMarkAsRead}
                 >
                   Mark As Read
@@ -165,16 +165,16 @@ export const Notification = () => {
               </div>
             )}
 
-            <div className="rounded-xl border border-zinc-700 bg-gradient-to-b from-zinc-800 via-zinc-700 to-zinc-800">
-              <div className="rounded-t-xl border-b border-zinc-700 bg-zinc-900 px-6 py-4">
-                <h2 className="text-xl font-bold text-white">Notifications</h2>
+            <div className="rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50 via-slate-100 to-slate-50">
+              <div className="rounded-t-xl border-b border-slate-200 bg-white px-6 py-4">
+                <h2 className="text-xl font-bold text-slate-900">Notifications</h2>
               </div>
 
               <div className="p-4">
                 {loading ? (
                   <div className="flex items-center justify-center py-16">
                     <motion.div
-                      className="h-10 w-10 rounded-full border-4 border-amber-500 border-t-transparent animate-spin"
+                      className="h-10 w-10 rounded-full border-4 border-accent-500 border-t-transparent animate-spin"
                       initial={{ rotate: 0 }}
                       animate={{ rotate: 360 }}
                       transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
@@ -199,8 +199,8 @@ export const Notification = () => {
                           transition={{ duration: 0.3 }}
                           className={`rounded-xl p-4 transition-all duration-300 ${
                             !notification.isRead
-                              ? "cursor-pointer border border-amber-500/20 bg-amber-500/10 transition-transform duration-300 hover:scale-105"
-                              : "border border-zinc-700 bg-zinc-800"
+                              ? "cursor-pointer border border-accent-500/20 bg-accent-500/10 transition-transform duration-300 hover:scale-105"
+                              : "border border-slate-200 bg-slate-50"
                           }`}
                           onClick={() => {
                             if (!notification.isRead) {
@@ -211,20 +211,20 @@ export const Notification = () => {
                           <div className="flex items-start gap-4">
                             <IoNotificationsCircleSharp
                               size={24}
-                              className="mt-1 text-amber-500"
+                              className="mt-1 text-accent-500"
                             />
                             <div className="flex-1">
                               <div className="mb-2 flex items-center justify-between">
-                                <h3 className="font-semibold text-white">
+                                <h3 className="font-semibold text-slate-900">
                                   {notification.title}
                                 </h3>
-                                <div className="text-right text-sm text-gray-400">
+                                <div className="text-right text-sm text-slate-500">
                                   <div>{date}</div>
                                 </div>
                               </div>
-                              <div className="flex items-center justify-between gap-4 text-gray-300">
+                              <div className="flex items-center justify-between gap-4 text-slate-600">
                                 <p>{notification.message}</p>
-                                <div className="text-right text-sm text-gray-400">
+                                <div className="text-right text-sm text-slate-500">
                                   {time}
                                 </div>
                               </div>
@@ -235,7 +235,7 @@ export const Notification = () => {
                     })}
                   </div>
                 ) : (
-                  <div className="py-8 text-center text-gray-400">
+                  <div className="py-8 text-center text-slate-500">
                     Tidak ada notifikasi saat ini.
                   </div>
                 )}
@@ -245,7 +245,7 @@ export const Notification = () => {
             <div className="mt-6 flex items-center justify-center gap-4">
               <Button
                 variant="text"
-                className="flex cursor-pointer items-center gap-2 text-white transition-transform duration-300 hover:scale-110"
+                className="flex cursor-pointer items-center gap-2 text-slate-900 transition-transform duration-300 hover:scale-110"
                 onClick={prevPage}
                 disabled={active === 1}
               >
@@ -256,7 +256,7 @@ export const Notification = () => {
               </div>
               <Button
                 variant="text"
-                className="flex cursor-pointer items-center gap-2 text-white transition-transform duration-300 hover:scale-110"
+                className="flex cursor-pointer items-center gap-2 text-slate-900 transition-transform duration-300 hover:scale-110"
                 onClick={nextPage}
                 disabled={active === pagination.total_pages}
               >

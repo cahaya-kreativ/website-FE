@@ -51,13 +51,13 @@ const ReviewModal = ({ product, onClose }) => {
           initial={{ scale: 0.9 }}
           animate={{ scale: 1 }}
           exit={{ scale: 0.9 }}
-          className="max-h-[80vh] w-full max-w-2xl overflow-auto rounded-lg bg-zinc-800 p-6 shadow-xl"
+          className="max-h-[80vh] w-full max-w-2xl overflow-auto rounded-lg bg-slate-50 p-6 shadow-xl"
           onClick={(e) => e.stopPropagation()}
         >
-          <h2 className="mb-4 text-xl font-bold text-white">
+          <h2 className="mb-4 text-xl font-bold text-slate-900">
             Ulasan - {product.name}
           </h2>
-          <p className="text-gray-400">Belum ada ulasan.</p>
+          <p className="text-slate-500">Belum ada ulasan.</p>
         </motion.div>
       </motion.div>
     );
@@ -75,14 +75,14 @@ const ReviewModal = ({ product, onClose }) => {
         initial={{ scale: 0.9 }}
         animate={{ scale: 1 }}
         exit={{ scale: 0.9 }}
-        className="max-h-[80vh] w-full max-w-2xl overflow-auto rounded-lg bg-zinc-800 p-6 shadow-xl"
+        className="max-h-[80vh] w-full max-w-2xl overflow-auto rounded-lg bg-slate-50 p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex justify-between">
-          <h2 className="text-xl font-bold text-white">
+          <h2 className="text-xl font-bold text-slate-900">
             Ulasan - {product.name}
           </h2>
-          <p className="text-sm font-medium text-gray-400">
+          <p className="text-sm font-medium text-slate-500">
             Rata-rata: {averageRating.toFixed(1)}
           </p>
         </div>
@@ -91,7 +91,7 @@ const ReviewModal = ({ product, onClose }) => {
           {currentReviews.map((review) => (
             <div
               key={review.id}
-              className="border-b border-zinc-700 bg-zinc-700 px-4 py-2 last:border-b-0"
+              className="border-b border-slate-200 bg-slate-100 px-4 py-2 last:border-b-0"
             >
               <div className="mb-2 flex items-start justify-between">
                 <div className="flex items-center space-x-2">
@@ -102,20 +102,20 @@ const ReviewModal = ({ product, onClose }) => {
                       className="inline-block h-7 w-7 rounded-full"
                     />
                   ) : (
-                    <span className="h-7 w-7 px-1 py-0.5 items-center justify-center rounded-full bg-zinc-500 text-white">
+                    <span className="h-7 w-7 px-1 py-0.5 items-center justify-center rounded-full bg-slate-300 text-slate-900">
                       {getInitials(review.user?.fullname || "")}
                     </span>
                   )}
-                  <span className="text-white">{review.user?.fullname || "User Anonim"}</span>
+                  <span className="text-slate-900">{review.user?.fullname || "User Anonim"}</span>
                 </div>
-                <span className="flex items-center gap-2 text-base font-medium text-white">
+                <span className="flex items-center gap-2 text-base font-medium text-slate-900">
                   {[...Array(review.rating)].map((_, index) => (
-                    <FaStar key={index} className="text-amber-500" size={15} />
+                    <FaStar key={index} className="text-accent-500" size={15} />
                   ))}
                   {review.rating}
                 </span>
               </div>
-              <p className="mt-1 text-sm font-medium text-white">
+              <p className="mt-1 text-sm font-medium text-slate-900">
                 {review.comment}
               </p>
             </div>
@@ -128,14 +128,14 @@ const ReviewModal = ({ product, onClose }) => {
             <button
               disabled={currentPage === 1}
               onClick={() => setCurrentPage(currentPage - 1)}
-              className="cursor-pointer rounded bg-zinc-600 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-500"
+              className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-300"
             >
               Sebelumnya
             </button>
             <button
               disabled={currentPage === totalPages}
               onClick={() => setCurrentPage(currentPage + 1)}
-              className="cursor-pointer rounded bg-zinc-600 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-500"
+              className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-300"
             >
               Selanjutnya
             </button>

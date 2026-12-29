@@ -15,10 +15,10 @@ export const Chat = () => {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-zinc-900">
+    <div className="flex h-screen overflow-hidden bg-white">
       {/* Mobile sidebar toggle button */}
       <button
-        className="fixed top-4 right-4 z-50 rounded-full bg-zinc-800 p-2 text-zinc-200 shadow-md md:hidden"
+        className="fixed top-4 right-4 z-50 rounded-full bg-slate-50 p-2 text-slate-700 shadow-md md:hidden"
         onClick={toggleSidebar}
         aria-label="Toggle navigation"
       >

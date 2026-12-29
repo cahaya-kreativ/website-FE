@@ -90,11 +90,11 @@ const PortfolioModal = ({ product, onClose }) => {
         initial={{ scale: 0.9 }}
         animate={{ scale: 1 }}
         exit={{ scale: 0.9 }}
-        className="max-h-screen w-full max-w-4xl overflow-auto rounded-lg bg-zinc-800 p-6 shadow-xl"
+        className="max-h-screen w-full max-w-4xl overflow-auto rounded-lg bg-slate-50 p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex justify-between">
-          <h2 className="text-xl font-bold text-white">
+          <h2 className="text-xl font-bold text-slate-900">
             Portofolio - {product.name}
           </h2>
           <div className="flex space-x-2">
@@ -105,7 +105,7 @@ const PortfolioModal = ({ product, onClose }) => {
               Tambah
             </button>
             {/* <button
-              className="cursor-pointer rounded bg-yellow-500 px-4 py-2 text-sm font-medium text-white hover:bg-yellow-600"
+              className="cursor-pointer rounded bg-accent-500 px-4 py-2 text-sm font-medium text-white hover:bg-accent-600"
               // onClick={() => handleEditPortfolio()}
             >
               Update
@@ -135,7 +135,7 @@ const PortfolioModal = ({ product, onClose }) => {
                   Video tidak didukung.
                 </video>
               ) : (
-                <div className="flex h-full items-center justify-center bg-zinc-700 text-gray-400">
+                <div className="flex h-full items-center justify-center bg-slate-100 text-slate-500">
                   Konten tidak tersedia
                 </div>
               )}
@@ -149,14 +149,14 @@ const PortfolioModal = ({ product, onClose }) => {
             <button
               disabled={currentMediaPage === 1}
               onClick={() => setCurrentMediaPage(currentMediaPage - 1)}
-              className="cursor-pointer rounded bg-zinc-600 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-500"
+              className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-300"
             >
               Sebelumnya
             </button>
             <button
               disabled={currentMediaPage === totalMediaPages}
               onClick={() => setCurrentMediaPage(currentMediaPage + 1)}
-              className="cursor-pointer rounded bg-zinc-600 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-500"
+              className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-300"
             >
               Selanjutnya
             </button>
@@ -204,15 +204,15 @@ const PortfolioModal = ({ product, onClose }) => {
             initial={{ scale: 0.9 }}
             animate={{ scale: 1 }}
             exit={{ scale: 0.9 }}
-            className="w-full max-w-md rounded-lg bg-zinc-800 p-6 shadow-xl"
+            className="w-full max-w-md rounded-lg bg-slate-50 p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="mb-4 text-lg font-bold text-white">
+            <h3 className="mb-4 text-lg font-bold text-slate-900">
               Tambah Portofolio
             </h3>
             <form onSubmit={handleAddPortfolio}>
               <div className="mb-4">
-                <label className="mb-1 block text-sm font-medium text-gray-300">
+                <label className="mb-1 block text-sm font-medium text-slate-600">
                   Judul
                 </label>
                 <input
@@ -221,13 +221,13 @@ const PortfolioModal = ({ product, onClose }) => {
                   onChange={(e) =>
                     setNewPortfolio({ ...newPortfolio, title: e.target.value })
                   }
-                  className="w-full rounded-md bg-zinc-700 px-3 py-2 text-white focus:outline-none"
+                  className="w-full rounded-md bg-slate-100 px-3 py-2 text-slate-900 focus:outline-none"
                   required
                 />
               </div>
 
               <div className="mb-4">
-                <label className="mb-1 block text-sm font-medium text-gray-300">
+                <label className="mb-1 block text-sm font-medium text-slate-600">
                   Deskripsi
                 </label>
                 <textarea
@@ -238,14 +238,14 @@ const PortfolioModal = ({ product, onClose }) => {
                       description: e.target.value,
                     })
                   }
-                  className="w-full rounded-md bg-zinc-700 px-3 py-2 text-white focus:outline-none"
+                  className="w-full rounded-md bg-slate-100 px-3 py-2 text-slate-900 focus:outline-none"
                   rows="3"
                   required
                 ></textarea>
               </div>
 
               <div className="mb-4">
-                <label className="mb-1 block text-sm font-medium text-gray-300">
+                <label className="mb-1 block text-sm font-medium text-slate-600">
                   Media
                 </label>
                 <input
@@ -257,13 +257,13 @@ const PortfolioModal = ({ product, onClose }) => {
                       media: e.target.files[0],
                     })
                   }
-                  className="mt-1 block w-full cursor-pointer text-sm text-gray-300 file:mr-4 file:rounded file:border-0 file:bg-blue-500 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-blue-600"
+                  className="mt-1 block w-full cursor-pointer text-sm text-slate-600 file:mr-4 file:rounded file:border-0 file:bg-blue-500 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-slate-900 hover:file:bg-blue-600"
                   required
                 />
               </div>
 
               {/* <div className="mb-4">
-                <label className="mb-1 block text-sm font-medium text-gray-300">
+                <label className="mb-1 block text-sm font-medium text-slate-600">
                   Jenis Media
                 </label>
                 <select
@@ -274,7 +274,7 @@ const PortfolioModal = ({ product, onClose }) => {
                       mediaType: e.target.value,
                     })
                   }
-                  className="w-full rounded-md bg-zinc-700 px-3 py-2 text-white focus:outline-none"
+                  className="w-full rounded-md bg-slate-100 px-3 py-2 text-slate-900 focus:outline-none"
                 >
                   <option value="IMAGE">Gambar</option>
                   <option value="VIDEO">Video</option>
@@ -282,14 +282,14 @@ const PortfolioModal = ({ product, onClose }) => {
               </div> */}
 
               <div className="mb-4">
-                <label className="mb-1 block text-sm font-medium text-gray-300">
+                <label className="mb-1 block text-sm font-medium text-slate-600">
                   Product ID
                 </label>
                 <input
                   type="number"
                   value={product.id}
                   disabled
-                  className="w-full cursor-not-allowed rounded-md bg-zinc-700 px-3 py-2 text-gray-400 focus:outline-none"
+                  className="w-full cursor-not-allowed rounded-md bg-slate-100 px-3 py-2 text-slate-500 focus:outline-none"
                 />
               </div>
 
@@ -297,7 +297,7 @@ const PortfolioModal = ({ product, onClose }) => {
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="cursor-pointer rounded bg-zinc-600 px-4 py-2 text-sm text-white hover:bg-zinc-500"
+                  className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-sm text-slate-900 hover:bg-slate-300"
                 >
                   Batal
                 </button>

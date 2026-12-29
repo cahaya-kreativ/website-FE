@@ -66,9 +66,9 @@ export const KelolaOrders = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case "pending":
-        return "bg-yellow-500 text-white";
+        return "bg-accent-500 text-white";
       case "unpaid":
-        return "bg-gray-500 text-white";
+        return "bg-slate-300 text-slate-900";
       case "process":
         return "bg-blue-500 text-white";
       case "done":
@@ -76,7 +76,7 @@ export const KelolaOrders = () => {
       case "cancelled":
         return "bg-red-500 text-white";
       default:
-        return "bg-gray-500 text-white";
+        return "bg-slate-300 text-slate-900";
     }
   };
 
@@ -229,10 +229,10 @@ export const KelolaOrders = () => {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-zinc-900">
+    <div className="flex h-screen overflow-hidden bg-white">
       {/* Mobile sidebar toggle button */}
       <button
-        className="fixed top-4 right-4 z-50 rounded-full bg-zinc-800 p-2 text-zinc-200 shadow-md md:hidden"
+        className="fixed top-4 right-4 z-50 rounded-full bg-slate-50 p-2 text-slate-700 shadow-md md:hidden"
         onClick={toggleSidebar}
         aria-label="Toggle navigation"
       >
@@ -243,11 +243,11 @@ export const KelolaOrders = () => {
       <SidebarAdmin isOpen={sidebarOpen} onClose={toggleSidebar} />
 
       {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto bg-zinc-900 p-4 md:p-6 lg:p-8">
+      <main className="flex-1 overflow-y-auto bg-white p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-full">
           {/* Header */}
           <div className="mb-8 flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-white">Orders History</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Orders History</h1>
             <div className="flex items-center space-x-4">
               <button
                 onClick={exportToExcel}
@@ -270,7 +270,7 @@ export const KelolaOrders = () => {
                   setSearchTerm(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-[40%] rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm text-gray-300 focus:border-blue-500 focus:outline-none"
+                className="w-[40%] rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-600 focus:border-blue-500 focus:outline-none"
               />
             </div>
 
@@ -282,7 +282,7 @@ export const KelolaOrders = () => {
                   setSelectedStatus(e.target.value);
                   setCurrentPage(1);
                 }}
-                className="w-full cursor-pointer rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm text-gray-300 focus:border-blue-500 focus:outline-none"
+                className="w-full cursor-pointer rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-600 focus:border-blue-500 focus:outline-none"
               >
                 <option value="all">All Status</option>
                 <option value="pending">Pending</option>
@@ -295,85 +295,85 @@ export const KelolaOrders = () => {
           </div>
 
           {/* Table with Scroll */}
-          <div className="overflow-x-auto rounded-lg border border-zinc-700 shadow-md">
-            <table className="min-w-max table-auto divide-y divide-zinc-700 text-xs sm:text-sm">
-              <thead className="bg-zinc-800">
+          <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-md">
+            <table className="min-w-max table-auto divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead className="bg-slate-50">
                 <tr>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     NO
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     ORDER ID
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     TGL PESAN
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     STATUS
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     CUSTOMER
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     PRODUCT
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     LABEL
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     AMOUNT
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     SCHEDULE DATE
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     END DATE
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     TIME
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     END TIME
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-normal text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-normal text-slate-500 uppercase">
                     LOCATION
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-normal text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-normal text-slate-500 uppercase">
                     NOTE
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     IS PAID
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     PAYMENT
                   </th>
-                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     ACTION
                   </th>
                   {auth?.role === "superAdmin" && (
-                    <th className="min-w-[60px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                    <th className="min-w-[60px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                       CHAT
                     </th>
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-700 bg-zinc-900">
+              <tbody className="divide-y divide-slate-200 bg-white">
                 {currentOrders.length > 0 ? (
                   currentOrders.map((order, index) => (
                     <tr
                       key={index}
-                      className="transition-colors hover:bg-zinc-800"
+                      className="transition-colors hover:bg-slate-50"
                     >
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {indexOfFirstOrder + index + 1}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {order.code || "-"}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {formatDate(order.createdAt)}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         <span
                           className={`inline-block rounded px-2 py-1 text-xs ${getStatusColor(order.status)}`}
                         >
@@ -381,48 +381,48 @@ export const KelolaOrders = () => {
                             order.status.slice(1)}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {order.user?.fullname || "-"}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {order.orderDetails[0]?.product?.name || "-"}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {order.orderDetails[0]?.product?.label || "-"}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {formatCurrency(order.total_amount)}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {order.schedule?.date
                           ? formatDate(order.schedule.date)
                           : "-"}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {order.schedule?.endDate
                           ? formatDate(order.schedule.endDate)
                           : "-"}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {order.schedule?.time || "-"}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {order.schedule?.endTime || "-"}
                       </td>
-                      <td className="max-w-xs px-4 py-3 whitespace-normal text-gray-300">
+                      <td className="max-w-xs px-4 py-3 whitespace-normal text-slate-600">
                         {order.schedule?.location ?? "-"}
                       </td>
-                      <td className="max-w-xs px-4 py-3 whitespace-normal text-gray-300">
+                      <td className="max-w-xs px-4 py-3 whitespace-normal text-slate-600">
                         {order.note || "-"}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         <span
                           className={`inline-block rounded px-2 py-1 text-xs ${order.is_paid ? "bg-green-500 text-white" : "bg-red-500 text-white"}`}
                         >
                           {order.is_paid ? "Yes" : "No"}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {order.payments && order.payments.length > 0
                           ? order.payments.map((p, idx) => (
                               <div key={idx}>
@@ -431,7 +431,7 @@ export const KelolaOrders = () => {
                             ))
                           : "No payment"}
                       </td>
-                      <td className="flex items-center space-x-2 px-4 py-3 text-gray-300">
+                      <td className="flex items-center space-x-2 px-4 py-3 text-slate-600">
                         <button
                           className="cursor-pointer text-blue-500 hover:text-blue-400"
                           title="Validate Order"
@@ -444,7 +444,7 @@ export const KelolaOrders = () => {
                         </button>
                         {order.status === "unpaid" && (
                           <button
-                            className="cursor-pointer text-amber-500 hover:text-amber-400"
+                            className="cursor-pointer text-accent-500 hover:text-accent-400"
                             title="Konfirmasi Pembayaran"
                             onClick={() => {
                               setSelectedOrderId(order.id);
@@ -476,7 +476,7 @@ export const KelolaOrders = () => {
                         </button>
                       </td>
                       {auth?.role === "superAdmin" && (
-                        <td className="px-4 py-3 text-white">
+                        <td className="px-4 py-3 text-slate-900">
                           <BsChatDotsFill
                             className="ml-2 cursor-pointer"
                             size={20}
@@ -491,7 +491,7 @@ export const KelolaOrders = () => {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="13" className="py-4 text-center text-gray-400">
+                    <td colSpan="13" className="py-4 text-center text-slate-500">
                       {searchTerm
                         ? `Tidak ditemukan order dari pengguna bernama "${searchTerm}"`
                         : "Belum ada data pengguna"}
@@ -504,7 +504,7 @@ export const KelolaOrders = () => {
 
           {/* Pagination */}
           <div className="mt-4 flex items-center justify-between">
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-slate-500">
               Showing {indexOfFirstOrder + 1} to{" "}
               {Math.min(indexOfLastOrder, filteredOrders.length)} of{" "}
               {filteredOrders.length} orders
@@ -515,7 +515,7 @@ export const KelolaOrders = () => {
               <button
                 disabled={currentPage === 1}
                 onClick={() => paginate(currentPage - 1)}
-                className={`relative inline-flex cursor-pointer items-center rounded-l-md px-3 py-2 text-sm font-medium text-gray-400 ring-1 ring-zinc-700 ring-inset hover:bg-zinc-800 disabled:opacity-50 ${
+                className={`relative inline-flex cursor-pointer items-center rounded-l-md px-3 py-2 text-sm font-medium text-slate-500 ring-1 ring-slate-200 ring-inset hover:bg-slate-50 disabled:opacity-50 ${
                   currentPage === 1 ? "cursor-not-allowed" : ""
                 }`}
               >
@@ -529,9 +529,9 @@ export const KelolaOrders = () => {
                   onClick={() => paginate(pageNumber)}
                   className={`${
                     currentPage === pageNumber
-                      ? "bg-zinc-800 text-white"
-                      : "text-gray-400 hover:bg-zinc-800 hover:text-white"
-                  } relative -ml-px inline-flex cursor-pointer items-center px-4 py-2 text-sm font-medium ring-1 ring-zinc-700 ring-inset`}
+                      ? "bg-slate-50 text-slate-900"
+                      : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                  } relative -ml-px inline-flex cursor-pointer items-center px-4 py-2 text-sm font-medium ring-1 ring-slate-200 ring-inset`}
                 >
                   {pageNumber}
                 </button>
@@ -541,7 +541,7 @@ export const KelolaOrders = () => {
               <button
                 disabled={currentPage === totalPages}
                 onClick={() => paginate(currentPage + 1)}
-                className={`relative inline-flex cursor-pointer items-center rounded-r-md px-3 py-2 text-sm font-medium text-gray-400 ring-1 ring-zinc-700 ring-inset hover:bg-zinc-800 disabled:opacity-50 ${
+                className={`relative inline-flex cursor-pointer items-center rounded-r-md px-3 py-2 text-sm font-medium text-slate-500 ring-1 ring-slate-200 ring-inset hover:bg-slate-50 disabled:opacity-50 ${
                   currentPage === totalPages ? "cursor-not-allowed" : ""
                 }`}
               >
@@ -554,17 +554,17 @@ export const KelolaOrders = () => {
 
       {validateModalOpen && (
         <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-full max-w-md rounded-lg bg-zinc-800 p-6 shadow-lg">
-            <h2 className="mb-4 text-xl font-semibold text-white">
+          <div className="w-full max-w-md rounded-lg bg-slate-50 p-6 shadow-lg">
+            <h2 className="mb-4 text-xl font-semibold text-slate-900">
               Validasi Order
             </h2>
-            <p className="text-gray-400">
+            <p className="text-slate-500">
               Apakah Anda yakin ingin mengvalidasi pesanan ini?
             </p>
             <div className="mt-4 flex justify-end space-x-3">
               <button
                 onClick={() => setValidateModalOpen(false)}
-                className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
               >
                 Batal
               </button>
@@ -581,23 +581,23 @@ export const KelolaOrders = () => {
 
       {paidModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-full max-w-md rounded-lg bg-zinc-800 p-6 shadow-lg">
-            <h2 className="mb-4 text-xl font-semibold text-white">
+          <div className="w-full max-w-md rounded-lg bg-slate-50 p-6 shadow-lg">
+            <h2 className="mb-4 text-xl font-semibold text-slate-900">
               Konfirmasi Pembayaran
             </h2>
-            <p className="text-gray-400">
+            <p className="text-slate-500">
               Apakah pembayaran pesanan ini sudah Anda terima?
             </p>
             <div className="mt-4 flex justify-end space-x-3">
               <button
                 onClick={() => setPaidModalOpen(false)}
-                className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
               >
                 Batal
               </button>
               <button
                 onClick={handlePaidOrder}
-                className="cursor-pointer rounded bg-amber-500 px-4 py-2 text-white hover:bg-amber-600"
+                className="cursor-pointer rounded bg-accent-500 px-4 py-2 text-white hover:bg-accent-600"
               >
                 Sudah Dibayar
               </button>
@@ -608,17 +608,17 @@ export const KelolaOrders = () => {
 
       {doneModalOpen && (
         <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-full max-w-md rounded-lg bg-zinc-800 p-6 shadow-lg">
-            <h2 className="mb-4 text-xl font-semibold text-white">
+          <div className="w-full max-w-md rounded-lg bg-slate-50 p-6 shadow-lg">
+            <h2 className="mb-4 text-xl font-semibold text-slate-900">
               Selesaikan Order
             </h2>
-            <p className="text-gray-400">
+            <p className="text-slate-500">
               Apakah Anda yakin ingin menandai pesanan ini sebagai selesai?
             </p>
             <div className="mt-4 flex justify-end space-x-3">
               <button
                 onClick={() => setDoneModalOpen(false)}
-                className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
               >
                 Batal
               </button>
@@ -635,17 +635,17 @@ export const KelolaOrders = () => {
 
       {cancelModalOpen && (
         <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-full max-w-md rounded-lg bg-zinc-800 p-6 shadow-lg">
-            <h2 className="mb-4 text-xl font-semibold text-white">
+          <div className="w-full max-w-md rounded-lg bg-slate-50 p-6 shadow-lg">
+            <h2 className="mb-4 text-xl font-semibold text-slate-900">
               Batalkan Order
             </h2>
-            <p className="mb-4 text-gray-400">Masukkan alasan pembatalan:</p>
+            <p className="mb-4 text-slate-500">Masukkan alasan pembatalan:</p>
 
             <textarea
               value={cancelReason}
               onChange={(e) => setCancelReason(e.target.value)}
               placeholder="Alasan pembatalan..."
-              className="w-full rounded border border-zinc-700 bg-zinc-700 px-4 py-2 text-gray-300 focus:border-blue-500 focus:outline-none"
+              className="w-full rounded border border-slate-200 bg-slate-100 px-4 py-2 text-slate-600 focus:border-blue-500 focus:outline-none"
               rows="3"
             />
 
@@ -655,14 +655,14 @@ export const KelolaOrders = () => {
                   setCancelModalOpen(false);
                   setCancelReason("");
                 }}
-                className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white transition hover:bg-gray-700"
+                className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 transition hover:bg-slate-100"
               >
                 Batal
               </button>
               <button
                 onClick={handleCancelOrder}
                 disabled={!cancelReason.trim()}
-                className={`rounded px-4 py-2 text-white ${
+                className={`rounded px-4 py-2 text-slate-900 ${
                   cancelReason.trim()
                     ? "cursor-pointer bg-red-500 hover:bg-red-600"
                     : "cursor-not-allowed bg-red-300"

@@ -140,10 +140,10 @@ export const ChatAdmin = () => {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-zinc-900">
+    <div className="flex h-screen overflow-hidden bg-white">
       {/* Mobile sidebar toggle */}
       <button
-        className="fixed top-4 right-4 z-50 rounded-full bg-zinc-800 p-2 text-zinc-200 shadow-md md:hidden"
+        className="fixed top-4 right-4 z-50 rounded-full bg-slate-50 p-2 text-slate-700 shadow-md md:hidden"
         onClick={toggleSidebar}
         aria-label="Toggle navigation"
       >
@@ -155,17 +155,17 @@ export const ChatAdmin = () => {
         onClose={() => setSidebarOpen(false)}
       />
       {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto bg-zinc-900 p-4 md:p-6 lg:p-8">
+      <main className="flex-1 overflow-y-auto bg-white p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-full">
           {/* Header */}
           <div className="mb-4 flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-white">Konsultasi Chat</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Konsultasi Chat</h1>
           </div>
           {/* Chat Interface */}
           <div className="flex gap-4">
             {/* Sidebar: Daftar Semua Customer */}
-            <div className="w-[30%] rounded-lg bg-zinc-800 p-4">
-              <h2 className="mb-4 px-4 text-lg font-semibold text-white">
+            <div className="w-[30%] rounded-lg bg-slate-50 p-4">
+              <h2 className="mb-4 px-4 text-lg font-semibold text-slate-900">
                 Customer
               </h2>
               <input
@@ -173,7 +173,7 @@ export const ChatAdmin = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Cari berdasarkan nama..."
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm text-gray-300 focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-600 focus:border-blue-500 focus:outline-none"
               />
               <ul className="max-h-[525px] space-y-3 overflow-y-auto py-3">
                 {users
@@ -186,8 +186,8 @@ export const ChatAdmin = () => {
                     <li
                       key={user.id}
                       onClick={() => handleSelectUser(user.id)}
-                      className={`flex cursor-pointer items-center gap-3 rounded-lg p-4 hover:bg-zinc-700 ${
-                        selectedUserId === user.id ? "bg-zinc-700" : ""
+                      className={`flex cursor-pointer items-center gap-3 rounded-lg p-4 hover:bg-slate-100 ${
+                        selectedUserId === user.id ? "bg-slate-100" : ""
                       }`}
                     >
                       {/* Avatar atau Initial */}
@@ -198,17 +198,17 @@ export const ChatAdmin = () => {
                           className="h-8 w-8 rounded-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-600">
-                          <span className="text-xs font-medium text-white">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-200">
+                          <span className="text-xs font-medium text-slate-900">
                             {getInitials(user.fullname)}
                           </span>
                         </div>
                       )}
                       <div className="flex flex-col">
-                        <span className="font-medium text-white">
+                        <span className="font-medium text-slate-900">
                           {user.fullname}
                         </span>
-                        <span className="truncate text-sm text-gray-400">
+                        <span className="truncate text-sm text-slate-500">
                           {user.email}
                         </span>
                       </div>
@@ -217,11 +217,11 @@ export const ChatAdmin = () => {
               </ul>
             </div>
             {/* Main Chat Area */}
-            <div className="w-[70%] rounded-lg bg-zinc-800 p-4">
+            <div className="w-[70%] rounded-lg bg-slate-50 p-4">
               {selectedUserId ? (
                 <div className="flex h-full flex-col">
                   {/* Header Chat */}
-                  <div className="flex items-center justify-between border-b border-zinc-700 bg-zinc-800 px-4 py-3">
+                  <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-3">
                     <div className="flex items-center gap-3">
                       {users.find((u) => u.id === selectedUserId)?.profile
                         ?.avatar_url ? (
@@ -237,8 +237,8 @@ export const ChatAdmin = () => {
                           className="h-10 w-10 rounded-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-zinc-600">
-                          <span className="text-sm font-medium text-white">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200">
+                          <span className="text-sm font-medium text-slate-900">
                             {getInitials(
                               users.find((u) => u.id === selectedUserId)
                                 ?.fullname,
@@ -247,10 +247,10 @@ export const ChatAdmin = () => {
                         </div>
                       )}
                       <div>
-                        <h2 className="text-base font-semibold text-white">
+                        <h2 className="text-base font-semibold text-slate-900">
                           {users.find((u) => u.id === selectedUserId)?.fullname}
                         </h2>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-slate-500">
                           Online{" "}
                           <span className="ml-1 inline-block h-2 w-2 rounded-full bg-green-500"></span>
                         </p>
@@ -263,7 +263,7 @@ export const ChatAdmin = () => {
                         value={chatSearchTerm}
                         onChange={(e) => setChatSearchTerm(e.target.value)}
                         placeholder="Cari pesan..."
-                        className="w-64 rounded-lg border border-zinc-600 bg-zinc-700 px-4 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                        className="w-64 rounded-lg border border-slate-300 bg-slate-100 px-4 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -278,7 +278,7 @@ export const ChatAdmin = () => {
                         <React.Fragment key={index}>
                           {/* Label Hari/Tanggal */}
                           <div className="my-4 text-center">
-                            <span className="inline-block rounded-full border bg-zinc-900 px-4 py-1 text-xs text-zinc-400">
+                            <span className="inline-block rounded-full border bg-white px-4 py-1 text-xs text-slate-500">
                               {label}
                             </span>
                           </div>
@@ -294,13 +294,13 @@ export const ChatAdmin = () => {
                                   className={`inline-block max-w-xs rounded-lg ${
                                     isSelf
                                       ? "bg-blue-500 text-white"
-                                      : "bg-zinc-600 text-white"
+                                      : "bg-slate-200 text-slate-900"
                                   } px-4 py-2`}
                                 >
                                   {msg.message}
                                 </p>
                                 <span
-                                  className={`mt-1 block text-xs text-gray-400 ${
+                                  className={`mt-1 block text-xs text-slate-500 ${
                                     isSelf ? "text-right" : "text-left"
                                   }`}
                                 >
@@ -313,14 +313,14 @@ export const ChatAdmin = () => {
                       ))
                     ) : (
                       <div className="flex h-full items-center justify-center">
-                        <p className="text-center text-gray-400">
+                        <p className="text-center text-slate-500">
                           Belum ada pesan.
                         </p>
                       </div>
                     )}
                   </div>
                   {/* Input & Button Send */}
-                  <div className="flex items-center gap-2 border-t border-zinc-700 bg-zinc-800 px-4 py-3">
+                  <div className="flex items-center gap-2 border-t border-slate-200 bg-slate-50 px-4 py-3">
                     <input
                       type="text"
                       value={newMessage}
@@ -332,7 +332,7 @@ export const ChatAdmin = () => {
                         }
                       }}
                       placeholder="Tulis pesan..."
-                      className="flex-1 rounded-lg border border-zinc-600 bg-zinc-700 px-4 py-2 text-white focus:border-blue-500 focus:outline-none"
+                      className="flex-1 rounded-lg border border-slate-300 bg-slate-100 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none"
                     />
                     <button
                       onClick={handleSendMessage}
@@ -344,10 +344,10 @@ export const ChatAdmin = () => {
                 </div>
               ) : (
                 <div className="flex h-full flex-col items-center justify-center">
-                  <h3 className="text-xl text-white">
+                  <h3 className="text-xl text-slate-900">
                     Pilih pengguna untuk mulai chat
                   </h3>
-                  <p className="mt-2 text-sm text-gray-400">
+                  <p className="mt-2 text-sm text-slate-500">
                     Silakan klik salah satu pengguna di sidebar
                   </p>
                 </div>

@@ -34,13 +34,13 @@ export const PaymentWhatsApp = () => {
   ].join("\n");
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-900 px-4">
-      <div className="w-full max-w-md rounded-lg bg-zinc-800 p-8 text-center shadow-md">
+    <div className="flex min-h-screen items-center justify-center bg-white px-4">
+      <div className="w-full max-w-md rounded-lg bg-slate-50 p-8 text-center shadow-md">
         <FaWhatsapp className="mx-auto mb-4 text-green-500" size={48} />
-        <h1 className="text-2xl font-semibold text-white">
+        <h1 className="text-2xl font-semibold text-slate-900">
           Pembayaran via WhatsApp
         </h1>
-        <p className="mt-3 text-zinc-300">
+        <p className="mt-3 text-slate-600">
           Kode pesanan <strong>{orderDetail.code}</strong>, total{" "}
           <strong>{total}</strong>. Hubungi admin untuk menyelesaikan
           pembayaran.
@@ -55,7 +55,7 @@ export const PaymentWhatsApp = () => {
         </a>
         <button
           onClick={() => navigate("/history")}
-          className="mt-3 w-full cursor-pointer rounded-lg bg-zinc-700 py-3 font-medium text-white transition-colors hover:bg-zinc-600"
+          className="mt-3 w-full cursor-pointer rounded-lg bg-slate-100 py-3 font-medium text-slate-900 transition-colors hover:bg-slate-200"
         >
           Kembali ke Riwayat Pesanan
         </button>

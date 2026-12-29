@@ -108,15 +108,15 @@ export const UserProfile = () => {
     <>
       <style>{`
         input[type="date"]::-webkit-calendar-picker-indicator {
-          filter: invert(1); /* Putih */
+          filter: invert(0);
           cursor: pointer;
         }
         input[type="date"]:hover {
-          background-color: #3f3f46; /* Tailwind zinc-700 */
+          background-color: #e2e8f0; /* Tailwind slate-200 */
         }
       `}</style>
 
-      <div className="min-h-screen bg-gradient-to-b from-zinc-800 via-zinc-700 to-zinc-800 px-4 py-6 pt-24 md:px-8 md:py-32 md:pb-0 lg:pb-8">
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-100 to-slate-50 px-4 py-6 pt-24 md:px-8 md:py-32 md:pb-0 lg:pb-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -127,16 +127,16 @@ export const UserProfile = () => {
             <GoArrowLeft
               size={30}
               onClick={() => navigate("/")}
-              className="cursor-pointer text-white transition-colors duration-300 hover:text-amber-500"
+              className="cursor-pointer text-slate-900 transition-colors duration-300 hover:text-accent-500"
             />
-            <span className="text-xl font-bold text-white">
+            <span className="text-xl font-bold text-slate-900">
               Kembali Ke Beranda
             </span>
           </div>
 
-          <div className="rounded-xl border border-zinc-700 bg-zinc-800 backdrop-blur-sm">
-            <div className="rounded-t-xl border-b border-zinc-700 bg-zinc-900 px-6 py-4">
-              <h2 className="text-xl font-bold text-white">Profile</h2>
+          <div className="rounded-xl border border-slate-200 bg-slate-50 backdrop-blur-sm">
+            <div className="rounded-t-xl border-b border-slate-200 bg-white px-6 py-4">
+              <h2 className="text-xl font-bold text-slate-900">Profile</h2>
             </div>
 
             <div className="flex py-8">
@@ -147,7 +147,7 @@ export const UserProfile = () => {
                   onMouseEnter={() => setImageHover(true)}
                   onMouseLeave={() => setImageHover(false)}
                 >
-                  <div className="relative h-32 w-32 overflow-hidden rounded-full border-3 border-amber-500">
+                  <div className="relative h-32 w-32 overflow-hidden rounded-full border-3 border-accent-500">
                     <input
                       type="file"
                       id="avatar_url"
@@ -165,17 +165,17 @@ export const UserProfile = () => {
                       <img
                         src={Data.userProfile.avatar_url}
                         alt="User Avatar"
-                        className="h-full w-full border-2 border-amber-500 object-cover"
+                        className="h-full w-full border-2 border-accent-500 object-cover"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-amber-500 text-5xl font-bold text-white">
+                      <div className="flex h-full w-full items-center justify-center bg-accent-500 text-5xl font-bold text-white">
                         {getInitials(Data?.user?.fullname)}
                       </div>
                     )}
                   </div>
                   {imageHover && (
                     <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50">
-                      <FaCamera className="text-2xl text-white" />
+                      <FaCamera className="text-2xl text-slate-900" />
                     </div>
                   )}
                 </motion.div>
@@ -188,13 +188,13 @@ export const UserProfile = () => {
                     transition={{ duration: 0.3 }}
                     className="space-y-2"
                   >
-                    <label className="text-white">Nama</label>
+                    <label className="text-slate-900">Nama</label>
                     <input
                       type="text"
                       id="fullname"
                       value={newFullName}
                       onChange={(e) => handleInput(e, setNewFullName)}
-                      className="w-full appearance-none rounded-xl bg-zinc-700 px-4 py-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                      className="w-full appearance-none rounded-xl bg-slate-100 px-4 py-3 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-accent-500 focus:outline-none"
                     />
                   </motion.div>
 
@@ -205,13 +205,13 @@ export const UserProfile = () => {
                     transition={{ duration: 0.3 }}
                     className="space-y-2"
                   >
-                    <label className="text-white">Email</label>
+                    <label className="text-slate-900">Email</label>
                     <input
                       type="email"
                       id="email"
                       value={email}
                       disabled={true}
-                      className="w-full cursor-not-allowed appearance-none rounded-xl bg-zinc-600 px-4 py-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                      className="w-full cursor-not-allowed appearance-none rounded-xl bg-slate-200 px-4 py-3 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-accent-500 focus:outline-none"
                     />
                   </motion.div>
 
@@ -222,13 +222,13 @@ export const UserProfile = () => {
                     transition={{ duration: 0.3 }}
                     className="space-y-2"
                   >
-                    <label className="text-white">Nomor Telepon</label>
+                    <label className="text-slate-900">Nomor Telepon</label>
                     <input
                       type="tel"
                       id="phone"
                       value={newPhoneNumber}
                       onChange={(e) => handleInput(e, setNewPhoneNumber)}
-                      className="w-full appearance-none rounded-xl bg-zinc-700 px-4 py-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                      className="w-full appearance-none rounded-xl bg-slate-100 px-4 py-3 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-accent-500 focus:outline-none"
                     />
                   </motion.div>
 
@@ -239,14 +239,14 @@ export const UserProfile = () => {
                     transition={{ duration: 0.3 }}
                     className="space-y-2"
                   >
-                    <label className="text-white">Tanggal Lahir</label>
+                    <label className="text-slate-900">Tanggal Lahir</label>
                     <input
                       type="date"
                       id="birth_date"
                       value={newDate}
                       onChange={(e) => handleInput(e, setNewDate)}
                       max={dateTimeLocalNow}
-                      className="w-full cursor-text appearance-none rounded-xl bg-zinc-700 px-4 py-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                      className="w-full cursor-text appearance-none rounded-xl bg-slate-100 px-4 py-3 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-accent-500 focus:outline-none"
                     />
                   </motion.div>
 
@@ -257,12 +257,12 @@ export const UserProfile = () => {
                     transition={{ duration: 0.3 }}
                     className="space-y-2"
                   >
-                    <label className="text-white">Alamat</label>
+                    <label className="text-slate-900">Alamat</label>
                     <textarea
                       id="address"
                       value={newAddress}
                       onChange={(e) => handleInput(e, setNewAddress)}
-                      className="w-full rounded-xl bg-zinc-700 px-4 py-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                      className="w-full rounded-xl bg-slate-100 px-4 py-3 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-accent-500 focus:outline-none"
                       rows="4"
                     />
                   </motion.div>
@@ -274,13 +274,13 @@ export const UserProfile = () => {
                     transition={{ duration: 0.3 }}
                     className="space-y-2"
                   >
-                    <label className="text-white">Kota</label>
+                    <label className="text-slate-900">Kota</label>
                     <input
                       type="text"
                       id="city"
                       value={newCity}
                       onChange={(e) => handleInput(e, setNewCity)}
-                      className="w-full appearance-none rounded-xl bg-zinc-700 px-4 py-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                      className="w-full appearance-none rounded-xl bg-slate-100 px-4 py-3 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-accent-500 focus:outline-none"
                     />
                   </motion.div>
 
@@ -289,7 +289,7 @@ export const UserProfile = () => {
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.3 }}
                     onClick={handleSave}
-                    className="w-full cursor-pointer rounded-xl bg-amber-500 py-3 font-semibold text-white transition-all duration-300 hover:bg-amber-600 focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 focus:outline-none"
+                    className="w-full cursor-pointer rounded-xl bg-accent-500 py-3 font-semibold text-white transition-all duration-300 hover:bg-accent-600 focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 focus:outline-none"
                   >
                     Simpan Profil
                   </motion.button>

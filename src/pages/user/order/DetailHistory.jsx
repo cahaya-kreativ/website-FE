@@ -56,12 +56,12 @@ const StatusBadge = ({ status }) => {
   const getStatusInfo = (status) => {
     const statusMap = {
       pending: {
-        color: "bg-amber-500/10 text-amber-500 border-amber-500/20",
-        icon: <Clock4 size={16} className="text-amber-500" />,
+        color: "bg-accent-500/10 text-accent-500 border-accent-500/20",
+        icon: <Clock4 size={16} className="text-accent-500" />,
       },
       unpaid: {
-        color: "bg-gray-500 text-white border-gray-500/20",
-        icon: <XCircle size={16} className="text-white" />,
+        color: "bg-slate-300 text-slate-900 border-slate-300/20",
+        icon: <XCircle size={16} className="text-slate-900" />,
       },
       process: {
         color: "bg-blue-500/10 text-blue-500 border-blue-500/20",
@@ -101,7 +101,7 @@ const ProductDetail = ({ detail }) => {
     <div className="flex flex-col items-start gap-6 md:flex-row">
       <motion.div
         whileHover={{ scale: 1.02 }}
-        className="h-48 w-full flex-shrink-0 overflow-hidden rounded-xl border border-zinc-700/50 md:w-48"
+        className="h-48 w-full flex-shrink-0 overflow-hidden rounded-xl border border-slate-200/50 md:w-48"
       >
         <img
           src={detail.product.image}
@@ -111,22 +111,22 @@ const ProductDetail = ({ detail }) => {
       </motion.div>
       <div className="flex-1 space-y-4">
         <div>
-          <h4 className="text-xl font-semibold text-white">
+          <h4 className="text-xl font-semibold text-slate-900">
             {detail.product.name}
           </h4>
-          <p className="font-medium text-amber-500">{detail.product.label}</p>
+          <p className="font-medium text-accent-500">{detail.product.label}</p>
         </div>
         <div className="flex flex-wrap gap-4">
-          <span className="flex items-center gap-2 rounded-full bg-zinc-700/50 px-3 py-1.5 text-sm text-zinc-300">
+          <span className="flex items-center gap-2 rounded-full bg-slate-100/50 px-3 py-1.5 text-sm text-slate-600">
             <Camera size={16} />
             {detail.quantity} Session
           </span>
-          <span className="flex items-center gap-2 rounded-full bg-zinc-700/50 px-3 py-1.5 text-sm text-zinc-300">
+          <span className="flex items-center gap-2 rounded-full bg-slate-100/50 px-3 py-1.5 text-sm text-slate-600">
             <Clock size={16} />
             {formatDuration(detail.product.duration)}
           </span>
         </div>
-        <p className="text-base leading-relaxed text-zinc-400">
+        <p className="text-base leading-relaxed text-slate-500">
           {detail.product.description}
         </p>
       </div>
@@ -154,15 +154,15 @@ const ScheduleInfo = ({ schedule }) => {
     <div className="grid gap-6 md:grid-cols-2">
       <motion.div
         whileHover={{ scale: 1.02 }}
-        className="rounded-xl border border-zinc-600/50 bg-zinc-700/30 p-5"
+        className="rounded-xl border border-slate-300/50 bg-slate-100/30 p-5"
       >
         <div className="mb-3 flex items-center gap-3">
-          <div className="rounded-lg bg-amber-500/10 p-2 text-amber-500">
+          <div className="rounded-lg bg-accent-500/10 p-2 text-accent-500">
             <Calendar size={20} />
           </div>
-          <span className="font-medium text-white">Date</span>
+          <span className="font-medium text-slate-900">Date</span>
         </div>
-        <p className="text-zinc-300">
+        <p className="text-slate-600">
           {schedule.date === schedule.endDate ? (
             format(new Date(schedule.endDate), "EEEE, dd MMMM yyyy")
           ) : (
@@ -177,15 +177,15 @@ const ScheduleInfo = ({ schedule }) => {
 
       <motion.div
         whileHover={{ scale: 1.02 }}
-        className="rounded-xl border border-zinc-600/50 bg-zinc-700/30 p-5"
+        className="rounded-xl border border-slate-300/50 bg-slate-100/30 p-5"
       >
         <div className="mb-3 flex items-center gap-3">
-          <div className="rounded-lg bg-amber-500/10 p-2 text-amber-500">
+          <div className="rounded-lg bg-accent-500/10 p-2 text-accent-500">
             <Clock size={20} />
           </div>
-          <span className="font-medium text-white">Time</span>
+          <span className="font-medium text-slate-900">Time</span>
         </div>
-        <p className="text-zinc-300">
+        <p className="text-slate-600">
           {schedule.time === schedule.endTime ? (
             schedule.endTime + " WIB"
           ) : (
@@ -198,15 +198,15 @@ const ScheduleInfo = ({ schedule }) => {
 
       <motion.div
         whileHover={{ scale: 1.02 }}
-        className="rounded-xl border border-zinc-600/50 bg-zinc-700/30 p-5 md:col-span-2"
+        className="rounded-xl border border-slate-300/50 bg-slate-100/30 p-5 md:col-span-2"
       >
         <div className="mb-3 flex items-center gap-3">
-          <div className="rounded-lg bg-amber-500/10 p-2 text-amber-500">
+          <div className="rounded-lg bg-accent-500/10 p-2 text-accent-500">
             <MapPin size={20} />
           </div>
-          <span className="font-medium text-white">Location</span>
+          <span className="font-medium text-slate-900">Location</span>
         </div>
-        <p className="text-zinc-300">{schedule.location}</p>
+        <p className="text-slate-600">{schedule.location}</p>
       </motion.div>
     </div>
   );
@@ -240,14 +240,14 @@ const PaymentSummary = ({
     <div className="space-y-4">
       {orderDetails.map((detail) => (
         <div key={detail.id} className="flex items-center justify-between">
-          <div className="text-zinc-300">
+          <div className="text-slate-600">
             <p className="font-medium">{detail.product.name}</p>
-            <p className="text-sm text-zinc-400">Quantity: {detail.quantity}</p>
+            <p className="text-sm text-slate-500">Quantity: {detail.quantity}</p>
           </div>
-          <div className="text-zinc-300">
+          <div className="text-slate-600">
             <p className="font-medium">{detail.tax}</p>
           </div>
-          <span className="font-medium text-white">
+          <span className="font-medium text-slate-900">
             {formatPrice(detail.subtotal)}
           </span>
         </div>
@@ -255,17 +255,17 @@ const PaymentSummary = ({
 
       {/* Diskon jika ada */}
       {orderDetails[0].discount !== "0" && (
-        <div className="flex justify-between border-t border-zinc-700/50 py-2 text-green-500">
+        <div className="flex justify-between border-t border-slate-200/50 py-2 text-green-500">
           <span>Discount</span>
           <span>-{formatPrice(orderDetails[0].discount)}</span>
         </div>
       )}
 
       {/* Total Pembayaran */}
-      <div className="mt-4 border-t border-zinc-700/50 pt-4">
+      <div className="mt-4 border-t border-slate-200/50 pt-4">
         <div className="flex items-center justify-between">
-          <span className="text-lg font-medium text-white">Total</span>
-          <span className="text-xl font-semibold text-amber-500">
+          <span className="text-lg font-medium text-slate-900">Total</span>
+          <span className="text-xl font-semibold text-accent-500">
             {formatPrice(totalAmount)}
           </span>
         </div>
@@ -273,7 +273,7 @@ const PaymentSummary = ({
 
       {/* Tampilkan Remaining Amount jika diperlukan */}
       {paymentStatus.showRemainingAmount && (
-        <p className="mt-2 text-sm text-zinc-300">
+        <p className="mt-2 text-sm text-slate-600">
           Remaining Amount:{" "}
           <span className="font-semibold text-red-400">
             {paymentStatus.fullRemaining
@@ -316,8 +316,8 @@ const StarRating = ({ rating, onRatingChange }) => {
           onClick={() => onRatingChange(star)}
           className={`cursor-pointer text-3xl transition-colors ${
             rating >= star
-              ? "text-amber-500"
-              : "text-zinc-600 hover:text-amber-400"
+              ? "text-accent-500"
+              : "text-slate-600 hover:text-accent-400"
           }`}
         >
           {rating >= star ? "★" : "☆"}
@@ -380,14 +380,14 @@ const ReviewModal = ({
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="relative z-10 w-full max-w-md rounded-xl border border-zinc-700 bg-zinc-800 shadow-xl"
+        className="relative z-10 w-full max-w-md rounded-xl border border-slate-200 bg-slate-50 shadow-xl"
       >
         <div className="p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold text-white">Add Your Review</h2>
+            <h2 className="text-xl font-bold text-slate-900">Add Your Review</h2>
             <button
               onClick={onClose}
-              className="cursor-pointer rounded-full p-1 text-zinc-400 hover:bg-zinc-700 hover:text-white"
+              className="cursor-pointer rounded-full p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
             >
               <X size={20} />
             </button>
@@ -401,7 +401,7 @@ const ReviewModal = ({
 
           <div className="mt-6 space-y-6">
             <div>
-              <label className="block text-sm font-medium text-zinc-300">
+              <label className="block text-sm font-medium text-slate-600">
                 Rating
               </label>
               <div className="mt-2">
@@ -418,7 +418,7 @@ const ReviewModal = ({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-zinc-300">
+              <label className="block text-sm font-medium text-slate-600">
                 Your Experience
               </label>
               <textarea
@@ -432,7 +432,7 @@ const ReviewModal = ({
                     setLocalError(null);
                   }
                 }}
-                className="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-800 p-3 text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                className="mt-2 w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-900 focus:border-accent-500 focus:ring-1 focus:ring-accent-500"
                 rows={5}
                 placeholder="Share your experience with this order..."
               />
@@ -442,14 +442,14 @@ const ReviewModal = ({
           <div className="mt-6 flex justify-end gap-3">
             <button
               onClick={onClose}
-              className="cursor-pointer rounded-lg px-4 py-2 font-medium text-zinc-300 hover:bg-zinc-700 hover:text-white"
+              className="cursor-pointer rounded-lg px-4 py-2 font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               disabled={isSubmitting}
             >
               Cancel
             </button>
             <button
               onClick={handleSubmit}
-              className="cursor-pointer rounded-lg bg-amber-500 px-4 py-2 font-medium text-white hover:bg-amber-600 disabled:opacity-50"
+              className="cursor-pointer rounded-lg bg-accent-500 px-4 py-2 font-medium text-white hover:bg-accent-600 disabled:opacity-50"
               disabled={isSubmitting}
             >
               {isSubmitting ? (
@@ -498,7 +498,7 @@ const Notification = ({ notification, onClose }) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      className={`fixed right-6 bottom-6 flex items-start gap-3 rounded-lg ${bgColor} p-4 pr-8 text-white shadow-lg`}
+      className={`fixed right-6 bottom-6 flex items-start gap-3 rounded-lg ${bgColor} p-4 pr-8 text-slate-900 shadow-lg`}
     >
       <div className="mt-0.5">{icon}</div>
       <div>
@@ -559,14 +559,14 @@ const CancelOrderModal = ({
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="relative z-10 w-full max-w-md rounded-xl border border-zinc-700 bg-zinc-800 shadow-xl"
+        className="relative z-10 w-full max-w-md rounded-xl border border-slate-200 bg-slate-50 shadow-xl"
       >
         <div className="p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold text-white">Cancel Order</h2>
+            <h2 className="text-xl font-bold text-slate-900">Cancel Order</h2>
             <button
               onClick={onClose}
-              className="cursor-pointer rounded-full p-1 text-zinc-400 hover:bg-zinc-700 hover:text-white"
+              className="cursor-pointer rounded-full p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
             >
               <X size={20} />
             </button>
@@ -580,13 +580,13 @@ const CancelOrderModal = ({
 
           <div className="mt-6 space-y-6">
             <div>
-              <label className="block text-sm font-medium text-zinc-300">
+              <label className="block text-sm font-medium text-slate-600">
                 Reason for Cancelled Order
               </label>
               <textarea
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-800 p-3 text-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
+                className="mt-2 w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-900 focus:border-accent-500 focus:ring-1 focus:ring-accent-500"
                 rows={3}
                 placeholder="Please provide a reason for cancelled order..."
               />
@@ -596,14 +596,14 @@ const CancelOrderModal = ({
           <div className="mt-6 flex justify-end gap-3">
             <button
               onClick={onClose}
-              className="cursor-pointer rounded-lg px-4 py-2 font-medium text-zinc-300 hover:bg-zinc-700 hover:text-white"
+              className="cursor-pointer rounded-lg px-4 py-2 font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               disabled={isSubmitting}
             >
               Cancel
             </button>
             <button
               onClick={handleSubmit}
-              className="cursor-pointer rounded-lg bg-amber-500 px-4 py-2 font-medium text-white hover:bg-amber-600 disabled:opacity-50"
+              className="cursor-pointer rounded-lg bg-accent-500 px-4 py-2 font-medium text-white hover:bg-accent-600 disabled:opacity-50"
               disabled={isSubmitting}
             >
               {isSubmitting ? (
@@ -752,8 +752,8 @@ export const DetailHistory = () => {
         return {
           status: "partial_paid_dp",
           label: "Menunggu Pelunasan",
-          color: "bg-amber-500/10 text-amber-500 border-amber-500/20",
-          icon: <AlertCircle size={16} className="text-amber-500" />,
+          color: "bg-accent-500/10 text-accent-500 border-accent-500/20",
+          icon: <AlertCircle size={16} className="text-accent-500" />,
           message: `Anda telah membayar DP. Sisa pembayaran: ${formatPrice(
             remaining_amount,
           )}. Harap selesaikan pelunasan sebelum acara.`,
@@ -791,8 +791,8 @@ export const DetailHistory = () => {
         return {
           status: "unpaid_full",
           label: "Belum Bayar Lunas",
-          color: "bg-yellow-500/10 text-yellow-500 border-yellow-500/20",
-          icon: <CreditCard size={16} className="text-yellow-500" />,
+          color: "bg-accent-500/10 text-accent-500 border-accent-500/20",
+          icon: <CreditCard size={16} className="text-accent-500" />,
           message: `Silakan selesaikan pembayaran penuh sebesar: ${formatPrice(
             Number(firstPayment.amount),
           )} sebelum ${format(
@@ -924,7 +924,7 @@ export const DetailHistory = () => {
   return (
     <>
       <NavbarLogin style={{ zIndex: 1 }} />
-      <div className="min-h-screen bg-gradient-to-b from-zinc-800 via-zinc-700 to-zinc-800 px-4 py-10 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-100 to-slate-50 px-4 py-10 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -932,23 +932,23 @@ export const DetailHistory = () => {
           className="mx-auto max-w-7xl"
         >
           {/* Header with enhanced styling */}
-          <div className="mt-16 mb-4 flex items-center justify-between rounded-2xl border border-zinc-700/50 bg-zinc-800/50 p-6 backdrop-blur-sm">
+          <div className="mt-16 mb-4 flex items-center justify-between rounded-2xl border border-slate-200/50 bg-slate-50/50 p-6 backdrop-blur-sm">
             <div className="flex items-center gap-4">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => navigate(-1)}
-                className="flex cursor-pointer items-center justify-center rounded-full bg-zinc-700 p-2.5 text-white transition-colors hover:bg-amber-500 hover:text-white"
+                className="flex cursor-pointer items-center justify-center rounded-full bg-slate-100 p-2.5 text-slate-900 transition-colors hover:bg-accent-500 hover:text-white"
               >
                 <ArrowLeft size={20} />
               </motion.button>
               <div>
-                <h1 className="text-2xl font-bold text-white sm:text-3xl">
+                <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
                   Detail Pesanan
                 </h1>
                 <div className="flex gap-2">
-                  <p className="mt-1 text-sm text-white">Order Code:</p>
-                  <p className="mt-1 text-sm text-amber-500">{code}</p>
+                  <p className="mt-1 text-sm text-slate-900">Order Code:</p>
+                  <p className="mt-1 text-sm text-accent-500">{code}</p>
                 </div>
               </div>
             </div>
@@ -964,11 +964,11 @@ export const DetailHistory = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className="overflow-hidden rounded-2xl border border-zinc-700/50 bg-zinc-800/50 shadow-xl backdrop-blur-sm"
+                className="overflow-hidden rounded-2xl border border-slate-200/50 bg-slate-50/50 shadow-xl backdrop-blur-sm"
               >
-                <div className="border-b border-zinc-700/50 p-6">
-                  <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-                    <Camera className="text-amber-500" size={20} />
+                <div className="border-b border-slate-200/50 p-6">
+                  <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                    <Camera className="text-accent-500" size={20} />
                     Package Details
                   </h3>
                 </div>
@@ -984,25 +984,25 @@ export const DetailHistory = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="overflow-hidden rounded-2xl border border-zinc-700/50 bg-zinc-800/50 shadow-xl backdrop-blur-sm"
+                className="overflow-hidden rounded-2xl border border-slate-200/50 bg-slate-50/50 shadow-xl backdrop-blur-sm"
               >
-                <div className="border-b border-zinc-700/50 p-6">
-                  <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-                    <CircleUser className="text-amber-500" size={20} />
+                <div className="border-b border-slate-200/50 p-6">
+                  <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                    <CircleUser className="text-accent-500" size={20} />
                     User Information
                   </h3>
                 </div>
                 <div className="space-y-2 p-6">
-                  <p className="text-zinc-300">
-                    <span className="font-medium text-white">Name:</span>{" "}
+                  <p className="text-slate-600">
+                    <span className="font-medium text-slate-900">Name:</span>{" "}
                     {userData?.fullname}
                   </p>
-                  <p className="text-zinc-300">
-                    <span className="font-medium text-white">Email:</span>{" "}
+                  <p className="text-slate-600">
+                    <span className="font-medium text-slate-900">Email:</span>{" "}
                     {userData?.email}
                   </p>
-                  <p className="text-zinc-300">
-                    <span className="font-medium text-white">Phone:</span>{" "}
+                  <p className="text-slate-600">
+                    <span className="font-medium text-slate-900">Phone:</span>{" "}
                     {userData?.phoneNumber}
                   </p>
                 </div>
@@ -1014,11 +1014,11 @@ export const DetailHistory = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.3 }}
-                  className="overflow-hidden rounded-2xl border border-zinc-700/50 bg-zinc-800/50 shadow-xl backdrop-blur-sm"
+                  className="overflow-hidden rounded-2xl border border-slate-200/50 bg-slate-50/50 shadow-xl backdrop-blur-sm"
                 >
-                  <div className="border-b border-zinc-700/50 p-6">
-                    <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-                      <Calendar className="text-amber-500" size={20} />
+                  <div className="border-b border-slate-200/50 p-6">
+                    <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                      <Calendar className="text-accent-500" size={20} />
                       Schedule Information
                     </h3>
                   </div>
@@ -1033,17 +1033,17 @@ export const DetailHistory = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="overflow-hidden rounded-2xl border border-zinc-700/50 bg-zinc-800/50 shadow-xl backdrop-blur-sm"
+                className="overflow-hidden rounded-2xl border border-slate-200/50 bg-slate-50/50 shadow-xl backdrop-blur-sm"
               >
-                <div className="border-b border-zinc-700/50 p-6">
-                  <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-                    <FileText className="text-amber-500" size={20} />
+                <div className="border-b border-slate-200/50 p-6">
+                  <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                    <FileText className="text-accent-500" size={20} />
                     Additional Notes
                   </h3>
                 </div>
                 <div className="p-6">
-                  <div className="rounded-xl border border-zinc-600/50 bg-zinc-700/30 p-5">
-                    <p className="text-zinc-300">
+                  <div className="rounded-xl border border-slate-300/50 bg-slate-100/30 p-5">
+                    <p className="text-slate-600">
                       {note || "No additional notes"}
                     </p>
                   </div>
@@ -1059,10 +1059,10 @@ export const DetailHistory = () => {
               className="space-y-6"
             >
               {/* Payment Summary Card */}
-              <div className="overflow-hidden rounded-2xl border border-zinc-700/50 bg-zinc-800/50 shadow-xl backdrop-blur-sm">
-                <div className="border-b border-zinc-700/50 p-6">
-                  <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-                    <Receipt className="text-amber-500" size={20} />
+              <div className="overflow-hidden rounded-2xl border border-slate-200/50 bg-slate-50/50 shadow-xl backdrop-blur-sm">
+                <div className="border-b border-slate-200/50 p-6">
+                  <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                    <Receipt className="text-accent-500" size={20} />
                     Payment Summary
                   </h3>
                 </div>
@@ -1077,10 +1077,10 @@ export const DetailHistory = () => {
               </div>
 
               {/* Payment Status Card */}
-              <div className="overflow-hidden rounded-2xl border border-zinc-700/50 bg-zinc-800/50 shadow-xl backdrop-blur-sm">
-                <div className="border-b border-zinc-700/50 p-6">
-                  <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-                    <CreditCard className="text-amber-500" size={20} />
+              <div className="overflow-hidden rounded-2xl border border-slate-200/50 bg-slate-50/50 shadow-xl backdrop-blur-sm">
+                <div className="border-b border-slate-200/50 p-6">
+                  <h3 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
+                    <CreditCard className="text-accent-500" size={20} />
                     Payment Status
                   </h3>
                 </div>
@@ -1093,11 +1093,11 @@ export const DetailHistory = () => {
                       >
                         <div className="mb-3 flex items-center gap-2">
                           {paymentStatus.icon}
-                          <span className="font-medium text-white">
+                          <span className="font-medium text-slate-900">
                             {paymentStatus.label}
                           </span>
                         </div>
-                        <p className="text-sm text-zinc-300">
+                        <p className="text-sm text-slate-600">
                           {paymentStatus.message}
                         </p>
                       </div>
@@ -1115,7 +1115,7 @@ export const DetailHistory = () => {
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => navigate(`/payment/${id}`)}
-                    className="w-full cursor-pointer rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 px-6 py-4 font-medium text-white transition-all hover:from-amber-600 hover:to-amber-700 focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-zinc-900"
+                    className="w-full cursor-pointer rounded-xl bg-gradient-to-r from-accent-500 to-accent-600 px-6 py-4 font-medium text-white transition-all hover:from-accent-600 hover:to-accent-700 focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 focus:ring-offset-white"
                   >
                     {PAYMENT_ENABLED ? "Complete Payment" : "Bayar via WhatsApp"}
                   </motion.button>
@@ -1125,9 +1125,9 @@ export const DetailHistory = () => {
                     whileHover={!isReviewed ? { scale: 1.02 } : {}}
                     whileTap={!isReviewed ? { scale: 0.98 } : {}}
                     onClick={!isReviewed ? openReviewModal : undefined}
-                    className={`w-full rounded-xl px-6 py-4 font-medium text-white transition-all ${
+                    className={`w-full rounded-xl px-6 py-4 font-medium text-slate-900 transition-all ${
                       isReviewed
-                        ? "bg-gray-500"
+                        ? "bg-slate-300"
                         : "cursor-pointer bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700"
                     }`}
                     disabled={isReviewed}
@@ -1138,7 +1138,7 @@ export const DetailHistory = () => {
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/50 px-6 py-4 font-medium text-white transition-all hover:bg-zinc-900/50 focus:ring-2 focus:ring-zinc-700 focus:ring-offset-2 focus:ring-offset-zinc-900"
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50/50 px-6 py-4 font-medium text-slate-900 transition-all hover:bg-white/50 focus:ring-2 focus:ring-slate-200 focus:ring-offset-2 focus:ring-offset-white"
                   onClick={() => navigate("/chat")}
                 >
                   <Phone size={18} />

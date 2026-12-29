@@ -55,10 +55,10 @@ export const KelolaUsers = () => {
   }, [dispatch]);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-zinc-900">
+    <div className="flex h-screen overflow-hidden bg-white">
       {/* Mobile sidebar toggle button */}
       <button
-        className="fixed top-4 right-4 z-50 rounded-full bg-zinc-800 p-2 text-zinc-200 shadow-md md:hidden"
+        className="fixed top-4 right-4 z-50 rounded-full bg-slate-50 p-2 text-slate-700 shadow-md md:hidden"
         onClick={toggleSidebar}
         aria-label="Toggle navigation"
       >
@@ -69,11 +69,11 @@ export const KelolaUsers = () => {
       <SidebarAdmin isOpen={sidebarOpen} onClose={toggleSidebar} />
 
       {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto bg-zinc-900 p-4 md:p-6 lg:p-8">
+      <main className="flex-1 overflow-y-auto bg-white p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-full">
           {/* Header */}
           <div className="mb-8 flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-white">Kelola Pengguna</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Kelola Pengguna</h1>
           </div>
 
           {/* Search Input */}
@@ -83,47 +83,47 @@ export const KelolaUsers = () => {
               placeholder="Cari berdasarkan nama..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-[40%] rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm text-gray-300 focus:border-blue-500 focus:outline-none"
+              className="w-[40%] rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-600 focus:border-blue-500 focus:outline-none"
             />
           </div>
 
           {/* Table of Users */}
-          <div className="overflow-x-auto rounded-lg border border-zinc-700 shadow-md">
-            <table className="min-w-full table-auto divide-y divide-zinc-700 text-xs sm:text-sm">
-              <thead className="bg-zinc-800">
+          <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-md">
+            <table className="min-w-full table-auto divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead className="bg-slate-50">
                 <tr>
-                  <th className="min-w-[40px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="min-w-[40px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     NO
                   </th>
-                  <th className="min-w-[160px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="min-w-[160px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     NAMA LENGKAP
                   </th>
-                  <th className="min-w-[160px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="min-w-[160px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     EMAIL
                   </th>
-                  <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     TELEPON
                   </th>
-                  <th className="min-w-[160px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="min-w-[160px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     ALAMAT
                   </th>
-                  <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     KOTA
                   </th>
-                  <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                  <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                     PROVINSI
                   </th>
                   {auth?.role === "superAdmin" && (
-                    <th className="min-w-[80px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                    <th className="min-w-[80px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                       ACTION
                     </th>
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-700 bg-zinc-900">
+              <tbody className="divide-y divide-slate-200 bg-white">
                 {currentCustomers.length === 0 ? (
                   <tr>
-                    <td colSpan="7" className="py-6 text-center text-gray-400">
+                    <td colSpan="7" className="py-6 text-center text-slate-500">
                       {searchTerm
                         ? `Tidak ditemukan pengguna bernama "${searchTerm}"`
                         : "Belum ada data pengguna"}
@@ -133,29 +133,29 @@ export const KelolaUsers = () => {
                   currentCustomers.map((customer, index) => (
                     <tr
                       key={customer.id}
-                      className="transition-colors hover:bg-zinc-800"
+                      className="transition-colors hover:bg-slate-50"
                     >
-                      <td className="px-4 py-3 text-center text-gray-300">{index + 1}</td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">{index + 1}</td>
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {customer.fullname}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {customer.email}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {customer.phoneNumber || "-"}
                       </td>
-                      <td className="max-w-xs px-4 py-3 whitespace-normal text-gray-300">
+                      <td className="max-w-xs px-4 py-3 whitespace-normal text-slate-600">
                         {customer.profile?.address || "-"}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {customer.profile?.city || "-"}
                       </td>
-                      <td className="px-4 py-3 text-center text-gray-300">
+                      <td className="px-4 py-3 text-center text-slate-600">
                         {customer.profile?.province || "-"}
                       </td>
                       {auth?.role === "superAdmin" && (
-                        <td className="px-4 py-3 text-center text-white">
+                        <td className="px-4 py-3 text-center text-slate-900">
                           <BsChatDotsFill
                             className="ml-4 cursor-pointer"
                             size={20}
@@ -175,7 +175,7 @@ export const KelolaUsers = () => {
 
           {/* Pagination */}
           <div className="mt-4 flex items-center justify-between">
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-slate-500">
               Showing {indexOfFirstCustomer + 1} to{" "}
               {Math.min(indexOfLastCustomer, filteredCustomers.length)} of{" "}
               {filteredCustomers.length} users
@@ -184,7 +184,7 @@ export const KelolaUsers = () => {
               <button
                 disabled={currentPage === 1}
                 onClick={() => paginate(currentPage - 1)}
-                className="relative inline-flex cursor-pointer items-center rounded-l-md px-3 py-2 text-sm font-medium text-gray-500 ring-1 ring-zinc-700 ring-inset hover:bg-zinc-800 disabled:opacity-50"
+                className="relative inline-flex cursor-pointer items-center rounded-l-md px-3 py-2 text-sm font-medium text-slate-500 ring-1 ring-slate-200 ring-inset hover:bg-slate-50 disabled:opacity-50"
               >
                 Prev
               </button>
@@ -196,9 +196,9 @@ export const KelolaUsers = () => {
                   onClick={() => paginate(pageNumber)}
                   className={`${
                     currentPage === pageNumber
-                      ? "bg-zinc-800 text-white"
-                      : "text-gray-400 hover:bg-zinc-800 hover:text-white"
-                  } relative -ml-px inline-flex cursor-pointer items-center px-4 py-2 text-sm font-medium ring-1 ring-zinc-700 ring-inset`}
+                      ? "bg-slate-50 text-slate-900"
+                      : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                  } relative -ml-px inline-flex cursor-pointer items-center px-4 py-2 text-sm font-medium ring-1 ring-slate-200 ring-inset`}
                 >
                   {pageNumber}
                 </button>
@@ -207,7 +207,7 @@ export const KelolaUsers = () => {
               <button
                 disabled={currentPage === totalPages}
                 onClick={() => paginate(currentPage + 1)}
-                className="relative inline-flex cursor-pointer items-center rounded-r-md px-3 py-2 text-sm font-medium text-gray-500 ring-1 ring-zinc-700 ring-inset hover:bg-zinc-800 disabled:opacity-50"
+                className="relative inline-flex cursor-pointer items-center rounded-r-md px-3 py-2 text-sm font-medium text-slate-500 ring-1 ring-slate-200 ring-inset hover:bg-slate-50 disabled:opacity-50"
               >
                 Next
               </button>

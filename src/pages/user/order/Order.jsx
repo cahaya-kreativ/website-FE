@@ -295,23 +295,23 @@ export const Order = () => {
     <>
       <style>{`
         input[type="date"]::-webkit-calendar-picker-indicator {
-          filter: invert(1); /* Putih */
+          filter: invert(0);
           cursor: pointer;
         }
         input[type="date"]:hover {
-          background-color: #3f3f46; /* Tailwind zinc-700 */
+          background-color: #e2e8f0; /* Tailwind slate-200 */
         }
         input[type="time"]::-webkit-calendar-picker-indicator {
-          filter: invert(1); /* Putih */
+          filter: invert(0);
           cursor: pointer;
         }
         input[type="time"]:hover {
-          background-color: #3f3f46; /* Tailwind zinc-700 */
+          background-color: #e2e8f0; /* Tailwind slate-200 */
         }
       `}</style>
 
       <motion.div
-        className="min-h-screen bg-zinc-900 md:mt-16"
+        className="min-h-screen bg-white md:mt-16"
         initial={{ opacity: 0 }} // Opacity awal
         animate={{ opacity: 1 }} // Opacity akhir
         transition={{ duration: 0.5 }} // Durasi transisi
@@ -320,7 +320,7 @@ export const Order = () => {
         <NavbarLogin style={{ zIndex: 1 }} />
 
         {/* Main Content */}
-        <div className="mx-auto max-w-7xl bg-zinc-900 px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl bg-white px-4 py-8 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
             {/* Left Section */}
             <motion.div
@@ -330,7 +330,7 @@ export const Order = () => {
               transition={{ duration: 0.3 }} // Durasi transisi
             >
               {/* Breadcrumb */}
-              <div className="mt-10 mb-4 flex justify-between border-b border-gray-600 pb-2 text-gray-300">
+              <div className="mt-10 mb-4 flex justify-between border-b border-slate-300 pb-2 text-slate-600">
                 <button
                   className="group flex cursor-pointer items-center transition-colors hover:text-blue-600"
                   onClick={() => navigate(-1)}
@@ -344,7 +344,7 @@ export const Order = () => {
                     className={
                       openSections[1]
                         ? "hidden cursor-pointer font-medium text-blue-500 md:block"
-                        : "hidden cursor-pointer font-medium text-white md:block"
+                        : "hidden cursor-pointer font-medium text-slate-900 md:block"
                     }
                     onClick={() => toggleSection(1)}
                   >
@@ -354,7 +354,7 @@ export const Order = () => {
                     className={
                       openSections[1]
                         ? "block cursor-pointer font-medium text-blue-500 md:hidden"
-                        : "block cursor-pointer font-medium text-white md:hidden"
+                        : "block cursor-pointer font-medium text-slate-900 md:hidden"
                     }
                     onClick={() => toggleSection(1)}
                   >
@@ -365,7 +365,7 @@ export const Order = () => {
                     className={
                       openSections[2]
                         ? "cursor-pointer font-medium text-blue-500"
-                        : "cursor-pointer font-medium text-white"
+                        : "cursor-pointer font-medium text-slate-900"
                     }
                     onClick={() => toggleSection(2)}
                   >
@@ -376,7 +376,7 @@ export const Order = () => {
                     className={
                       openSections[3]
                         ? "cursor-pointer font-medium text-blue-500"
-                        : "cursor-pointer font-medium text-white"
+                        : "cursor-pointer font-medium text-slate-900"
                     }
                     onClick={() => toggleSection(3)}
                   >
@@ -386,10 +386,10 @@ export const Order = () => {
               </div>
 
               {/* Customer Information Section */}
-              <div className="rounded-lg bg-zinc-800 p-6 shadow-md">
+              <div className="rounded-lg bg-slate-50 p-6 shadow-md">
                 <button
                   onClick={() => toggleSection(1)}
-                  className="flex w-full cursor-pointer justify-between border-b border-white text-left text-white"
+                  className="flex w-full cursor-pointer justify-between border-b border-white text-left text-slate-900"
                 >
                   <h2 className="mb-2 text-lg font-medium">
                     Customer Information
@@ -399,7 +399,7 @@ export const Order = () => {
                 {openSections[1] && (
                   <div>
                     <div className="mb-8">
-                      <h3 className="mt-2 mb-4 text-lg font-medium text-white">
+                      <h3 className="mt-2 mb-4 text-lg font-medium text-slate-900">
                         Email
                       </h3>
                       <div className="relative">
@@ -407,7 +407,7 @@ export const Order = () => {
                           type="email"
                           id="email"
                           required
-                          className="w-full cursor-not-allowed rounded-lg border border-gray-300 bg-gray-700 px-4 py-3 text-white transition-colors placeholder:text-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+                          className="w-full cursor-not-allowed rounded-lg border border-slate-300 bg-slate-100 px-4 py-3 text-slate-900 transition-colors placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
                           placeholder="Enter your email address"
                           value={userData?.email}
                           readOnly
@@ -416,14 +416,14 @@ export const Order = () => {
                     </div>
 
                     <div className="mb-8">
-                      <h3 className="mb-4 text-lg font-medium text-white">
+                      <h3 className="mb-4 text-lg font-medium text-slate-900">
                         Biodata
                       </h3>
                       <input
                         type="text"
                         id="fullname"
                         required
-                        className="w-full rounded-lg border border-gray-300 px-4 py-3 text-white transition-colors placeholder:text-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+                        className="w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 transition-colors placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
                         placeholder="Fullname"
                         value={newFullName || userData?.fullname || ""}
                         onChange={handleInput}
@@ -432,7 +432,7 @@ export const Order = () => {
                         type="tel"
                         required
                         id="telepon"
-                        className="mt-4 w-full rounded-lg border border-gray-300 px-4 py-3 text-white transition-colors placeholder:text-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+                        className="mt-4 w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 transition-colors placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
                         placeholder="Phone Number"
                         value={newPhoneNumber || userData?.phoneNumber || ""}
                         onChange={handleInput}
@@ -443,10 +443,10 @@ export const Order = () => {
               </div>
 
               {/* Pick Date Section */}
-              <div className="mt-4 rounded-lg border-b border-gray-600 bg-zinc-800 p-6 shadow-md">
+              <div className="mt-4 rounded-lg border-b border-slate-300 bg-slate-50 p-6 shadow-md">
                 <button
                   onClick={() => toggleSection(2)}
-                  className="flex w-full cursor-pointer justify-between border-b border-white text-left text-white"
+                  className="flex w-full cursor-pointer justify-between border-b border-white text-left text-slate-900"
                 >
                   <h2 className="mb-2 text-lg font-medium">
                     Pick a Delivery Date
@@ -459,7 +459,7 @@ export const Order = () => {
                       <input
                         id="date"
                         type="date" // Menggunakan input type date
-                        className="rounded-md border border-white p-2 text-xl text-white"
+                        className="rounded-md border border-white p-2 text-xl text-slate-900"
                         min={new Date().toISOString().split("T")[0]} // Mengatur minimum ke tanggal hari ini
                         value={date}
                         required
@@ -468,7 +468,7 @@ export const Order = () => {
                       <input
                         id="time"
                         type="time" // Menggunakan input type time
-                        className="rounded-md border border-white p-2 text-xl text-white"
+                        className="rounded-md border border-white p-2 text-xl text-slate-900"
                         required
                         value={time}
                         onChange={handleInput} // Menangkap state time
@@ -479,7 +479,7 @@ export const Order = () => {
                     <input
                       type="text"
                       id="location"
-                      className="mt-4 w-full rounded-lg border border-gray-300 px-4 py-3 text-white transition-colors placeholder:text-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+                      className="mt-4 w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 transition-colors placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
                       placeholder="Location"
                       required
                       value={address}
@@ -487,7 +487,7 @@ export const Order = () => {
                     />
                     <textarea
                       id="note"
-                      className="mt-4 w-full rounded-lg border border-gray-300 px-4 py-3 text-white transition-colors placeholder:text-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+                      className="mt-4 w-full rounded-lg border border-slate-300 px-4 py-3 text-slate-900 transition-colors placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
                       placeholder="Note Order (Optional)"
                       rows="4"
                       value={note}
@@ -498,18 +498,18 @@ export const Order = () => {
               </div>
 
               {/* Payment Method Section */}
-              {/* <div className="mt-4 rounded-lg border-b border-gray-600 bg-zinc-800 p-6 shadow-md">
+              {/* <div className="mt-4 rounded-lg border-b border-slate-300 bg-slate-50 p-6 shadow-md">
                 <button
                   onClick={() => toggleSection(3)}
-                  className="flex w-full cursor-pointer justify-between border-b border-white text-left text-white"
+                  className="flex w-full cursor-pointer justify-between border-b border-white text-left text-slate-900"
                 >
                   <h2 className="mb-2 text-lg font-medium">Payment Method</h2>
                   <span>{openSections[3] ? "-" : "+"}</span>
                 </button>
                 {openSections[3] && (
                   <div className="flex flex-col">
-                    <label className="mt-4 text-white">Select method</label>
-                    <select className="mt-2 w-full cursor-pointer rounded-lg border border-gray-300 px-4 py-3 text-gray-400 transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none">
+                    <label className="mt-4 text-slate-900">Select method</label>
+                    <select className="mt-2 w-full cursor-pointer rounded-lg border border-slate-300 px-4 py-3 text-slate-500 transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none">
                       <option value="gopay">GoPay/GoPay Later</option>
                       <option value="bank_transfer">ATM/Bank Transfer</option>
                       <option value="shopeepay">ShopeePay/SpayLater</option>
@@ -527,8 +527,8 @@ export const Order = () => {
               animate={{ y: 0 }} // Bergerak ke posisi Y 0
               transition={{ duration: 0.3 }} // Durasi transisi
             >
-              <div className="rounded-lg border-b border-gray-600 bg-zinc-800 p-6 shadow-md">
-                <h2 className="mb-6 text-xl font-semibold text-white">
+              <div className="rounded-lg border-b border-slate-300 bg-slate-50 p-6 shadow-md">
+                <h2 className="mb-6 text-xl font-semibold text-slate-900">
                   Order Summary
                 </h2>
                 <div className="space-y-4">
@@ -537,47 +537,47 @@ export const Order = () => {
                       <img
                         src={product?.image}
                         alt="Product"
-                        className="h-12 w-12 rounded-md bg-gray-100"
+                        className="h-12 w-12 rounded-md bg-slate-100"
                       />
                       <div className="ml-4">
-                        <p className="font-medium text-white">
+                        <p className="font-medium text-slate-900">
                           {product?.name}
                         </p>
-                        <p className="text-sm text-gray-300">
+                        <p className="text-sm text-slate-600">
                           Quantity: {quantity}
                         </p>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div className="my-6 border-t border-gray-200"></div>
+                <div className="my-6 border-t border-slate-200"></div>
                 <div className="space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-gray-300">Price</span>
-                    <span className="font-medium text-white">
+                    <span className="text-slate-600">Price</span>
+                    <span className="font-medium text-slate-900">
                       Rp {formatNumber(product?.price)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-300">Tax</span>
-                    <span className="font-medium text-white">
+                    <span className="text-slate-600">Tax</span>
+                    <span className="font-medium text-slate-900">
                       Rp {formatNumber(product?.tax)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-300">Duration</span>
-                    <span className="font-medium text-white">
+                    <span className="text-slate-600">Duration</span>
+                    <span className="font-medium text-slate-900">
                       {formatDuration(product?.duration)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-300">Discount</span>
-                    <span className="font-medium text-white">
+                    <span className="text-slate-600">Discount</span>
+                    <span className="font-medium text-slate-900">
                      - Rp {formatNumber(discountAmount)}
                     </span>
                   </div>
                 </div>
-                <div className="my-6 border-t border-gray-200"></div>
+                <div className="my-6 border-t border-slate-200"></div>
                 <div className="mb-6">
                   <div className="flex">
                     <input
@@ -585,11 +585,11 @@ export const Order = () => {
                       type="text"
                       value={code}
                       onChange={handleInput}
-                      className="flex-1 rounded-l-lg border border-gray-300 px-4 py-3 text-white placeholder:text-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+                      className="flex-1 rounded-l-lg border border-slate-300 px-4 py-3 text-slate-900 placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
                       placeholder="Discount code (Optional)"
                     />
                     <button
-                      className="cursor-pointer rounded-r-lg bg-gray-200 px-6 py-3 font-medium text-gray-700 transition-colors hover:bg-gray-300 focus:ring-2 focus:ring-gray-400 focus:outline-none"
+                      className="cursor-pointer rounded-r-lg bg-slate-200 px-6 py-3 font-medium text-slate-700 transition-colors hover:bg-slate-300 focus:ring-2 focus:ring-slate-400 focus:outline-none"
                       onClick={handleApplyDiscount}
                     >
                       Apply
@@ -598,16 +598,16 @@ export const Order = () => {
                 </div>
                 <div className="mb-6">
                   <div className="flex justify-between">
-                    <span className="text-lg font-semibold text-white">
+                    <span className="text-lg font-semibold text-slate-900">
                       Total
                     </span>
-                    <span className="text-lg font-bold text-white">
+                    <span className="text-lg font-bold text-slate-900">
                       Rp {formatNumber(total)}
                     </span>
                   </div>
                 </div>
                 <button
-                  className={`w-full rounded-lg py-3 font-medium text-white transition-colors ${isFormValid() ? "cursor-pointer bg-blue-600 hover:bg-blue-700" : "cursor-not-allowed bg-gray-600"}`}
+                  className={`w-full rounded-lg py-3 font-medium text-white transition-colors ${isFormValid() ? "cursor-pointer bg-blue-600 hover:bg-blue-700" : "cursor-not-allowed bg-slate-200"}`}
                   disabled={!isFormValid()}
                   onClick={validateForm} // Memanggil validateForm saat tombol diklik
                 >

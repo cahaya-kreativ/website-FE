@@ -118,7 +118,7 @@ export const UserPassword = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-gradient-to-b from-zinc-800 via-zinc-700 to-zinc-800 px-4 py-6 pt-24 md:pb-0 lg:pb-8 md:px-8 md:py-32">
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-100 to-slate-50 px-4 py-6 pt-24 md:pb-0 lg:pb-8 md:px-8 md:py-32">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -129,14 +129,14 @@ export const UserPassword = () => {
             <GoArrowLeft
               size={30}
               onClick={() => navigate("/")}
-              className="text-white cursor-pointer hover:text-amber-500 transition-colors duration-300"
+              className="text-slate-900 cursor-pointer hover:text-accent-500 transition-colors duration-300"
             />
-            <span className="text-xl font-bold text-white">Kembali Ke Beranda</span>
+            <span className="text-xl font-bold text-slate-900">Kembali Ke Beranda</span>
           </div>
 
-          <div className="bg-zinc-800 backdrop-blur-sm rounded-xl border border-zinc-700">
-            <div className="bg-zinc-900 rounded-t-xl py-4 px-6 border-b border-zinc-700">
-              <h2 className="text-xl font-bold text-white">Profile</h2>
+          <div className="bg-slate-50 backdrop-blur-sm rounded-xl border border-slate-200">
+            <div className="bg-white rounded-t-xl py-4 px-6 border-b border-slate-200">
+              <h2 className="text-xl font-bold text-slate-900">Profile</h2>
             </div>
 
             <div className="flex py-8">
@@ -145,7 +145,7 @@ export const UserPassword = () => {
                 <motion.h2
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="text-2xl font-bold text-white"
+                  className="text-2xl font-bold text-slate-900"
                 >
                   Ubah Password
                 </motion.h2>
@@ -163,19 +163,19 @@ export const UserPassword = () => {
                       transition={{ duration: 0.3, delay: index * 0.1 }}
                       className="space-y-2"
                     >
-                      <label className="text-white">{field.label}</label>
+                      <label className="text-slate-900">{field.label}</label>
                       <div className="relative">
                         <input
                           type={showPasswords[field.show] ? "text" : "password"}
                           id={field.id}
                           value={formData[field.id === "newPasswordConfirmation" ? "confirmPassword" : field.id]}
                           onChange={handleInput}
-                          className="w-full rounded-xl bg-zinc-700 px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500 pr-12"
+                          className="w-full rounded-xl bg-slate-100 px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent-500 pr-12"
                         />
                         <button
                           type="button"
                           onClick={() => togglePasswordVisibility(field.show)}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors duration-300"
+                          className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-900 transition-colors duration-300"
                         >
                           {showPasswords[field.show] ? <FiEye size={20} className="cursor-pointer" /> : <FiEyeOff size={20} className="cursor-pointer"/>}
                         </button>
@@ -188,7 +188,7 @@ export const UserPassword = () => {
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.3 }}
                     onClick={validateForm}
-                    className="w-full rounded-xl cursor-pointer bg-amber-500 py-3 font-semibold text-white transition-all duration-300 hover:bg-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2"
+                    className="w-full rounded-xl cursor-pointer bg-accent-500 py-3 font-semibold text-white transition-all duration-300 hover:bg-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2"
                   >
                     Ubah Password
                   </motion.button>

@@ -137,7 +137,7 @@ export const ListEmployee = () => {
   }, [editTargetId, employees]);
 
   return (
-    <div className="text-white">
+    <div className="text-slate-900">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-xl font-semibold">List Karyawan</h2>
         <input
@@ -145,39 +145,39 @@ export const ListEmployee = () => {
           placeholder="Cari berdasarkan nama..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-[40%] rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm text-gray-300 focus:border-blue-500 focus:outline-none"
+          className="w-[40%] rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600 focus:border-blue-500 focus:outline-none"
         />
       </div>
-      <div className="overflow-x-auto rounded-lg border border-zinc-700 shadow-md">
-        <table className="min-w-full table-auto divide-y divide-zinc-700 text-xs sm:text-sm">
-          <thead className="bg-zinc-800">
+      <div className="overflow-x-auto rounded-lg border border-slate-200 shadow-md">
+        <table className="min-w-full table-auto divide-y divide-slate-200 text-xs sm:text-sm">
+          <thead className="bg-slate-50">
             <tr>
-              <th className="min-w-[40px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+              <th className="min-w-[40px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                 NO
               </th>
-              <th className="min-w-[160px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+              <th className="min-w-[160px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                 NAMA LENGKAP
               </th>
-              <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+              <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                 EMAIL
               </th>
-              <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+              <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                 TELEPON
               </th>
-              <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+              <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                 ROLE
               </th>
               {auth?.role === "superAdmin" && (
-                <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-gray-400 uppercase">
+                <th className="min-w-[120px] px-4 py-3 text-center text-xs tracking-wider whitespace-nowrap text-slate-500 uppercase">
                   ACTION
                 </th>
               )}
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-700 bg-zinc-900">
+          <tbody className="divide-y divide-slate-200 bg-white">
             {currentEmployees.length === 0 ? (
               <tr>
-                <td colSpan="7" className="py-6 text-center text-gray-400">
+                <td colSpan="7" className="py-6 text-center text-slate-500">
                   {searchTerm
                     ? `Tidak ditemukan karyawan bernama "${searchTerm}"`
                     : "Belum ada data karyawan"}
@@ -187,25 +187,25 @@ export const ListEmployee = () => {
               currentEmployees.map((Employee, index) => (
                 <tr
                   key={Employee.id}
-                  className="transition-colors hover:bg-zinc-800"
+                  className="transition-colors hover:bg-slate-50"
                 >
-                  <td className="px-4 py-3 text-center text-gray-300">
+                  <td className="px-4 py-3 text-center text-slate-600">
                     {index + 1}
                   </td>
-                  <td className="px-4 py-3 text-center text-gray-300">
+                  <td className="px-4 py-3 text-center text-slate-600">
                     {Employee.fullname}
                   </td>
-                  <td className="px-4 py-3 text-center text-gray-300">
+                  <td className="px-4 py-3 text-center text-slate-600">
                     {Employee.email}
                   </td>
-                  <td className="px-4 py-3 text-center text-gray-300">
+                  <td className="px-4 py-3 text-center text-slate-600">
                     {Employee.phoneNumber || "-"}
                   </td>
-                  <td className="px-4 py-3 text-center text-gray-300">
+                  <td className="px-4 py-3 text-center text-slate-600">
                     {Employee.role || "-"}
                   </td>
                   {auth?.role === "superAdmin" && (
-                    <td className="px-4 py-3 text-center text-gray-300">
+                    <td className="px-4 py-3 text-center text-slate-600">
                       <div className="flex justify-center gap-2">
                         <button
                           onClick={() => openEditModal(Employee.id)}
@@ -231,8 +231,8 @@ export const ListEmployee = () => {
 
       {showEditModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-          <div className="w-[90%] max-w-md rounded-lg bg-zinc-800 p-6 shadow-xl">
-            <h2 className="mb-4 text-2xl font-semibold text-white">
+          <div className="w-[90%] max-w-md rounded-lg bg-slate-50 p-6 shadow-xl">
+            <h2 className="mb-4 text-2xl font-semibold text-slate-900">
               Edit Data Karyawan
             </h2>
 
@@ -245,12 +245,12 @@ export const ListEmployee = () => {
               className="space-y-4"
             >
               <div>
-                <label className="mb-1 block text-sm text-gray-300">
+                <label className="mb-1 block text-sm text-slate-600">
                   Nama Lengkap
                 </label>
                 <input
                   type="text"
-                  className="w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2 text-gray-200 focus:ring focus:ring-blue-500 focus:outline-none"
+                  className="w-full rounded border border-slate-200 bg-white px-3 py-2 text-slate-700 focus:ring focus:ring-blue-500 focus:outline-none"
                   value={editData.fullname}
                   onChange={(e) =>
                     setEditData({ ...editData, fullname: e.target.value })
@@ -259,12 +259,12 @@ export const ListEmployee = () => {
               </div>
 
               <div>
-                <label className="mb-1 block text-sm text-gray-300">
+                <label className="mb-1 block text-sm text-slate-600">
                   Email
                 </label>
                 <input
                   type="email"
-                  className="w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2 text-gray-200 focus:ring focus:ring-blue-500 focus:outline-none"
+                  className="w-full rounded border border-slate-200 bg-white px-3 py-2 text-slate-700 focus:ring focus:ring-blue-500 focus:outline-none"
                   value={editData.email}
                   onChange={(e) =>
                     setEditData({ ...editData, email: e.target.value })
@@ -273,12 +273,12 @@ export const ListEmployee = () => {
               </div>
 
               <div>
-                <label className="mb-1 block text-sm text-gray-300">
+                <label className="mb-1 block text-sm text-slate-600">
                   No Telepon
                 </label>
                 <input
                   type="text"
-                  className="w-full rounded border border-zinc-700 bg-zinc-900 px-3 py-2 text-gray-200 focus:ring focus:ring-blue-500 focus:outline-none"
+                  className="w-full rounded border border-slate-200 bg-white px-3 py-2 text-slate-700 focus:ring focus:ring-blue-500 focus:outline-none"
                   value={editData.phoneNumber}
                   onChange={(e) =>
                     setEditData({ ...editData, phoneNumber: e.target.value })
@@ -287,14 +287,14 @@ export const ListEmployee = () => {
               </div>
 
               <div>
-                <label className="mb-1 block text-sm text-gray-300">Role</label>
+                <label className="mb-1 block text-sm text-slate-600">Role</label>
                 <div className="flex gap-3">
                   <button
                     type="button"
                     className={`w-full rounded px-4 py-2 font-semibold ${
                       editData.role === "employee"
                         ? "bg-blue-600 text-white"
-                        : "bg-zinc-700 text-gray-300 hover:bg-zinc-600 cursor-pointer"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer"
                     }`}
                     onClick={() =>
                       setEditData({ ...editData, role: "employee" })
@@ -307,7 +307,7 @@ export const ListEmployee = () => {
                     className={`w-full rounded px-4 py-2 font-semibold ${
                       editData.role === "admin"
                         ? "bg-blue-600 text-white"
-                        : "bg-zinc-700 text-gray-300 hover:bg-zinc-600 cursor-pointer"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer"
                     }`}
                     onClick={() => setEditData({ ...editData, role: "admin" })}
                   >
@@ -321,7 +321,7 @@ export const ListEmployee = () => {
                 <button
                   type="button"
                   onClick={closeEditModal}
-                  className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                  className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
                 >
                   Batal
                 </button>
@@ -340,17 +340,17 @@ export const ListEmployee = () => {
       {/* Modal Konfirmasi Hapus */}
       {showDeleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-          <div className="w-[90%] max-w-md rounded-lg bg-zinc-800 p-6 shadow-xl">
-            <h2 className="mb-4 text-2xl font-semibold text-white">
+          <div className="w-[90%] max-w-md rounded-lg bg-slate-50 p-6 shadow-xl">
+            <h2 className="mb-4 text-2xl font-semibold text-slate-900">
               Konfirmasi Hapus
             </h2>
-            <p className="mb-6 text-sm text-gray-300">
+            <p className="mb-6 text-sm text-slate-600">
               Apakah Anda yakin ingin menghapus akun karyawan ini?
             </p>
             <div className="flex justify-end gap-3">
               <button
                 onClick={closeDeleteModal}
-                className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
               >
                 Batal
               </button>
@@ -367,7 +367,7 @@ export const ListEmployee = () => {
 
       {/* Pagination */}
       <div className="mt-4 flex items-center justify-between">
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-slate-500">
           Showing {indexOfFirstEmployee + 1} to{" "}
           {Math.min(indexOfLastEmployee, filteredEmployees.length)} of{" "}
           {filteredEmployees.length} employees
@@ -376,7 +376,7 @@ export const ListEmployee = () => {
           <button
             disabled={currentPage === 1}
             onClick={() => paginate(currentPage - 1)}
-            className="relative inline-flex cursor-pointer items-center rounded-l-md px-3 py-2 text-sm font-medium text-gray-500 ring-1 ring-zinc-700 ring-inset hover:bg-zinc-800 disabled:opacity-50"
+            className="relative inline-flex cursor-pointer items-center rounded-l-md px-3 py-2 text-sm font-medium text-slate-500 ring-1 ring-slate-200 ring-inset hover:bg-slate-50 disabled:opacity-50"
           >
             Prev
           </button>
@@ -388,9 +388,9 @@ export const ListEmployee = () => {
               onClick={() => paginate(i + 1)}
               className={`${
                 currentPage === i + 1
-                  ? "bg-zinc-800 text-white"
-                  : "text-gray-400 hover:bg-zinc-800 hover:text-white"
-              } relative -ml-px inline-flex cursor-pointer items-center px-4 py-2 text-sm font-medium ring-1 ring-zinc-700 ring-inset`}
+                  ? "bg-slate-50 text-slate-900"
+                  : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+              } relative -ml-px inline-flex cursor-pointer items-center px-4 py-2 text-sm font-medium ring-1 ring-slate-200 ring-inset`}
             >
               {i + 1}
             </button>
@@ -401,7 +401,7 @@ export const ListEmployee = () => {
               Math.ceil(filteredEmployees.length / employeesPerPage)
             }
             onClick={() => paginate(currentPage + 1)}
-            className="relative inline-flex cursor-pointer items-center rounded-r-md px-3 py-2 text-sm font-medium text-gray-500 ring-1 ring-zinc-700 ring-inset hover:bg-zinc-800 disabled:opacity-50"
+            className="relative inline-flex cursor-pointer items-center rounded-r-md px-3 py-2 text-sm font-medium text-slate-500 ring-1 ring-slate-200 ring-inset hover:bg-slate-50 disabled:opacity-50"
           >
             Next
           </button>

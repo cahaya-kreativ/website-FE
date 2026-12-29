@@ -219,10 +219,10 @@ export const KelolaProduk = () => {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-zinc-900">
+    <div className="flex h-screen overflow-hidden bg-white">
       {/* Mobile sidebar toggle button */}
       <button
-        className="fixed top-4 right-4 z-50 rounded-full bg-zinc-800 p-2 text-zinc-200 shadow-md md:hidden"
+        className="fixed top-4 right-4 z-50 rounded-full bg-slate-50 p-2 text-slate-700 shadow-md md:hidden"
         onClick={toggleSidebar}
         aria-label="Toggle navigation"
       >
@@ -236,13 +236,13 @@ export const KelolaProduk = () => {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto bg-zinc-900 p-4 md:p-6 lg:p-8">
+      <main className="flex-1 overflow-y-auto bg-white p-4 md:p-6 lg:p-8">
         <div className="mx-auto max-w-full">
           {/* Header */}
           <div className="mb-8 flex items-center justify-between">
             {/* Judul dan Tombol Tambah */}
             <div className="flex items-center space-x-4">
-              <h1 className="text-2xl font-bold text-white">Kelola Produk</h1>
+              <h1 className="text-2xl font-bold text-slate-900">Kelola Produk</h1>
               <button
                 className="flex cursor-pointer items-center space-x-2 rounded bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-600"
                 onClick={() => setShowAddModal(true)}
@@ -259,88 +259,88 @@ export const KelolaProduk = () => {
                 placeholder="Cari nama produk..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full rounded border border-zinc-700 bg-zinc-800 px-4 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                className="w-full rounded border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
               />
             </div>
           </div>
 
           {/* Products Table */}
           <div className="mb-8 overflow-x-auto">
-            <table className="w-full divide-y divide-zinc-700 rounded-lg bg-zinc-900 text-xs sm:text-sm">
-              <thead className="sticky top-0 z-10 bg-zinc-800">
+            <table className="w-full divide-y divide-slate-200 rounded-lg bg-white text-xs sm:text-sm">
+              <thead className="sticky top-0 z-10 bg-slate-50">
                 <tr>
                   <th
-                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase"
+                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-slate-500 uppercase"
                     style={{ minWidth: "50px", width: "5%" }}
                   >
                     NO
                   </th>
                   <th
-                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase"
+                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-slate-500 uppercase"
                     style={{ minWidth: "150px", width: "20%" }}
                   >
                     NAMA PRODUK
                   </th>
                   <th
-                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase"
+                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-slate-500 uppercase"
                     style={{ minWidth: "120px", width: "15%" }}
                   >
                     KATEGORI
                   </th>
                   <th
-                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase"
+                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-slate-500 uppercase"
                     style={{ minWidth: "200px", width: "25%" }}
                   >
                     DESKRIPSI
                   </th>
                   <th
-                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase"
+                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-slate-500 uppercase"
                     style={{ minWidth: "100px", width: "10%" }}
                   >
                     HARGA
                   </th>
                   <th
-                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase"
+                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-slate-500 uppercase"
                     style={{ minWidth: "100px", width: "10%" }}
                   >
                     GAMBAR
                   </th>
                   <th
-                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase"
+                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-slate-500 uppercase"
                     style={{ minWidth: "100px", width: "10%" }}
                   >
                     DURASI
                   </th>
                   <th
-                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase"
+                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-slate-500 uppercase"
                     style={{ minWidth: "100px", width: "10%" }}
                   >
                     Detail
                   </th>
                   <th
-                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase"
+                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-slate-500 uppercase"
                     style={{ minWidth: "150px", width: "15%" }}
                   >
                     AKSI
                   </th>
                   <th
-                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase"
+                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-slate-500 uppercase"
                     style={{ minWidth: "120px", width: "12%" }}
                   >
                     PORTOFOLIO
                   </th>
                   <th
-                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-gray-400 uppercase"
+                    className="px-4 py-3 text-center text-xs font-semibold tracking-wider text-slate-500 uppercase"
                     style={{ minWidth: "120px", width: "12%" }}
                   >
                     ULASAN
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-700">
+              <tbody className="divide-y divide-slate-200">
                 {currentProducts.length === 0 ? (
                   <tr>
-                    <td colSpan="9" className="py-6 text-center text-gray-400">
+                    <td colSpan="9" className="py-6 text-center text-slate-500">
                       {searchTerm
                         ? `Tidak ditemukan produk bernama "${searchTerm}"`
                         : "Belum ada data produk"}
@@ -350,27 +350,27 @@ export const KelolaProduk = () => {
                   currentProducts.map((product, index) => (
                     <tr
                       key={product.id}
-                      className="transition-colors duration-200 hover:bg-zinc-800/50"
+                      className="transition-colors duration-200 hover:bg-slate-50/50"
                     >
-                      <td className="px-4 py-3 text-center whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-3 text-center whitespace-nowrap text-slate-600">
                         {indexOfFirstProducts + index + 1}
                       </td>
-                      <td className="px-4 py-3 text-center whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-3 text-center whitespace-nowrap text-slate-600">
                         {product.name || "-"}
                       </td>
-                      <td className="px-4 py-3 text-center whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-3 text-center whitespace-nowrap text-slate-600">
                         {product.category?.name || "Tanpa kategori"}
                       </td>
-                      <td className="max-w-[250px] px-4 py-3 break-words whitespace-pre-wrap text-gray-300">
+                      <td className="max-w-[250px] px-4 py-3 break-words whitespace-pre-wrap text-slate-600">
                         {product.description || "-"}
                       </td>
-                      <td className="px-4 py-3 text-center whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-3 text-center whitespace-nowrap text-slate-600">
                         {product.label || "-"}
                       </td>
-                      <td className="px-4 py-3 text-center whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-3 text-center whitespace-nowrap text-slate-600">
                         Rp {product.price || 0}
                       </td>
-                      <td className="px-4 py-3 text-center whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-3 text-center whitespace-nowrap text-slate-600">
                         {product.image ? (
                           <img
                             src={product.image}
@@ -379,15 +379,15 @@ export const KelolaProduk = () => {
                             className="mx-auto h-12 w-12 cursor-pointer rounded object-cover"
                           />
                         ) : (
-                          <span className="text-gray-500">
+                          <span className="text-slate-500">
                             Tidak ada gambar
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-center whitespace-nowrap text-gray-300">
+                      <td className="px-4 py-3 text-center whitespace-nowrap text-slate-600">
                         {formatDuration(product.duration)}
                       </td>
-                      <td className="space-x-2 px-4 py-3 text-center whitespace-nowrap text-white">
+                      <td className="space-x-2 px-4 py-3 text-center whitespace-nowrap text-slate-900">
                         <button
                           className="text-green-500 hover:text-green-600"
                           onClick={() => openDetailModal(product)}
@@ -441,7 +441,7 @@ export const KelolaProduk = () => {
 
           {/* Pagination */}
           <div className="mt-4 flex items-center justify-between">
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-slate-500">
               Showing {indexOfFirstProducts + 1} to{" "}
               {Math.min(indexOfLastProducts, filteredProducts.length)} of{" "}
               {filteredProducts.length} products
@@ -450,7 +450,7 @@ export const KelolaProduk = () => {
               <button
                 disabled={currentPage === 1}
                 onClick={() => paginate(currentPage - 1)}
-                className="relative inline-flex cursor-pointer items-center rounded-l-md px-3 py-2 text-sm font-medium text-gray-500 ring-1 ring-zinc-700 ring-inset hover:bg-zinc-800 disabled:opacity-50"
+                className="relative inline-flex cursor-pointer items-center rounded-l-md px-3 py-2 text-sm font-medium text-slate-500 ring-1 ring-slate-200 ring-inset hover:bg-slate-50 disabled:opacity-50"
               >
                 Prev
               </button>
@@ -462,9 +462,9 @@ export const KelolaProduk = () => {
                   onClick={() => paginate(pageNumber)}
                   className={`${
                     currentPage === pageNumber
-                      ? "bg-zinc-800 text-white"
-                      : "text-gray-400 hover:bg-zinc-800 hover:text-white"
-                  } relative -ml-px inline-flex cursor-pointer items-center px-4 py-2 text-sm font-medium ring-1 ring-zinc-700 ring-inset`}
+                      ? "bg-slate-50 text-slate-900"
+                      : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                  } relative -ml-px inline-flex cursor-pointer items-center px-4 py-2 text-sm font-medium ring-1 ring-slate-200 ring-inset`}
                 >
                   {pageNumber}
                 </button>
@@ -473,7 +473,7 @@ export const KelolaProduk = () => {
               <button
                 disabled={currentPage === totalPages}
                 onClick={() => paginate(currentPage + 1)}
-                className="relative inline-flex cursor-pointer items-center rounded-r-md px-3 py-2 text-sm font-medium text-gray-500 ring-1 ring-zinc-700 ring-inset hover:bg-zinc-800 disabled:opacity-50"
+                className="relative inline-flex cursor-pointer items-center rounded-r-md px-3 py-2 text-sm font-medium text-slate-500 ring-1 ring-slate-200 ring-inset hover:bg-slate-50 disabled:opacity-50"
               >
                 Next
               </button>
@@ -515,10 +515,10 @@ export const KelolaProduk = () => {
             initial={{ scale: 0.9 }}
             animate={{ scale: 1 }}
             exit={{ scale: 0.9 }}
-            className="w-full max-w-lg rounded-lg bg-zinc-800 p-6 shadow-xl"
+            className="w-full max-w-lg rounded-lg bg-slate-50 p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="mb-4 text-xl font-bold text-white">
+            <h2 className="mb-4 text-xl font-bold text-slate-900">
               Tambah Produk Baru
             </h2>
 
@@ -529,7 +529,7 @@ export const KelolaProduk = () => {
                 <div className="flex-1">
                   {/* Name */}
                   <div>
-                    <label className="block py-2 text-sm font-medium text-gray-300">
+                    <label className="block py-2 text-sm font-medium text-slate-600">
                       Nama Produk
                     </label>
                     <input
@@ -538,13 +538,13 @@ export const KelolaProduk = () => {
                       required
                       value={newProduct.name}
                       onChange={handleProductChange}
-                      className="mt-1 block w-full rounded border border-zinc-600 bg-zinc-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                      className="mt-1 block w-full rounded border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
 
                   {/* Description */}
                   <div>
-                    <label className="block py-2 text-sm font-medium text-gray-300">
+                    <label className="block py-2 text-sm font-medium text-slate-600">
                       Deskripsi
                     </label>
                     <textarea
@@ -553,13 +553,13 @@ export const KelolaProduk = () => {
                       rows={3}
                       value={newProduct.description}
                       onChange={handleProductChange}
-                      className="mt-1 block w-full rounded border border-zinc-600 bg-zinc-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                      className="mt-1 block w-full rounded border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
                     ></textarea>
                   </div>
 
                   {/* Label */}
                   <div>
-                    <label className="block py-2 text-sm font-medium text-gray-300">
+                    <label className="block py-2 text-sm font-medium text-slate-600">
                       Label
                     </label>
                     <input
@@ -568,13 +568,13 @@ export const KelolaProduk = () => {
                       required
                       value={newProduct.label}
                       onChange={handleProductChange}
-                      className="mt-1 block w-full rounded border border-zinc-600 bg-zinc-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                      className="mt-1 block w-full rounded border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
 
                   {/* Duration */}
                   <div>
-                    <label className="block py-2 text-sm font-medium text-gray-300">
+                    <label className="block py-2 text-sm font-medium text-slate-600">
                       Durasi (jam)
                     </label>
                     <input
@@ -583,13 +583,13 @@ export const KelolaProduk = () => {
                       required
                       value={newProduct.duration}
                       onChange={handleProductChange}
-                      className="mt-1 block w-full rounded border border-zinc-600 bg-zinc-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                      className="mt-1 block w-full rounded border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
 
                   {/* Detail */}
                   <div>
-                    <label className="block py-2 text-sm font-medium text-gray-300">
+                    <label className="block py-2 text-sm font-medium text-slate-600">
                       Detail
                     </label>
                     <textarea
@@ -598,7 +598,7 @@ export const KelolaProduk = () => {
                       rows={3}
                       value={newProduct.detail}
                       onChange={handleProductChange}
-                      className="mt-1 block w-full rounded border border-zinc-600 bg-zinc-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                      className="mt-1 block w-full rounded border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
                     ></textarea>
                   </div>
                 </div>
@@ -607,7 +607,7 @@ export const KelolaProduk = () => {
                 <div className="flex-1">
                   {/* Image Upload */}
                   <div>
-                    <label className="block py-2 text-sm font-medium text-gray-300">
+                    <label className="block py-2 text-sm font-medium text-slate-600">
                       Gambar
                     </label>
                     <input
@@ -620,13 +620,13 @@ export const KelolaProduk = () => {
                           image: e.target.files[0],
                         })
                       }
-                      className="mt-1 block w-full cursor-pointer text-sm text-gray-300 file:mr-4 file:rounded file:border-0 file:bg-blue-500 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-blue-600"
+                      className="mt-1 block w-full cursor-pointer text-sm text-slate-600 file:mr-4 file:rounded file:border-0 file:bg-blue-500 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-slate-900 hover:file:bg-blue-600"
                     />
                   </div>
 
                   {/* Price */}
                   <div>
-                    <label className="block py-2 text-sm font-medium text-gray-300">
+                    <label className="block py-2 text-sm font-medium text-slate-600">
                       Harga (example: 250.000)
                     </label>
                     <input
@@ -635,13 +635,13 @@ export const KelolaProduk = () => {
                       required
                       value={newProduct.price}
                       onChange={handleProductChange}
-                      className="mt-1 block w-full rounded border border-zinc-600 bg-zinc-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                      className="mt-1 block w-full rounded border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
 
                   {/* Category ID */}
                   <div>
-                    <label className="block py-2 text-sm font-medium text-gray-300">
+                    <label className="block py-2 text-sm font-medium text-slate-600">
                       Kategori
                     </label>
                     <select
@@ -649,7 +649,7 @@ export const KelolaProduk = () => {
                       required
                       value={newProduct.category_id}
                       onChange={handleProductChange}
-                      className="mt-1 block w-full rounded border border-zinc-600 bg-zinc-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                      className="mt-1 block w-full rounded border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
                     >
                       <option value="">Pilih Kategori</option>
                       {categories.map((category) => (
@@ -662,7 +662,7 @@ export const KelolaProduk = () => {
 
                   {/* Note (Optional) */}
                   <div>
-                    <label className="block py-2 text-sm font-medium text-gray-300">
+                    <label className="block py-2 text-sm font-medium text-slate-600">
                       Catatan (Opsional)
                     </label>
                     <input
@@ -670,13 +670,13 @@ export const KelolaProduk = () => {
                       type="text"
                       value={newProduct.note}
                       onChange={handleProductChange}
-                      className="mt-1 block w-full rounded border border-zinc-600 bg-zinc-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                      className="mt-1 block w-full rounded border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
 
                   {/* Add On (Optional) */}
                   <div>
-                    <label className="block py-2 text-sm font-medium text-gray-300">
+                    <label className="block py-2 text-sm font-medium text-slate-600">
                       Add On (Opsional)
                     </label>
                     <input
@@ -684,7 +684,7 @@ export const KelolaProduk = () => {
                       type="text"
                       value={newProduct.addOn}
                       onChange={handleProductChange}
-                      className="mt-1 block w-full rounded border border-zinc-600 bg-zinc-700 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                      className="mt-1 block w-full rounded border border-slate-300 bg-slate-100 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -710,7 +710,7 @@ export const KelolaProduk = () => {
                       id: "",
                     });
                   }}
-                  className="cursor-pointer rounded bg-zinc-600 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-500"
+                  className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-300"
                 >
                   Batal
                 </button>
@@ -730,20 +730,20 @@ export const KelolaProduk = () => {
       {/* Modal Hapus */}
       {showDeleteModal && selectedProduct && (
         <div className="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="w-96 rounded-lg bg-zinc-800 p-6 shadow-lg">
-            <h2 className="mb-4 text-xl font-bold text-white">
+          <div className="w-96 rounded-lg bg-slate-50 p-6 shadow-lg">
+            <h2 className="mb-4 text-xl font-bold text-slate-900">
               Konfirmasi Hapus
             </h2>
-            <p className="mb-4 text-sm text-gray-400">
+            <p className="mb-4 text-sm text-slate-500">
               Apakah Anda yakin ingin menghapus{" "}
-              <strong className="text-white">
+              <strong className="text-slate-900">
                 {selectedProduct.name} - {selectedProduct.label}
               </strong>
               ?
             </p>
             <div className="flex justify-end space-x-3">
               <button
-                className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+                className="cursor-pointer rounded bg-slate-200 px-4 py-2 text-slate-900 hover:bg-slate-100"
                 onClick={() => setShowDeleteModal(false)}
               >
                 Batal
@@ -766,14 +766,14 @@ export const KelolaProduk = () => {
           animate={{ x: "0%" }}
           exit={{ x: "100%" }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-y-0 right-0 z-50 flex max-w-md overflow-hidden bg-zinc-800 shadow-xl"
+          className="fixed inset-y-0 right-0 z-50 flex max-w-md overflow-hidden bg-slate-50 shadow-xl"
         >
           <div className="relative flex h-full w-full flex-col overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-zinc-700 p-4">
-              <h2 className="text-lg font-bold text-white">Detail Produk</h2>
+            <div className="flex items-center justify-between border-b border-slate-200 p-4">
+              <h2 className="text-lg font-bold text-slate-900">Detail Produk</h2>
               <button
                 onClick={() => setShowDetailModal(false)}
-                className="cursor-pointer text-gray-400 hover:text-white"
+                className="cursor-pointer text-slate-500 hover:text-slate-900"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -794,53 +794,53 @@ export const KelolaProduk = () => {
             <div className="space-y-4 p-4">
               {/* Nama Produk */}
               <div>
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Nama Produk
                 </label>
-                <p className="mt-1 text-gray-300">
+                <p className="mt-1 text-slate-600">
                   {selectedProduct.name || "-"}
                 </p>
               </div>
 
               {/* Deskripsi */}
               <div>
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Deskripsi
                 </label>
-                <p className="mt-1 text-gray-300">
+                <p className="mt-1 text-slate-600">
                   {selectedProduct.description || "-"}
                 </p>
               </div>
 
               {/* Label */}
               <div>
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Label
                 </label>
-                <p className="mt-1 text-gray-300">
+                <p className="mt-1 text-slate-600">
                   {selectedProduct.label || "-"}
                 </p>
               </div>
 
               {/* Durasi */}
               <div>
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Durasi
                 </label>
-                <p className="mt-1 text-gray-300">
+                <p className="mt-1 text-slate-600">
                   {formatDuration(selectedProduct.duration)}
                 </p>
               </div>
 
               {/* Detail */}
               <div>
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Detail
                 </label>
                 {(() => {
                   if (Array.isArray(selectedProduct.detail)) {
                     return (
-                      <ul className="mt-1 list-disc pl-5 text-gray-300">
+                      <ul className="mt-1 list-disc pl-5 text-slate-600">
                         {selectedProduct.detail.map((item, index) => (
                           <li key={index}>{item.trim()}</li>
                         ))}
@@ -851,7 +851,7 @@ export const KelolaProduk = () => {
                     selectedProduct.detail.includes(",")
                   ) {
                     return (
-                      <ul className="mt-1 list-disc pl-5 text-gray-300">
+                      <ul className="mt-1 list-disc pl-5 text-slate-600">
                         {selectedProduct.detail
                           .split(",")
                           .map((item, index) => (
@@ -861,7 +861,7 @@ export const KelolaProduk = () => {
                     );
                   } else {
                     return (
-                      <p className="mt-1 text-gray-300">
+                      <p className="mt-1 text-slate-600">
                         {selectedProduct.detail || "-"}
                       </p>
                     );
@@ -871,33 +871,33 @@ export const KelolaProduk = () => {
 
               {/* Harga */}
               <div>
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Harga
                 </label>
-                <p className="mt-1 text-gray-300">
+                <p className="mt-1 text-slate-600">
                   Rp {selectedProduct.price || "0"}
                 </p>
               </div>
 
               {/* Kategori */}
               <div>
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Kategori
                 </label>
-                <p className="mt-1 text-gray-300">
+                <p className="mt-1 text-slate-600">
                   {selectedProduct.category?.name || "Tanpa kategori"}
                 </p>
               </div>
 
               {/* Catatan */}
               <div>
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Note
                 </label>
                 {(() => {
                   if (Array.isArray(selectedProduct.note)) {
                     return (
-                      <ul className="mt-1 list-disc pl-5 text-gray-300">
+                      <ul className="mt-1 list-disc pl-5 text-slate-600">
                         {selectedProduct.note.map((item, index) => (
                           <li key={index}>{item.trim()}</li>
                         ))}
@@ -908,7 +908,7 @@ export const KelolaProduk = () => {
                     selectedProduct.note.includes(",")
                   ) {
                     return (
-                      <ul className="mt-1 list-disc pl-5 text-gray-300">
+                      <ul className="mt-1 list-disc pl-5 text-slate-600">
                         {selectedProduct.note.split(",").map((item, index) => (
                           <li key={index}>{item.trim()}</li>
                         ))}
@@ -916,7 +916,7 @@ export const KelolaProduk = () => {
                     );
                   } else {
                     return (
-                      <p className="mt-1 text-gray-300">
+                      <p className="mt-1 text-slate-600">
                         {selectedProduct.note || "-"}
                       </p>
                     );
@@ -926,13 +926,13 @@ export const KelolaProduk = () => {
 
               {/* Add On */}
               <div>
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Add On
                 </label>
                 {(() => {
                   if (Array.isArray(selectedProduct.addOn)) {
                     return (
-                      <ul className="mt-1 list-disc pl-5 text-gray-300">
+                      <ul className="mt-1 list-disc pl-5 text-slate-600">
                         {selectedProduct.addOn.map((item, index) => (
                           <li key={index}>{item.trim()}</li>
                         ))}
@@ -943,7 +943,7 @@ export const KelolaProduk = () => {
                     selectedProduct.addOn.includes(",")
                   ) {
                     return (
-                      <ul className="mt-1 list-disc pl-5 text-gray-300">
+                      <ul className="mt-1 list-disc pl-5 text-slate-600">
                         {selectedProduct.addOn.split(",").map((item, index) => (
                           <li key={index}>{item.trim()}</li>
                         ))}
@@ -951,7 +951,7 @@ export const KelolaProduk = () => {
                     );
                   } else {
                     return (
-                      <p className="mt-1 text-gray-300">
+                      <p className="mt-1 text-slate-600">
                         {selectedProduct.addOn || "-"}
                       </p>
                     );
@@ -961,7 +961,7 @@ export const KelolaProduk = () => {
 
               {/* Gambar */}
               <div>
-                <label className="block text-sm font-medium text-gray-400">
+                <label className="block text-sm font-medium text-slate-500">
                   Gambar
                 </label>
                 <div className="mt-1">
@@ -972,7 +972,7 @@ export const KelolaProduk = () => {
                       className="mx-auto h-32 w-32 rounded object-cover"
                     />
                   ) : (
-                    <span className="text-gray-500">Tidak ada gambar</span>
+                    <span className="text-slate-500">Tidak ada gambar</span>
                   )}
                 </div>
               </div>

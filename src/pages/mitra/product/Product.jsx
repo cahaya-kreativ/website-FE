@@ -105,7 +105,7 @@ export const Product = () => {
   return (
     <>
       {!token ? <NavbarHome /> : <NavbarLogin style={{ zIndex: 1 }} />}
-      <div className="min-h-screen bg-gradient-to-b from-zinc-800 via-zinc-700 to-zinc-800">
+      <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-100 to-slate-50">
         <div className="mx-auto max-w-7xl px-4 py-24 md:px-8 md:py-24">
           {/* Hero Section with Animation */}
           <motion.div
@@ -114,10 +114,10 @@ export const Product = () => {
             transition={{ duration: 0.6 }}
             className="mb-12 text-center md:mb-16"
           >
-            <h2 className="mb-4 font-serif text-3xl font-bold text-white md:mb-6 md:text-5xl">
+            <h2 className="mb-4 font-serif text-3xl font-bold text-slate-900 md:mb-6 md:text-5xl">
               Produk Kami
             </h2>
-            <p className="mx-auto max-w-3xl text-base text-gray-300 md:text-xl">
+            <p className="mx-auto max-w-3xl text-base text-slate-600 md:text-xl">
               Temukan berbagai pilihan produk unggulan kami yang siap mendukung
               kebutuhan kreatif Anda. Jelajahi katalog lengkap dan dapatkan
               produk terbaik dengan mudah dan cepat!
@@ -134,26 +134,26 @@ export const Product = () => {
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               {/* Search Bar */}
               <div className="relative flex-1 md:max-w-md">
-                <FaSearch className="absolute top-1/2 left-3 -translate-y-1/2 transform text-gray-400" />
+                <FaSearch className="absolute top-1/2 left-3 -translate-y-1/2 transform text-slate-500" />
                 <input
                   type="text"
                   placeholder="Cari produk..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full rounded-xl bg-zinc-800 py-3 pr-4 pl-10 text-white placeholder-gray-400 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                  className="w-full rounded-xl bg-slate-50 py-3 pr-4 pl-10 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-accent-500 focus:outline-none"
                 />
               </div>
 
               {/* Category Filter */}
               <div className="flex items-center gap-2">
-                <IoFilterSharp className="text-amber-500" size={20} />
+                <IoFilterSharp className="text-accent-500" size={20} />
 
                 {/* Mobile Dropdown */}
                 {isMobile ? (
                   <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
-                    className="rounded-xl bg-zinc-800 px-4 py-2 text-sm text-white placeholder:text-gray-400 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="rounded-xl bg-slate-50 px-4 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:ring-2 focus:ring-accent-500 focus:outline-none"
                   >
                     {categoryList.map((category) => (
                       <option key={category} value={category} className="py-2">
@@ -170,8 +170,8 @@ export const Product = () => {
                         onClick={() => setSelectedCategory(category)}
                         className={`cursor-pointer rounded-xl px-4 py-2 text-sm font-medium transition-all duration-300 ${
                           selectedCategory === category
-                            ? "bg-amber-500 text-white"
-                            : "bg-zinc-800 text-gray-300 hover:bg-zinc-700"
+                            ? "bg-accent-500 text-white"
+                            : "bg-slate-50 text-slate-600 hover:bg-slate-100"
                         }`}
                       >
                         {category.charAt(0).toUpperCase() + category.slice(1)}
@@ -196,7 +196,7 @@ export const Product = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group relative transform cursor-pointer overflow-hidden rounded-xl bg-zinc-800/50 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:bg-zinc-900"
+                className="group relative transform cursor-pointer overflow-hidden rounded-xl bg-slate-50/50 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:bg-white"
                 onMouseEnter={() => setIsHovered(product.id)}
                 onMouseLeave={() => setIsHovered(null)}
               >
@@ -214,7 +214,7 @@ export const Product = () => {
                   />
                   {isHovered === product.id && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/50 transition-opacity duration-300">
-                      <button className="cursor-pointer rounded-xl bg-amber-500 px-6 py-2 font-medium text-white transition-transform duration-300 hover:scale-105">
+                      <button className="cursor-pointer rounded-xl bg-accent-500 px-6 py-2 font-medium text-white transition-transform duration-300 hover:scale-105">
                         Lihat Detail
                       </button>
                     </div>
@@ -222,34 +222,34 @@ export const Product = () => {
                 </div>
                 <div className="p-6">
                   <div className="mb-4 flex items-center justify-between">
-                    <h3 className="text-xl font-bold text-white md:text-2xl">
+                    <h3 className="text-xl font-bold text-slate-900 md:text-2xl">
                       {product.name}
                     </h3>
                     <div className="flex items-center gap-1">
-                      <FaStar className="text-amber-500" />
-                      <span className="text-white">
+                      <FaStar className="text-accent-500" />
+                      <span className="text-slate-900">
                         {product.averageRating || "0"}
                       </span>
                     </div>
                   </div>
 
                   <div className="mb-4 flex items-center gap-2">
-                    <span className="rounded-xl bg-amber-500/10 px-3 py-1 text-sm text-amber-500">
+                    <span className="rounded-xl bg-accent-500/10 px-3 py-1 text-sm text-accent-500">
                       {product.label}
                     </span>
                   </div>
 
-                  <p className="mb-6 line-clamp-2 text-sm text-gray-300">
+                  <p className="mb-6 line-clamp-2 text-sm text-slate-600">
                     {product.description}
                   </p>
 
-                  <div className="flex items-center justify-between border-t border-zinc-900 pt-4">
-                    <div className="flex items-center gap-2 text-white">
-                      <FaRupiahSign className="text-amber-500" />
+                  <div className="flex items-center justify-between border-t border-slate-200 pt-4">
+                    <div className="flex items-center gap-2 text-slate-900">
+                      <FaRupiahSign className="text-accent-500" />
                       <span>{product.price}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-white">
-                      <TbCalendarTime className="text-amber-500" />
+                    <div className="flex items-center gap-2 text-slate-900">
+                      <TbCalendarTime className="text-accent-500" />
                       <span>{formatDuration(product.duration)}</span>
                     </div>
                   </div>
@@ -265,8 +265,8 @@ export const Product = () => {
               transition={{ duration: 0.6 }}
               className="mt-8 text-center"
             >
-              <div className="rounded-xl bg-zinc-800 p-8">
-                <p className="text-xl text-gray-300">
+              <div className="rounded-xl bg-slate-50 p-8">
+                <p className="text-xl text-slate-600">
                   Tidak ada produk yang sesuai dengan pencarian Anda.
                 </p>
               </div>

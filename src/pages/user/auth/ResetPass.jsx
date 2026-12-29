@@ -162,7 +162,7 @@ export const ResetPass = () => {
           transition={{ duration: 0.6 }}
         >
           <div className="mx-auto flex w-[22rem] flex-col lg:w-[30rem]">
-            <span className="items-center py-2 text-4xl font-bold text-zinc-900">
+            <span className="items-center py-2 text-4xl font-bold text-slate-900">
               Reset Password
             </span>
 
@@ -177,7 +177,7 @@ export const ResetPass = () => {
                 <input
                   onChange={handleInput}
                   placeholder="Password Baru"
-                  className="rounded-xl border-2 border-slate-300 px-4 py-3 focus:border-zinc-900 focus:outline-none"
+                  className="rounded-xl border-2 border-slate-300 px-4 py-3 focus:border-slate-200 focus:outline-none"
                   type={showPassword1 ? "text" : "password"}
                   value={password}
                   id="newPassword"
@@ -207,7 +207,7 @@ export const ResetPass = () => {
                 <input
                   onChange={handleInput}
                   placeholder="Ulangi Password Baru"
-                  className="rounded-xl border-2 border-slate-300 px-4 py-3 focus:border-zinc-900 focus:outline-none"
+                  className="rounded-xl border-2 border-slate-300 px-4 py-3 focus:border-slate-200 focus:outline-none"
                   type={showPassword2 ? "text" : "password"}
                   value={passwordConfirmation}
                   id="confirmPassword"
@@ -232,7 +232,7 @@ export const ResetPass = () => {
             <div className="flex flex-col py-6">
               <button
                 type="button"
-                className="cursor-pointer rounded-xl bg-zinc-900 py-3 text-lg font-semibold text-white hover:bg-zinc-800"
+                className="cursor-pointer rounded-xl bg-accent-500 py-3 text-lg font-semibold text-white hover:bg-accent-600"
                 onClick={() => {
                   validateForm();
                 }}
@@ -244,10 +244,10 @@ export const ResetPass = () => {
         </motion.div>
       </div>
 
-      <div className="hidden h-screen w-2/5 items-center justify-center bg-zinc-900 md:flex lg:flex">
+      <div className="hidden h-screen w-2/5 items-center justify-center bg-white md:flex lg:flex">
         <div className="flex items-center justify-center gap-6">
           {/* <img src={BrandLogo} alt="Brand Logo" className="w-[15%]" /> */}
-          <span className="text-center font-serif text-6xl text-white">
+          <span className="text-center font-serif text-6xl text-slate-900">
             Cahaya Kreativ
           </span>
         </div>

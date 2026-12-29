@@ -4,8 +4,12 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
 // Images
-import Hero from "../assets/img/Hero.jpg";
-import Contact from "../assets/img/Team Mitra.jpeg";
+import {
+  HERO_PHOTO,
+  CONTACT_PHOTO,
+  GALLERY_PHOTOS,
+  CATEGORY_PHOTOS,
+} from "../utils/photos";
 
 // Components
 import { NavbarHome } from "../assets/components/navbar/NavbarHome";
@@ -115,22 +119,22 @@ export const Homepage = () => {
   return (
     <>
       {!token ? <NavbarHome /> : <NavbarLogin style={{ zIndex: 1 }} />}
-      <div className="min-h-screen bg-zinc-900 font-sans text-white selection:bg-amber-500 selection:text-white overflow-hidden">
+      <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-accent-500 selection:text-white overflow-hidden">
         
         {/* Hero Section */}
-        <div className="relative min-h-screen bg-zinc-900 flex items-center">
+        <div className="relative min-h-screen bg-white flex items-center">
           <motion.div 
             initial={{ scale: 1.05, opacity: 0 }}
-            animate={{ scale: 1, opacity: 0.4 }}
+            animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1.5, ease: "easeOut" }}
             className="absolute inset-0 z-0"
           >
             <img
-              src={Hero}
+              src={HERO_PHOTO}
               alt="Hero"
               className="h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-zinc-900/40 via-zinc-900/60 to-zinc-900" />
+            <div className="absolute inset-0 bg-gradient-to-r from-white/30 via-white/80 to-white/95" />
           </motion.div>
           
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 py-20 md:px-8 lg:px-12 flex justify-center lg:justify-end">
@@ -140,17 +144,17 @@ export const Homepage = () => {
               variants={staggerContainer}
               className="w-full text-center lg:w-[60%] lg:text-right"
             >
-              <motion.h1 variants={fadeUp} className="py-4 font-serif text-4xl font-bold leading-tight md:text-5xl lg:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-500 drop-shadow-lg">
+              <motion.h1 variants={fadeUp} className="py-4 font-serif text-4xl font-bold leading-tight md:text-5xl lg:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-accent-500 to-accent-600 drop-shadow-lg">
                 Selamat Datang di Cahaya Kreativ
               </motion.h1>
-              <motion.p variants={fadeUp} className="py-4 text-base md:text-lg lg:text-xl text-gray-300 max-w-2xl ml-auto">
+              <motion.p variants={fadeUp} className="py-4 text-base md:text-lg lg:text-xl text-slate-600 max-w-2xl ml-auto">
                 Creative & technology company yang menghadirkan solusi inovatif melalui layanan dokumentasi, pengelolaan media sosial, dan pengembangan sistem IT terintegrasi.
               </motion.p>
               <motion.div variants={fadeUp} className="flex flex-col justify-center lg:justify-end gap-4 pt-10 sm:flex-row flex-wrap">
                 <button
                   type="button"
                   onClick={scrollToSectionJasa}
-                  className="group flex transform cursor-pointer items-center justify-center gap-2 rounded-full border border-amber-500 bg-amber-500/10 px-6 py-3 text-base font-semibold text-amber-500 transition-all duration-300 hover:bg-amber-500 hover:text-zinc-900 hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:-translate-y-1 md:text-lg"
+                  className="group flex transform cursor-pointer items-center justify-center gap-2 rounded-full border border-accent-500 bg-accent-500/10 px-6 py-3 text-base font-semibold text-accent-500 transition-all duration-300 hover:bg-accent-500 hover:text-white hover:shadow-[0_0_20px_rgba(0,163,255,0.4)] hover:-translate-y-1 md:text-lg"
                 >
                   Jasa Kami
                   <MdCategory size={20} className="transition-transform group-hover:rotate-12" />
@@ -167,7 +171,7 @@ export const Homepage = () => {
                 <button
                   type="button"
                   onClick={scrollToSectionGallery}
-                  className="group flex transform cursor-pointer items-center justify-center gap-2 rounded-full border border-zinc-600 bg-zinc-800/50 px-6 py-3 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white hover:text-zinc-900 hover:-translate-y-1 md:text-lg"
+                  className="group flex transform cursor-pointer items-center justify-center gap-2 rounded-full border border-slate-300 bg-slate-50/50 px-6 py-3 text-base font-semibold text-slate-900 backdrop-blur-sm transition-all duration-300 hover:border-slate-900 hover:bg-slate-900 hover:text-white hover:-translate-y-1 md:text-lg"
                 >
                   Gallery
                   <MdOutlinePermMedia size={20} className="transition-transform group-hover:scale-110" />
@@ -175,7 +179,7 @@ export const Homepage = () => {
                 <button
                   type="button"
                   onClick={scrollToSectionChat}
-                  className="group flex transform cursor-pointer items-center justify-center gap-2 rounded-full border border-zinc-600 bg-zinc-800/50 px-6 py-3 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white hover:text-zinc-900 hover:-translate-y-1 md:text-lg"
+                  className="group flex transform cursor-pointer items-center justify-center gap-2 rounded-full border border-slate-300 bg-slate-50/50 px-6 py-3 text-base font-semibold text-slate-900 backdrop-blur-sm transition-all duration-300 hover:border-slate-900 hover:bg-slate-900 hover:text-white hover:-translate-y-1 md:text-lg"
                 >
                   Hubungi Kami
                   <BsChatDotsFill size={20} className="transition-transform group-hover:scale-110" />
@@ -186,7 +190,7 @@ export const Homepage = () => {
         </div>
 
         {/* About Us Section */}
-        <div className="relative min-h-screen bg-zinc-900 py-20 flex items-center">
+        <div className="relative min-h-screen bg-white py-20 flex items-center">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 p-4 md:p-8 lg:grid-cols-2 lg:gap-16 items-center">
             {/* Left Side - Image */}
             <motion.div 
@@ -194,16 +198,16 @@ export const Homepage = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8 }}
-              className="relative h-[400px] overflow-hidden rounded-3xl lg:h-[600px] group shadow-2xl shadow-black/50 border border-zinc-800"
+              className="relative h-[400px] overflow-hidden rounded-3xl lg:h-[600px] group shadow-2xl shadow-slate-300/50 border border-slate-200"
             >
               <img
                 src={"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80"}
                 alt="Our Team"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-tr from-zinc-900/90 via-zinc-900/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-white/90 via-white/40 to-transparent" />
               <div className="absolute bottom-0 left-0 p-8">
-                <div className="inline-block rounded-xl bg-amber-500/20 backdrop-blur-md border border-amber-500/30 p-4 text-amber-400">
+                <div className="inline-block rounded-xl bg-accent-500/20 backdrop-blur-md border border-accent-500/30 p-4 text-accent-400">
                   <p className="font-serif text-3xl font-bold">4+ Tahun</p>
                   <p className="text-sm font-medium">Pengalaman Kreatif</p>
                 </div>
@@ -239,13 +243,13 @@ export const Homepage = () => {
                   <motion.div 
                     key={index}
                     variants={fadeUp}
-                    className="group relative rounded-2xl bg-zinc-800/30 p-6 border border-zinc-800 transition-all hover:bg-zinc-800/60 hover:border-zinc-700"
+                    className="group relative rounded-2xl bg-slate-50/30 p-6 border border-slate-200 transition-all hover:bg-slate-50/60 hover:border-slate-200"
                   >
-                    <div className="absolute left-0 top-0 h-full w-1 rounded-l-2xl bg-amber-500 opacity-50 transition-opacity group-hover:opacity-100" />
-                    <h3 className="mb-2 text-xl font-semibold text-amber-500 md:text-2xl">
+                    <div className="absolute left-0 top-0 h-full w-1 rounded-l-2xl bg-accent-500 opacity-50 transition-opacity group-hover:opacity-100" />
+                    <h3 className="mb-2 text-xl font-semibold text-accent-500 md:text-2xl">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-gray-400 md:text-base leading-relaxed">
+                    <p className="text-sm text-slate-500 md:text-base leading-relaxed">
                       {item.desc}
                     </p>
                   </motion.div>
@@ -256,7 +260,7 @@ export const Homepage = () => {
         </div>
 
         {/* Why Us Section */}
-        <div className="relative min-h-[60vh] bg-zinc-950 py-24">
+        <div className="relative min-h-[60vh] bg-slate-100 py-24">
           <div className="mx-auto max-w-7xl px-4 md:px-8">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
@@ -267,7 +271,7 @@ export const Homepage = () => {
               <h2 className="font-serif text-3xl font-bold md:text-4xl lg:text-5xl mb-6">
                 Kenapa Harus Cahaya Kreativ ?
               </h2>
-              <p className="text-base text-gray-400 md:text-lg">
+              <p className="text-base text-slate-500 md:text-lg">
                 Kami hadir bukan hanya untuk dokumentasi, tapi menciptakan kenangan yang tak terlupakan dengan pelayanan kelas satu.
               </p>
             </motion.div>
@@ -281,25 +285,25 @@ export const Homepage = () => {
             >
               {[
                 { icon: FaTags, color: "text-rose-500", bg: "bg-rose-500/10", title: "Harga Kompetitif", desc: "Tidak ada biaya tersembunyi, dengan pilihan paket yang sesuai berbagai anggaran." },
-                { icon: IoIosThumbsUp, color: "text-amber-500", bg: "bg-amber-500/10", title: "Layanan Fleksibel", desc: "Paket yang bisa disesuaikan dengan kebutuhan acara dan preferensi klien." },
+                { icon: IoIosThumbsUp, color: "text-accent-500", bg: "bg-accent-500/10", title: "Layanan Fleksibel", desc: "Paket yang bisa disesuaikan dengan kebutuhan acara dan preferensi klien." },
                 { icon: RiTeamFill, color: "text-emerald-500", bg: "bg-emerald-500/10", title: "Tim Profesional", desc: "Didukung tim kreatif yang berpengalaman dalam berbagai jenis proyek." },
                 { icon: MdPermMedia, color: "text-blue-500", bg: "bg-blue-500/10", title: "Kualitas Premium", desc: "Hasil berkualitas tinggi, dikemas eksklusif dan siap digunakan." }
               ].map((feature, idx) => (
                 <motion.div 
                   key={idx}
                   variants={fadeUp}
-                  className="group relative overflow-hidden rounded-2xl bg-zinc-900 border border-zinc-800 p-8 text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:border-zinc-700"
+                  className="group relative overflow-hidden rounded-2xl bg-white border border-slate-200 p-8 text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:border-slate-200"
                 >
                   <div className={`mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full ${feature.bg} transition-transform duration-300 group-hover:scale-110`}>
                     <feature.icon className={`h-8 w-8 ${feature.color}`} />
                   </div>
-                  <h3 className="mb-4 text-xl font-semibold text-white">
+                  <h3 className="mb-4 text-xl font-semibold text-slate-900">
                     {feature.title}
                   </h3>
-                  <p className="text-sm text-gray-400 leading-relaxed">
+                  <p className="text-sm text-slate-500 leading-relaxed">
                     {feature.desc}
                   </p>
-                  <div className="absolute -bottom-1 left-0 h-1 w-0 bg-gradient-to-r from-transparent via-amber-500 to-transparent transition-all duration-500 group-hover:w-full" />
+                  <div className="absolute -bottom-1 left-0 h-1 w-0 bg-gradient-to-r from-transparent via-accent-500 to-transparent transition-all duration-500 group-hover:w-full" />
                 </motion.div>
               ))}
             </motion.div>
@@ -307,7 +311,7 @@ export const Homepage = () => {
         </div>
 
         {/* Category / Layanan Jasa Section */}
-        <div ref={sectionRef} className="relative min-h-[70vh] bg-zinc-900 py-24">
+        <div ref={sectionRef} className="relative min-h-[70vh] bg-white py-24">
           <div className="mx-auto max-w-7xl px-4 md:px-8">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
@@ -318,7 +322,7 @@ export const Homepage = () => {
               <h2 className="font-serif text-3xl font-bold md:text-4xl lg:text-5xl mb-6">
                 Layanan Jasa Kami
               </h2>
-              <p className="text-base text-gray-400 md:text-lg">
+              <p className="text-base text-slate-500 md:text-lg">
                 Temukan layanan dokumentasi profesional, pengelolaan media sosial, dan solusi IT & software inovatif berkualitas tinggi untuk mendukung segala kebutuhan bisnis Anda.
               </p>
             </motion.div>
@@ -336,30 +340,30 @@ export const Homepage = () => {
                     key={category.id}
                     variants={fadeUp}
                     onClick={() => navigate(`/products?category=${category.name}`)}
-                    className="group relative cursor-pointer overflow-hidden rounded-2xl bg-zinc-800 border border-zinc-700 transition-all duration-500 hover:border-amber-500/50 hover:shadow-2xl hover:shadow-amber-500/10"
+                    className="group relative cursor-pointer overflow-hidden rounded-2xl bg-slate-50 border border-slate-200 transition-all duration-500 hover:border-accent-500/50 hover:shadow-2xl hover:shadow-accent-500/10"
                   >
-                    <div className="aspect-[4/3] overflow-hidden bg-zinc-900">
+                    <div className="aspect-[4/3] overflow-hidden bg-white">
                       <img
-                        src={category.image}
+                        src={CATEGORY_PHOTOS[category.name] || category.image}
                         alt={category.name}
                         className="h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-110 group-hover:opacity-100"
                       />
                     </div>
                     <div className="p-6 relative">
-                      <div className="absolute right-6 top-0 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-amber-500 text-zinc-900 opacity-0 transform translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                      <div className="absolute right-6 top-0 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-accent-500 text-white opacity-0 transform translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
                         <FaArrowRight size={18} />
                       </div>
-                      <h3 className="mb-2 text-xl font-bold text-white group-hover:text-amber-500 transition-colors">
+                      <h3 className="mb-2 text-xl font-bold text-slate-900 group-hover:text-accent-500 transition-colors">
                         {category.name}
                       </h3>
-                      <p className="text-sm text-gray-400 line-clamp-2">
+                      <p className="text-sm text-slate-500 line-clamp-2">
                         {category.description}
                       </p>
                     </div>
                   </motion.div>
                 ))
               ) : (
-                <div className="col-span-full py-12 text-center text-gray-500 border border-dashed border-zinc-700 rounded-2xl">
+                <div className="col-span-full py-12 text-center text-slate-500 border border-dashed border-slate-200 rounded-2xl">
                   Tidak ada layanan jasa tersedia.
                 </div>
               )}
@@ -368,7 +372,7 @@ export const Homepage = () => {
         </div>
 
         {/* Gallery Section */}
-        <div ref={sectionRef2} className="min-h-screen bg-zinc-950 py-24">
+        <div ref={sectionRef2} className="min-h-screen bg-slate-100 py-24">
           <div className="mx-auto max-w-7xl px-4 md:px-8">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
@@ -377,16 +381,16 @@ export const Homepage = () => {
               className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6"
             >
               <div className="max-w-2xl">
-                <h2 className="mb-4 font-serif text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+                <h2 className="mb-4 font-serif text-3xl font-bold text-slate-900 md:text-4xl lg:text-5xl">
                   Gallery Kami
                 </h2>
-                <p className="text-base text-gray-400 md:text-lg">
+                <p className="text-base text-slate-500 md:text-lg">
                   Temukan berbagai karya visual kreatif yang telah kami hasilkan untuk klien-klien kami.
                 </p>
               </div>
               <button
                 onClick={() => navigate("/gallery?filter=all")}
-                className="group flex items-center gap-2 text-base font-medium text-amber-500 transition-colors hover:text-amber-400"
+                className="group flex items-center gap-2 text-base font-medium text-accent-500 transition-colors hover:text-accent-400"
               >
                 Lihat Selengkapnya
                 <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -401,14 +405,13 @@ export const Homepage = () => {
               className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
             >
               {[
-                { title: "Graduation", filter: "graduation", matcher: (p) => p.name?.includes("Graduation") },
-                { title: "Wedding", filter: "wedding", matcher: (p) => p.category?.name === "Documentation Independent" && p.name?.includes("Wedding") },
-                { title: "Event", filter: "event", matcher: (p) => p.category?.name === "Documentation Event" },
-                { title: "Social Media", filter: "sosmed", matcher: (p) => p.category?.name === "Social Media Management" },
-                { title: "IT & Software", filter: "it_solution", matcher: (p) => p.category?.name === "IT Inovasi dan Solusi" }
+                { title: "Graduation", filter: "graduation" },
+                { title: "Wedding", filter: "wedding" },
+                { title: "Event", filter: "event" },
+                { title: "Social Media", filter: "sosmed" },
+                { title: "IT & Software", filter: "it_solution" }
               ].map((gal, idx) => {
-                const product = Array.isArray(products) ? products.find(gal.matcher) : null;
-                const imageSrc = product?.image || "https://via.placeholder.com/600x400";
+                                const imageSrc = GALLERY_PHOTOS[gal.filter];
                 
                 return (
                   <motion.div
@@ -417,21 +420,15 @@ export const Homepage = () => {
                     onClick={() => navigate(`/gallery?filter=${gal.filter}`)}
                     className={`group relative cursor-pointer overflow-hidden rounded-2xl ${idx === 0 || idx === 3 ? 'md:col-span-2 lg:col-span-1' : ''} h-[300px] md:h-[400px]`}
                   >
-                    {product ? (
-                      <img
-                        src={imageSrc}
-                        alt={gal.title}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-zinc-800 text-zinc-500">
-                        No Image
-                      </div>
-                    )}
+                    <img
+                      src={imageSrc}
+                      alt={gal.title}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
                     <div className="absolute bottom-0 left-0 w-full p-6 transform translate-y-2 transition-transform duration-300 group-hover:translate-y-0">
                       <h3 className="text-2xl font-serif font-bold text-white mb-2">{gal.title}</h3>
-                      <div className="w-12 h-1 bg-amber-500 rounded-full transition-all duration-300 group-hover:w-24" />
+                      <div className="w-12 h-1 bg-accent-500 rounded-full transition-all duration-300 group-hover:w-24" />
                     </div>
                   </motion.div>
                 );
@@ -441,15 +438,15 @@ export const Homepage = () => {
         </div>
 
         {/* Contact Section */}
-        <div ref={sectionRef3} className="relative py-32 bg-zinc-900 overflow-hidden">
+        <div ref={sectionRef3} className="relative py-32 bg-white overflow-hidden">
           <div className="absolute inset-0 z-0">
             <img
-              src={Contact}
+              src={CONTACT_PHOTO}
               alt="Contact Background"
-              className="h-full w-full object-cover opacity-20"
+              className="h-full w-full object-cover opacity-50"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-zinc-900 via-transparent to-zinc-900" />
-            <div className="absolute inset-0 bg-zinc-900/60 backdrop-blur-[2px]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white via-transparent to-white" />
+            <div className="absolute inset-0 bg-white/60 backdrop-blur-[2px]" />
           </div>
 
           <motion.div 
@@ -459,30 +456,30 @@ export const Homepage = () => {
             transition={{ duration: 0.8 }}
             className="relative z-10 mx-auto max-w-4xl px-4 text-center"
           >
-            <span className="inline-block px-4 py-1.5 mb-6 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-500 text-sm font-semibold tracking-wider uppercase">
+            <span className="inline-block px-4 py-1.5 mb-6 rounded-full bg-accent-500/20 border border-accent-500/30 text-accent-500 text-sm font-semibold tracking-wider uppercase">
               Mari Berkolaborasi
             </span>
-            <h2 className="mb-6 font-serif text-4xl font-bold text-white md:text-5xl lg:text-6xl drop-shadow-lg">
+            <h2 className="mb-6 font-serif text-4xl font-bold text-slate-900 md:text-5xl lg:text-6xl drop-shadow-lg">
               Wujudkan Visual Impian Anda
             </h2>
-            <p className="mb-10 text-lg text-gray-300 md:text-xl max-w-2xl mx-auto">
+            <p className="mb-10 text-lg text-slate-600 md:text-xl max-w-2xl mx-auto">
               Ingin solusi terbaik untuk kebutuhan visual Anda? Dapatkan konsultasi gratis sekarang! Tim kami siap memberikan pelayanan terbaik untuk Anda. 🔥
             </p>
             <button
               onClick={() => navigate("/chat")}
-              className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-amber-500 px-8 py-4 text-lg font-bold text-zinc-900 shadow-[0_0_40px_rgba(245,158,11,0.4)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_60px_rgba(245,158,11,0.6)]"
+              className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-accent-500 px-8 py-4 text-lg font-bold text-white shadow-[0_0_40px_rgba(0,163,255,0.4)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_60px_rgba(0,163,255,0.6)]"
             >
               <span className="relative z-10 flex items-center gap-2">
                 Mulai Konsultasi
                 <BsChatDotsFill size={20} className="transition-transform group-hover:rotate-12" />
               </span>
-              <div className="absolute inset-0 z-0 h-full w-full bg-gradient-to-r from-amber-400 to-amber-600 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+              <div className="absolute inset-0 z-0 h-full w-full bg-gradient-to-r from-accent-400 to-accent-600 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             </button>
           </motion.div>
         </div>
 
         {/* FAQ & Footer */}
-        <div className="relative z-20 bg-zinc-950">
+        <div className="relative z-20 bg-slate-100">
           <FAQ />
           <Footer />
         </div>

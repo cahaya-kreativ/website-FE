@@ -11,7 +11,7 @@ import { SidebarAdmin } from "../../../assets/components/sidebar/SidebarAdmin";
 import { CiMenuBurger } from "react-icons/ci";
 import { FaCheckCircle, FaRegClock } from "react-icons/fa";
 import { MdCancel } from "react-icons/md";
-import { BsChatDotsFill } from "react-icons/bs";
+import { BsCashCoin, BsChatDotsFill } from "react-icons/bs";
 
 // Helper
 import {
@@ -26,6 +26,7 @@ import {
   cancelOrderAction,
   validateOrderAction,
   doneOrderAction,
+  paidOrderAction,
 } from "../../../redux/action/admin/order/CancelOrderAction";
 
 export const KelolaOrders = () => {
@@ -158,6 +159,7 @@ export const KelolaOrders = () => {
   // Modal States
   const [validateModalOpen, setValidateModalOpen] = useState(false);
   const [doneModalOpen, setDoneModalOpen] = useState(false);
+  const [paidModalOpen, setPaidModalOpen] = useState(false);
   const [cancelModalOpen, setCancelModalOpen] = useState(false);
   const [selectedOrderId, setSelectedOrderId] = useState(null);
   const [cancelReason, setCancelReason] = useState("");
@@ -207,6 +209,21 @@ export const KelolaOrders = () => {
       setTimeout(() => {
         dispatch(getOrdersAction());
         setDoneModalOpen(false);
+      }, 1000);
+    }
+  };
+
+  const handlePaidOrder = async () => {
+    const loadingToastId = showLoadingToast("Loading ...");
+
+    const result = await dispatch(paidOrderAction(selectedOrderId));
+    toast.dismiss(loadingToastId);
+
+    if (result) {
+      showSuccessToast("Pembayaran dikonfirmasi!");
+      setTimeout(() => {
+        dispatch(getOrdersAction());
+        setPaidModalOpen(false);
       }, 1000);
     }
   };
@@ -425,6 +442,18 @@ export const KelolaOrders = () => {
                         >
                           <FaRegClock size={20} />
                         </button>
+                        {order.status === "unpaid" && (
+                          <button
+                            className="cursor-pointer text-amber-500 hover:text-amber-400"
+                            title="Konfirmasi Pembayaran"
+                            onClick={() => {
+                              setSelectedOrderId(order.id);
+                              setPaidModalOpen(true);
+                            }}
+                          >
+                            <BsCashCoin size={20} />
+                          </button>
+                        )}
                         <button
                           className="cursor-pointer text-green-500 hover:text-green-400"
                           title="Done Order"
@@ -544,6 +573,33 @@ export const KelolaOrders = () => {
                 className="cursor-pointer rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600"
               >
                 Validasi
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {paidModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div className="w-full max-w-md rounded-lg bg-zinc-800 p-6 shadow-lg">
+            <h2 className="mb-4 text-xl font-semibold text-white">
+              Konfirmasi Pembayaran
+            </h2>
+            <p className="text-gray-400">
+              Apakah pembayaran pesanan ini sudah Anda terima?
+            </p>
+            <div className="mt-4 flex justify-end space-x-3">
+              <button
+                onClick={() => setPaidModalOpen(false)}
+                className="cursor-pointer rounded bg-gray-600 px-4 py-2 text-white hover:bg-gray-700"
+              >
+                Batal
+              </button>
+              <button
+                onClick={handlePaidOrder}
+                className="cursor-pointer rounded bg-amber-500 px-4 py-2 text-white hover:bg-amber-600"
+              >
+                Sudah Dibayar
               </button>
             </div>
           </div>

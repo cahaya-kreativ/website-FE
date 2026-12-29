@@ -57,7 +57,7 @@ export const Login = () => {
     if (login) {
       showSuccessToast("Login Successfully!");
       setTimeout(() => {
-        navigate("/");
+        navigate(login === "staff" ? "/admin/dashboard" : "/");
       }, 2000);
     }
   };

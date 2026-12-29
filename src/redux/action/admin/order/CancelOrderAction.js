@@ -3,6 +3,7 @@ import { reduxCancelOrder } from "../../../../services/admin/order/CancelOrder";
 import {
   reduxValidateOrder,
   reduxDoneOrder,
+  reduxPaidOrder,
 } from "../../../../services/admin/order/StatusOrder";
 import { cancelOrder, validateOrder, doneOrder, } from "../../../reducer/admin/order/CancelOrderSlice";
 
@@ -58,4 +59,11 @@ export const doneOrderAction = (id) => async (dispatch) => {
         }
       }
     });
+};
+
+export const paidOrderAction = (id) => async () => {
+  return reduxPaidOrder(id).catch((err) => {
+    console.error("reduxPaidOrder", err);
+    showErrorToast(err.response?.data?.message || "Gagal konfirmasi pembayaran");
+  });
 };

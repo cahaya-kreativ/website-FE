@@ -13,3 +13,7 @@ export const reduxDoneOrder = async (id) => {
 export const reduxGetOrder = async () => {
   return http.get(API_ENDPOINT.GET_ORDERS);
 };
+
+export const reduxPaidOrder = async (id) => {
+  return http.put(`${API_ENDPOINT.PAID_ORDER}/${id}`);
+};

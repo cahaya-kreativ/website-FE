@@ -100,6 +100,7 @@ export const API_ENDPOINT = {
   DONE_ORDER: "/order/done", // [PUT] Update Status Order
   CANCEL_ORDER: "/order/cancel", // [PUT] Update Status Order [USER & ADMIN]
   VALIDATE_ORDER: "/order/validate", // [PUT] Update Status Order
+  PAID_ORDER: "/order/paid", // [PUT] Konfirmasi pembayaran manual [ADMIN]
 
   // SCHEDULE
   CREATE_SCHEDULE: "/schedule", // [POST] Create Schedule

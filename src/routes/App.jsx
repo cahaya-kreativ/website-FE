@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 // Token Protected
 import TokenProtected from "../assets/components/protected/TokenProtected";
@@ -26,6 +26,8 @@ import { DetailHistory } from "../pages/user/order/DetailHistory";
 import { History } from "../pages/user/order/History";
 import { PaymentOrder } from "../pages/user/payment/PaymentOrder";
 import { DonePayment } from "../pages/user/payment/DonePayment";
+import { PaymentWhatsApp } from "../pages/user/payment/PaymentWhatsApp";
+import { PAYMENT_ENABLED } from "../utils/features";
 import { LoginAdmin } from "../pages/mitra/auth/LoginAdmin";
 import { DashboardAdmin } from "../pages/mitra/DashboardAdmin";
 import { KelolaOrders } from "../pages/mitra/kelola/KelolaOrders";
@@ -120,11 +122,16 @@ export const App = () => {
           path="/payment/:orderId"
           element={
             <TokenProtected>
-              <PaymentOrder />
+              {PAYMENT_ENABLED ? <PaymentOrder /> : <PaymentWhatsApp />}
             </TokenProtected>
           }
         />
-        <Route path="/payment-done" element={<DonePayment />} />
+        <Route
+          path="/payment-done"
+          element={
+            PAYMENT_ENABLED ? <DonePayment /> : <Navigate to="/history" />
+          }
+        />
 
         {/* Tentang Kami */}
         <Route path="/tentang-kami" element={<TentangKami />} />

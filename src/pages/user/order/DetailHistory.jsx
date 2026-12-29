@@ -39,6 +39,7 @@ import { cancelOrderAction } from "../../../redux/action/admin/order/CancelOrder
 // Helper
 import { showSuccessToast } from "../../../helper/ToastHelper";
 
+import { PAYMENT_ENABLED } from "../../../utils/features";
 const formatDuration = (duration) => {
   if (duration >= 720) {
     const months = Math.floor(duration / 720);
@@ -1116,7 +1117,7 @@ export const DetailHistory = () => {
                     onClick={() => navigate(`/payment/${id}`)}
                     className="w-full cursor-pointer rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 px-6 py-4 font-medium text-white transition-all hover:from-amber-600 hover:to-amber-700 focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-zinc-900"
                   >
-                    Complete Payment
+                    {PAYMENT_ENABLED ? "Complete Payment" : "Bayar via WhatsApp"}
                   </motion.button>
                 )}
                 {status === "done" && (

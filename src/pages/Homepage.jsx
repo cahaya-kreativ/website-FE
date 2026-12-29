@@ -156,7 +156,7 @@ export const Homepage = () => {
                   <MdCategory size={20} className="transition-transform group-hover:rotate-12" />
                 </button>
                 <a
-                  href="https://web-cativ-it.vercel.app"
+                  href="https://solution.cativ.id/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex transform cursor-pointer items-center justify-center gap-2 rounded-full border border-blue-500 bg-blue-500/10 px-6 py-3 text-base font-semibold text-blue-500 transition-all duration-300 hover:bg-blue-500 hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] hover:-translate-y-1 md:text-lg"
